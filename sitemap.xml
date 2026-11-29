@@ -518,4 +518,20 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-guide-devmode.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/devmode.html"/>
   </url>
+  <url>
+    <loc>https://rimworld.yxhtl.com/rimworld-guide-second-colony.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-guide-second-colony.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/second-colony.html"/>
+  </url>
+  <url>
+    <loc>https://rimworld.yxhtl.com/en/second-colony.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-guide-second-colony.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/second-colony.html"/>
+  </url>
 </urlset>
