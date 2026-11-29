@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  if (location.hostname === "rimworld.yxhtl.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-HM32STKNVV');
+    var analyticsScript = document.createElement('script');
+    analyticsScript.async = true;
+    analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';
+    document.head.appendChild(analyticsScript);
+  }
+</script>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+</script>
+<script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Every development mode menu item explained: incidents and raids, map tools, spawning, pawns, and world options. Official localisations leave these entries in English.">
+<meta name="keywords" content="RimWorld, guide, mods, Harmony, HugsLib, UI mods, load order, Vanilla Expanded, Combat Extended">
+<link rel="canonical" href="https://rimworld.yxhtl.com/en/devmode.html">
+<link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-guide-devmode.html">
+<link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/devmode.html">
+<link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-guide-devmode.html">
+<meta property="og:title" content="RimWorld Development Mode Menu Reference">
+<meta property="og:description" content="Every development mode menu item explained: incidents and raids, map tools, spawning, pawns, and world options. Official localisations leave these entries in English.">
+<meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rimworld.yxhtl.com/en/devmode.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RimWorld Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimWorld Development Mode Menu Reference">
+<meta name="twitter:description" content="Every development mode menu item explained: incidents and raids, map tools, spawning, pawns, and world options. Official localisations leave these entries in English.">
+<meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta name="robots" content="index, follow">
+<title>RimWorld Development Mode Menu Reference | RimWorld Guide</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/guide.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x9iflmg36h");
+</script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">🪐 RimWorld Guide</div>
+    <p>From surviving to thriving</p>
+  </div>
+
+  <div class="lang-switcher">
+    <a href="../rimworld-guide-mods.html">中文</a> <span class="active">| English</span>
+  </div>
+
+  <div class="nav-section">Navigation</div>
+  <a href="index.html" class="nav-item"><span class="icon">🏠</span> Guide Index</a>
+
+  <div class="nav-section">Essentials</div>
+  <a href="getting-started.html" class="nav-item">
+    <span class="icon">🚀</span> Survival Guide <span class="nav-badge">P0</span>
+  </a>
+  <a href="base-building.html" class="nav-item">
+    <span class="icon">🏠</span> Base Building <span class="nav-badge">P0</span>
+  </a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="combat.html" class="nav-item"><span class="icon">⚔️</span> Combat & Defense <span class="nav-badge">P1</span></a>
+  <a href="pawns.html" class="nav-item"><span class="icon">🧑‍🌾</span> Pawn Management <span class="nav-badge">P1</span></a>
+  <a href="research.html" class="nav-item"><span class="icon">🔬</span> Tech Tree <span class="nav-badge">P2</span></a>
+
+  <div class="nav-section">DLC</div>
+  <a href="dlc-royalty.html" class="nav-item"><span class="icon">👑</span> Royalty <span class="nav-badge">DLC</span></a>
+  <a href="dlc-ideology.html" class="nav-item"><span class="icon">💡</span> Ideology <span class="nav-badge">DLC</span></a>
+  <a href="dlc-biotech.html" class="nav-item"><span class="icon">🧬</span> Biotech <span class="nav-badge">DLC</span></a>
+  <a href="dlc-anomaly.html" class="nav-item"><span class="icon">🪱</span> Anomaly <span class="nav-badge">DLC</span></a>
+
+  <div class="nav-section">Extras</div>
+  <a href="mods.html" class="nav-item active"><span class="icon">🧩</span> Mods <span class="nav-badge">P2</span></a>
+  <a href="biomes.html" class="nav-item"><span class="icon">🌍</span> Biomes & Terrain <span class="nav-badge">P2</span></a>
+  <a href="animals.html" class="nav-item">
+    <span class="icon">🐄</span> Animals & Livestock
+    <span class="nav-badge">P2</span>
+  </a>
+  <a href="trade.html" class="nav-item">
+    <span class="icon">💰</span> Trade & Economy
+    <span class="nav-badge">P2</span>
+  </a>
+  <a href="crafting.html" class="nav-item">
+    <span class="icon">⚗️</span> Crafting & Production
+    <span class="nav-badge">P2</span>
+  </a>
+
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span id="theme-icon">🌙</span> <span id="theme-label">Dark Mode</span> <span class="toggle-thumb"></span>
+  </button>
+
+  <div class="nav-footer"><a href="about.html">📖 About</a> · <a href="privacy.html">🔒 Privacy</a><br><a href="https://wj.qq.com/s2/27063338/6554/" target="_blank" rel="noopener" class="nav-feedback">📩 Feedback</a> · MVP v0.2</div>
+</nav>
+
+<main>
+  <div class="breadcrumb"><a href="index.html">Guide Index</a> / Dev mode <span class="lang-link"><a href="../rimworld-guide-devmode.html">中文版本</a></span></div>
+  <h1 class="page-title">RimWorld Development Mode Menu Reference</h1>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search this page..." oninput="doSearch()">
+    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+  </div>
+  <div class="no-results" id="no-results"><span class="icon">🔍</span><p>No matches. Try another keyword.</p></div>
+
+  <section class="section">
+    <h2 class="section-title">Before you start</h2>
+    <div class="card">
+      <p>Development mode is the game's built-in debug menu. Official localisations leave these entries in English, so this page maps each menu item to what it actually does.</p>
+      <p>Enable it in-game: press <code>Esc</code> → Options → tick “Development mode”. A debug toolbar appears at the top of the screen.</p>
+      <div class="tip warn"><strong>Warning:</strong> development mode marks your save; Options also offers “Permanently disable development mode”, which needs a config reset to undo. Back up your save first.</div>
+      <p class="muted">Compiled from the official RimWorld Wiki development-mode article (checked December 2025), game version 1.6.x. Order can shift between versions; the in-game menu is final.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Incidents & raids</h2>
+    <div class="card">
+      <table>
+        <tr><th>Menu item</th><th>What it does</th></tr>
+        <tr><td><code>Do incident (Map)</code></td><td>Triggers one random incident on the current map</td></tr>
+        <tr><td><code>Do incident w/ point (Map)</code></td><td>Triggers an incident scaled to a point value</td></tr>
+        <tr><td><code>Do incident x10 (Map)</code></td><td>Triggers the same incident ten times</td></tr>
+        <tr><td><code>Execute raid with points</code></td><td>Spawns a raid with a set point value, random faction</td></tr>
+        <tr><td><code>Execute raid with factions</code></td><td>Spawns a raid with a chosen faction and points</td></tr>
+        <tr><td><code>Execute raid with specifics</code></td><td>Spawns a raid where faction, points and type are all chosen</td></tr>
+        <tr><td><code>Do trade caravan arrival</code></td><td>Sends a trade caravan from a chosen faction</td></tr>
+        <tr><td><code>Generate quests x10</code></td><td>Generates ten quests at once</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Map</h2>
+    <div class="card">
+      <table>
+        <tr><th>Menu item</th><th>What it does</th></tr>
+        <tr><td><code>Generate Map</code></td><td>Creates a new map</td></tr>
+        <tr><td><code>Destroy Map</code></td><td>Deletes the chosen map and everything on it</td></tr>
+        <tr><td><code>Regenerate Current Map</code></td><td>Resets the current map to its initial state</td></tr>
+        <tr><td><code>Change Map</code></td><td>Switches the displayed map</td></tr>
+        <tr><td><code>Add Game Condition</code></td><td>Starts a condition such as heat wave or toxic fallout</td></tr>
+        <tr><td><code>Remove Game Condition</code></td><td>Ends the chosen condition</td></tr>
+        <tr><td><code>Generate Map With Caves</code></td><td>Creates a new map that contains caves</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Spawning</h2>
+    <div class="card">
+      <table>
+        <tr><th>Menu item</th><th>What it does</th></tr>
+        <tr><td><code>Spawn Pawn</code></td><td>Spawns a pawn: colonist, animal or enemy</td></tr>
+        <tr><td><code>Spawn Weapon</code></td><td>Spawns any weapon, including modded</td></tr>
+        <tr><td><code>Spawn apparel...</code></td><td>Spawns any apparel item</td></tr>
+        <tr><td><code>Spawn Mech Cluster</code></td><td>Drops a mechanoid cluster at the clicked spot</td></tr>
+        <tr><td><code>Spawn relic</code></td><td>Spawns an Ideology relic</td></tr>
+        <tr><td><code>T: Spawn Site</code></td><td>Creates a site on the world map</td></tr>
+        <tr><td><code>Set terrain...</code></td><td>Changes the ground or floor type at the clicked spot</td></tr>
+        <tr><td><code>Try place near thing...</code></td><td>Places an item near where you click</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Pawns</h2>
+    <div class="card">
+      <table>
+        <tr><th>Menu item</th><th>What it does</th></tr>
+        <tr><td><code>T: Heal random injury (10)</code></td><td>Heals one random injury; may need several clicks</td></tr>
+        <tr><td><code>T: Resurrect</code></td><td>Revives a corpse and heals all damage</td></tr>
+        <tr><td><code>T: Restore Body Part</code></td><td>Restores a missing body part</td></tr>
+        <tr><td><code>T: Damage Until Down</code></td><td>Damages a pawn until it is downed</td></tr>
+        <tr><td><code>T: Damage To Death</code></td><td>Kills the indicated pawn</td></tr>
+        <tr><td><code>T: Recruit</code></td><td>Turns the selected person into a colonist</td></tr>
+        <tr><td><code>T: Enslave</code></td><td>Makes the selected person a slave</td></tr>
+        <tr><td><code>T: Tame Animal</code></td><td>Tames the selected animal instantly</td></tr>
+        <tr><td><code>Convert To Ideo</code></td><td>Converts the pawn to a chosen ideoligion</td></tr>
+        <tr><td><code>Set Skill</code></td><td>Sets one skill to a chosen level</td></tr>
+        <tr><td><code>T: Max All Skills</code></td><td>Maxes every skill of the pawn</td></tr>
+        <tr><td><code>Give trait...</code></td><td>Adds a chosen trait</td></tr>
+        <tr><td><code>T: Food -20%</code></td><td>Lowers the food need by 20%</td></tr>
+        <tr><td><code>T: Give good thought...</code></td><td>Applies a chosen positive mood thought</td></tr>
+        <tr><td><code>Mental break...</code></td><td>Forces a chosen mental break</td></tr>
+        <tr><td><code>Inspiration...</code></td><td>Grants a chosen inspiration</td></tr>
+        <tr><td><code>T: Start Prison Break</code></td><td>Triggers a prison break immediately</td></tr>
+        <tr><td><code>T: 10 damage</code></td><td>Deals 10 damage to the clicked target</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">World & misc</h2>
+    <div class="card">
+      <table>
+        <tr><th>Menu item</th><th>What it does</th></tr>
+        <tr><td><code>Add Prisoner</code></td><td>Spawns a random prisoner</td></tr>
+        <tr><td><code>Add Slave</code></td><td>Spawns a slave (Ideology DLC)</td></tr>
+        <tr><td><code>Add Guest</code></td><td>Spawns a guest</td></tr>
+        <tr><td><code>T: Kill</code></td><td>Destroys the clicked thing or pawn</td></tr>
+        <tr><td><code>Kill Faction Leader</code></td><td>Kills the leader of a chosen faction</td></tr>
+        <tr><td><code>Set Faction Relations</code></td><td>Sets relations with a chosen faction</td></tr>
+        <tr><td><code>Increment time 1 day</code></td><td>Advances the game clock by one day</td></tr>
+        <tr><td><code>Change weather…</code></td><td>Sets the current weather</td></tr>
+        <tr><td><code>Finish All Research</code></td><td>Completes every research project</td></tr>
+        <tr><td><code>Force Ship Countdown</code></td><td>Starts the endgame ship countdown</td></tr>
+        <tr><td><code>Clear All Fog</code></td><td>Removes fog of war on the map</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">The other menu: debug logging</h2>
+    <div class="card">
+      <p>There is also a <strong>Debug logging</strong> menu (Economy, Factions, System, Text generation and so on). <strong>It does not change the game</strong> — it only prints data tables into the developer log.</p>
+      <p>Examples: Economy → Apparel Armor / Apparel Insulation list armour and insulation values; Factions → All Factions lists every faction including hidden ones.</p>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <a href="index.html" class="prev"><span><span class="nav-label">Back</span>🏠 Guide Index</span></a>
+  </nav>
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+</main>
+
+<script>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('open'); }
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const clearBtn = document.getElementById('search-clear');
+  const noResults = document.getElementById('no-results');
+  const allCards = document.querySelectorAll('.card');
+  let totalVisible = 0;
+  clearBtn.classList.toggle('visible', q.length > 0);
+  if (!q) {
+    allCards.forEach(c => { c.classList.remove('hidden'); c.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); });
+    noResults.classList.remove('visible'); return;
+  }
+  allCards.forEach(card => {
+    if (card.textContent.toLowerCase().includes(q)) { card.classList.remove('hidden'); totalVisible++; highlightInCard(card, q); }
+    else { card.classList.add('hidden'); card.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); }
+  });
+  noResults.classList.toggle('visible', totalVisible === 0);
+}
+function highlightInCard(card, query) {
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.toLowerCase().includes(query) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    if (node.parentNode.classList.contains('search-highlight')) return;
+    const text = node.textContent, regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const frag = document.createDocumentFragment(); let lastIdx = 0, match;
+    while ((match = regex.exec(text)) !== null) { frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index))); const mark = document.createElement('mark'); mark.className = 'search-highlight'; mark.textContent = match[0]; frag.appendChild(mark); lastIdx = regex.lastIndex; }
+    if (lastIdx > 0) { frag.appendChild(document.createTextNode(text.slice(lastIdx))); node.parentNode.replaceChild(frag, node); }
+  });
+}
+function clearSearch() { document.getElementById('search-input').value = ''; doSearch(); document.getElementById('search-input').focus(); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('search-input').focus(); } if (e.key === 'Escape') { document.getElementById('search-input').blur(); clearSearch(); } });
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (isLight) { icon.textContent = '☀️'; label.textContent = 'Light Mode'; localStorage.setItem('rimworld-theme', 'light'); }
+  else { icon.textContent = '🌙'; label.textContent = 'Dark Mode'; localStorage.setItem('rimworld-theme', 'dark'); }
+}
+(function loadTheme() {
+  if (localStorage.getItem('rimworld-theme') === 'light') { document.body.classList.add('light'); document.getElementById('theme-icon').textContent = '☀️'; document.getElementById('theme-label').textContent = 'Light Mode'; }
+})();
+  // Back to top
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
+  function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+</script>
+</body>
+</html>
