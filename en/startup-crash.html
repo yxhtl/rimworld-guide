@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  if (location.hostname === "rimworld.yxhtl.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-HM32STKNVV');
+    var analyticsScript = document.createElement('script');
+    analyticsScript.async = true;
+    analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';
+    document.head.appendChild(analyticsScript);
+  }
+</script>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+</script>
+<script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RimWorld won't launch, white screen, crash on startup or stuck loading: 30-second triage table, disabling mods, page file, antivirus, GPU drivers, how to read Player.log, plus 1.7 Waylith white screen and MiniAudio init failure.">
+<meta name="keywords" content="RimWorld, won't start, crash on launch, white screen, stuck loading, Player.log, mod conflict, page file, 1.7, Waylith, MiniAudio">
+<link rel="canonical" href="https://rimworld.yxhtl.com/en/startup-crash.html">
+<link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/startup-crash.html">
+<link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-startup-crash.html">
+<link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-startup-crash.html">
+<meta property="og:title" content="RimWorld Won't Start: White Screen, Crash on Launch & Stuck Loading (1.6 / 1.7) | RimWorld Guide">
+<meta property="og:description" content="RimWorld won't launch, white screen, crash on startup or stuck loading: 30-second triage table, disabling mods, page file, antivirus, GPU drivers, how to read Player.log, plus 1.7 Waylith white screen and MiniAudio init failure.">
+<meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rimworld.yxhtl.com/en/startup-crash.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RimWorld Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimWorld Won't Start: White Screen, Crash on Launch & Stuck Loading (1.6 / 1.7) | RimWorld Guide">
+<meta name="twitter:description" content="RimWorld won't launch, white screen, crash on startup or stuck loading: 30-second triage table, disabling mods, page file, antivirus, GPU drivers, how to read Player.log, plus 1.7 Waylith white screen and MiniAudio init failure.">
+<meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta name="robots" content="index, follow">
+<title>RimWorld Won't Start: White Screen, Crash on Launch & Stuck Loading (1.6 / 1.7) | RimWorld Guide</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/guide.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x9iflmg36h");
+</script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">🪐 RimWorld Guide</div>
+    <p>From Surviving to Thriving</p>
+  </div>
+
+  <div class="lang-switcher">
+    <a href="../rimworld-startup-crash.html">中文</a> | <span class="active">English</span>
+  </div>
+
+  <div class="nav-section">Navigation</div>
+  <a href="/en/" class="nav-item"><span class="icon">🏠</span> Guide Overview</a>
+
+  <div class="nav-section">Essential</div>
+  <a href="getting-started.html" class="nav-item"><span class="icon">🚀</span> Getting Started <span class="nav-badge">P0</span></a>
+  <a href="base-building.html" class="nav-item"><span class="icon">🏠</span> Base Building <span class="nav-badge">P0</span></a>
+  <a href="second-colony.html" class="nav-item"><span class="icon">🗺️</span> Second Colony</a>
+  <a href="temperature.html" class="nav-item"><span class="icon">🌡️</span> Temperature & Freezer <span class="nav-badge">P0</span></a>
+  <a href="power.html" class="nav-item"><span class="icon">⚡</span> Power Systems <span class="nav-badge">P0</span></a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="combat.html" class="nav-item"><span class="icon">⚔️</span> Combat & Defense <span class="nav-badge">P1</span></a>
+  <a href="pawns.html" class="nav-item"><span class="icon">🧑‍🌾</span> Pawn Management <span class="nav-badge">P1</span></a>
+  <a href="research.html" class="nav-item"><span class="icon">🔬</span> Research Tree <span class="nav-badge">P2</span></a>
+
+  <div class="nav-section">DLCs</div>
+  <a href="dlc-royalty.html" class="nav-item"><span class="icon">👑</span> Royalty <span class="nav-badge">DLC</span></a>
+  <a href="dlc-ideology.html" class="nav-item"><span class="icon">💡</span> Ideology <span class="nav-badge">DLC</span></a>
+  <a href="dlc-biotech.html" class="nav-item"><span class="icon">🧬</span> Biotech <span class="nav-badge">DLC</span></a>
+  <a href="dlc-anomaly.html" class="nav-item"><span class="icon">🪱</span> Anomaly <span class="nav-badge">DLC</span></a>
+
+  <div class="nav-section">More</div>
+  <a href="mods.html" class="nav-item"><span class="icon">🧩</span> Mods <span class="nav-badge">P2</span></a>
+  <a href="devmode.html" class="nav-item"><span class="icon">🛠️</span> Dev Mode Reference</a>
+  <a href="biomes.html" class="nav-item"><span class="icon">🌍</span> Biomes <span class="nav-badge">P2</span></a>
+  <a href="animals.html" class="nav-item"><span class="icon">🐄</span> Animals <span class="nav-badge">P2</span></a>
+  <a href="trade.html" class="nav-item"><span class="icon">💰</span> Trade & Economy <span class="nav-badge">P2</span></a>
+  <a href="crafting.html" class="nav-item"><span class="icon">⚗️</span> Crafting <span class="nav-badge">P2</span></a>
+
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span id="theme-icon">🌙</span> <span id="theme-label">Dark Mode</span> <span class="toggle-thumb"></span>
+  </button>
+
+  <div class="nav-footer"><a href="about.html">📖 About</a> · <a href="privacy.html">🔒 Privacy</a><br><a href="https://wj.qq.com/s2/27063338/6554/" target="_blank" rel="noopener" class="nav-feedback">📩 Feedback</a> · MVP v0.2</div>
+</nav>
+
+<main>
+  <div class="breadcrumb"><a href="/en/">Guide Overview</a> / Startup Crash <span class="lang-link"><a href="../rimworld-startup-crash.html">中文版本</a></span></div>
+  <h1 class="page-title">RimWorld Won't Start</h1>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search this page…" oninput="doSearch()">
+    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+  </div>
+  <div class="no-results" id="no-results"><span class="icon">🔍</span><p>No results found. Try a different keyword?</p></div>
+
+<section class="section" id="startup-crash">
+    <h2 class="section-title">🚑 Won't start: from "nothing happens" to the real cause</h2>
+
+    <div class="card">
+      <h3>First, figure out which kind of failure you have</h3>
+      <p>Clicking Play and nothing happens, a white screen then exit, stuck on the loading screen, or the game won't launch after adding mods — these look identical but have different causes. <strong>Do not reinstall the game first, and do not delete saves.</strong></p>
+      <p>Check your version first: as of November 30, 2026, <strong>1.6 is still the stable main branch</strong>. 1.7 sits on the unstable Steam branch, with the engine moved from Unity to Ludeon's own Waylith engine. Fixes for 1.6 do not all carry over to 1.7.</p>
+      <table>
+        <tr><th>Symptom</th><th>Suspect first</th><th>Do this first</th></tr>
+        <tr><td>Click Play, exits after a few seconds</td><td>Mods, engine init, runtime environment</td><td>Disable all mods</td></tr>
+        <tr><td>White screen, then crash</td><td>Graphics init, drivers, 1.7 engine</td><td>Confirm version, read the log</td></tr>
+        <tr><td>Stuck on the loading screen</td><td>Mod conflict, low memory, or just slow loading</td><td>Open Task Manager and watch activity</td></tr>
+        <tr><td>Crashing began after adding many mods</td><td>Not enough RAM or page file</td><td>Check memory and page file</td></tr>
+        <tr><td>1.6 works, 1.7 does not</td><td>New engine compatibility</td><td>Read the 1.7 log</td></tr>
+        <tr><td>Log shows a MiniAudio init failure</td><td>Audio device or audio backend</td><td>Check for an audio output device</td></tr>
+        <tr><td>Main menu works, one save crashes</td><td>Save file or mod dependencies</td><td>Back up, then test other saves</td></tr>
+      </table>
+      <div class="tip">
+        <strong>💡 Recommended order:</strong> disable mods → check memory → check security software → update drivers → read the log → check version-specific issues.
+      </div>
+      <p>"<strong>Cannot reach the main menu at all</strong>" and "<strong>main menu works but a save fails</strong>" must be handled separately. See the last section.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">1.</span> Disable all mods first</h3>
+      <p><strong>How to tell:</strong> if the game worked yesterday and stopped after you subscribed to dozens of mods, suspect mods first. Common causes: mod out of date for the current version, missing dependency, two mods touching the same feature, a broken mod update, or a 1.6 mod list carried into 1.7.</p>
+      <p>But "I installed mods" is not proof that mods are the cause. You have to test it.</p>
+      <p><strong>How to fix:</strong> if you can reach the main menu, open Mods and disable all non-official mods, then restart.</p>
+      <p>If you cannot reach the main menu, press <kbd>Win + R</kbd> and paste this path:</p>
+      <p><code style="overflow-wrap: anywhere">%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config</code></p>
+      <p>Find <code>ModsConfig.xml</code>, <strong>make a copy first</strong>, then temporarily move the original out of the folder so the game regenerates it.</p>
+      <div class="tip warn">
+        <strong>⚠️ Note:</strong> this does not delete mods and does not unsubscribe anything on the Steam Workshop. It only tests whether the game starts without your current mod configuration.
+      </div>
+      <p>If vanilla starts, the problem is in your mods or that config. Do not re-enable everything at once — enable half, restart, and narrow it down. See the <a href="mods.html">mods page</a> for the bisect method.</p>
+      <p>If vanilla still crashes, keep going.</p>
+      <p>Also worth doing once: Steam Library → right-click RimWorld → Properties → Installed Files → Verify integrity of game files.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">2.</span> Is your page file big enough?</h3>
+      <p><strong>How to tell:</strong> texture-heavy, item-heavy and creature-heavy mods raise memory demand sharply. Typical pattern: a few mods work, more mods hang, the game dies late in loading with no in-game error, and the log shows <code>OutOfMemoryException</code>.</p>
+      <p>Separate <strong>physical RAM</strong> (8/16/32 GB) from the <strong>Windows page file</strong>, which backs memory with disk. When the system commit limit runs out, programs fail to allocate and quit.</p>
+      <p><strong>How to fix:</strong> <kbd>Win + R</kbd> → <code>sysdm.cpl</code> → Advanced → Performance "Settings" → Advanced → Virtual memory "Change" → prefer "Automatically manage paging file size for all drives".</p>
+      <div class="tip warn">
+        <strong>⚠️ Two things not to do:</strong> do not tell a beginner to disable the page file entirely, and do not copy a fixed "set it to X GB" number from a forum. Consumption varies enormously with mod count. A page file helps; it does not replace RAM.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">3.</span> Background programs and "false hangs"</h3>
+      <p><strong>How to tell:</strong> open Task Manager with <kbd>Ctrl + Shift + Esc</kbd>. Is memory near the limit? CPU pinned? Disk busy? Is the RimWorld process still alive?</p>
+      <p>If the window says "Not Responding" but CPU or disk activity continues, <strong>it may just be loading</strong>. A large mod list can take 5–10 minutes on first load.</p>
+      <p><strong>How to fix:</strong> close unneeded browser tabs, other games and heavy applications, then relaunch. Do not click repeatedly or force-kill on the first "Not Responding". But if activity has stopped, nothing changes for a long time, and it stalls at the same point every time, save the log and keep diagnosing.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">4.</span> Antivirus quarantining game files</h3>
+      <p><strong>How to tell:</strong> the game will not start after an update or after verifying files, or double-clicking the executable does nothing. Check Windows Security → Virus & threat protection → Protection history for anything related to your RimWorld install folder.</p>
+      <p><strong>How to fix:</strong> only restore or add a targeted exclusion when you have confirmed the file came from the official Steam install and carries no other risk. After restoring, verify game files again so no component stays missing.</p>
+      <div class="tip warn">
+        <strong>⚠️ Do not</strong> disable your antivirus entirely to run a game, and do not exclude a whole drive.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">5.</span> GPU drivers</h3>
+      <p><strong>How to tell:</strong> the crash happens before the first frame, or you get a black screen, a white screen or visual corruption. Especially: crashes started right after a driver update, an old integrated GPU, a laptop switching between iGPU and dGPU, or <strong>1.6 runs but 1.7 does not</strong>.</p>
+      <p><strong>How to fix:</strong> install drivers from NVIDIA, AMD, Intel or your PC maker's official channel. If the failure started with a driver update, roll back to the previous stable version. Laptop users should also confirm which GPU RimWorld uses in Windows graphics settings.</p>
+      <p>Be realistic: <strong>a driver update only fixes some compatibility problems.</strong> If the GPU lacks a feature the engine requires, updating will not help.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">6.</span> Read Player.log — the single most useful step</h3>
+      <p>A crash still leaves evidence. RimWorld logs the startup sequence, mod loading and some exceptions. Log locations and the Harmony version check are covered on the <a href="mods.html">mods page</a>; this section is about reading it.</p>
+      <p>Open the log in Notepad or VS Code and search for <code>Exception</code>, <code>Error</code>, <code>Failed</code>, <code>OutOfMemory</code>. These are <strong>leads</strong>, not proof — seeing one of these words does not mean it caused the crash.</p>
+      <table>
+        <tr><th>Keyword in log</th><th>Likely meaning</th><th>Next step</th></tr>
+        <tr><td><code>OutOfMemoryException</code></td><td>Memory allocation failed</td><td>Check RAM and page file</td></tr>
+        <tr><td><code>NullReferenceException</code></td><td>Code touched a null object</td><td>Read mod loading lines around it</td></tr>
+        <tr><td><code>Could not load type</code></td><td>A type failed to load</td><td>Check version and assembly compatibility</td></tr>
+        <tr><td><code>FileNotFoundException</code></td><td>Missing file or dependency</td><td>Check dependencies and file integrity</td></tr>
+        <tr><td><code>MiniAudio</code></td><td>Audio backend related</td><td>On 1.7, check the audio device first</td></tr>
+        <tr><td><code>Vulkan</code></td><td>Graphics API lead</td><td>Check drivers and graphics init</td></tr>
+      </table>
+      <div class="tip">
+        <strong>💡 Do not just copy the last error line.</strong> The useful part is <strong>where the first critical exception appears</strong>, the exception type, the surrounding dozens of lines, and which mods were enabled. The log may be overwritten or rotated on the next launch — copy it before retrying, and check for <code>Player-prev.log</code>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">7.</span> 1.6: all mods off and it still won't start</h3>
+      <p>1.6 runs on Unity, so the usual suspects are mods, memory, config files and the system environment. Work through these one at a time:</p>
+      <ol>
+        <li><strong>Verify game files</strong> — rules out a broken or incomplete install.</li>
+        <li><strong>Back up and reset user config</strong> — copy the whole Config folder, then move it out temporarily. Some settings will return to defaults, so save the original first.</li>
+        <li><strong>Check memory, page file, drivers and security software</strong> — driven by the log and Task Manager, not by changing many system settings at once.</li>
+        <li><strong>Try a vanilla new game</strong> — if you can reach the main menu and start a colony, the basic startup path is broadly fine.</li>
+      </ol>
+      <p>If all four fail, <strong>post your log instead of reinstalling repeatedly.</strong> Reinstalling should not be step one: user config and Workshop subscriptions live outside the install folder and often survive it.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">8.</span> 1.7 Waylith: white screens and intermittent launch failures</h3>
+      <p>The biggest 1.7 change is not content — it is the <strong>engine swap</strong>. Ludeon reports faster startup, map generation and large mod list loading, but a test branch can still hit compatibility problems. Players already report "updated to 1.7, white screen then closes" on machines that run 1.6 fine.</p>
+      <p><strong>How to tell it is the 1.7 engine:</strong> 1.6 starts on the same machine → 1.7 white-screens → all mods disabled, still fails → the log shows Waylith initialization errors.</p>
+      <p><strong>How to fix:</strong> close the game, make sure no RimWorld process is left behind, then relaunch. For intermittent white screens, retry two or three times — that is a diagnostic step, not a guaranteed fix.</p>
+      <p>If it fails at the same stage every time, retrying is pointless. Save the log, verify files, update the test branch, and find the module that actually failed.</p>
+      <div class="tip warn">
+        <strong>⚠️ Want stability? Stay off 1.7.</strong> Before switching back to 1.6, back up saves and mod config — and <strong>never let a newer version overwrite your only save</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">9.</span> 1.7 specific: no audio device breaks MiniAudio</h3>
+      <p>In November 2026, Steam Community users reported this on 1.7 startup:</p>
+      <p><code style="overflow-wrap: anywhere">System.InvalidOperationException: miniaudio failed to initialize (-1)</code></p>
+      <p>The stack points at <code>Waylith.Audio.MiniAudio</code>. One player verified files, disabled mods and reinstalled; 1.7 still would not start while 1.6 ran normally.</p>
+      <p><strong>How to tell:</strong> if the log shows <code>miniaudio failed to initialize</code>, move your focus from mods to audio. Possible causes: no usable audio output device, a disabled sound card, a Bluetooth headset or USB audio device reconnecting badly, an audio driver or service problem, or a MiniAudio defect in the 1.7 test branch itself.</p>
+      <div class="tip warn">
+        <strong>⚠️ Keep perspective:</strong> a missing output device is worth checking, but <strong>do not assume every MiniAudio crash is caused by one</strong>.
+      </div>
+      <p><strong>How to fix:</strong> Windows Settings → System → Sound, confirm a valid output device is detected; plug in headphones or speakers and set them as default; check audio drivers in Device Manager and confirm the Windows Audio service is running. Then relaunch and see whether the error is gone.</p>
+      <p>If it still fails, <strong>do not download "MiniAudio fix DLLs" and drop them into the game folder</strong>. Keep the log, wait for a test-branch fix, or stay on 1.6.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">10.</span> 1.7 specific: older hardware compatibility</h3>
+      <p>Waylith is a new engine with a different graphics and runtime path. <strong>Running 1.6 proves nothing about 1.7.</strong></p>
+      <p><strong>How to tell:</strong> is 1.7 the only version that fails; are your OS and drivers still supported by the hardware vendor; does the log show graphics API, device init or low-level runtime errors? If you see Vulkan errors, separate "missing graphics feature" from "driver failure" from "some other init step failed".</p>
+      <p><strong>How to fix:</strong> update OS patches and official GPU drivers, then test 1.7 with no mods at all. If drivers are already the newest the hardware supports and it still fails, check Ludeon's follow-up notes and test feedback.</p>
+      <div class="tip">
+        <strong>💡 Avoid the extremes:</strong> a new engine refusing to start does not mean your GPU is broken, and you should not edit the registry or disable system protections for a test branch. If 1.6 runs stably, staying on 1.6 is a perfectly good choice.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">11.</span> Startup crash or corrupted save? Separate them</h3>
+      <p>The two need completely different handling. Mixing them up wastes time and can destroy a save.</p>
+      <table>
+        <tr><th>Check</th><th>Startup crash</th><th>Save fails to load</th></tr>
+        <tr><td>Main menu reachable?</td><td>Usually no</td><td>Yes</td></tr>
+        <tr><td>Can you start a new game?</td><td>Cannot test, or fails</td><td>Probably yes</td></tr>
+        <tr><td>Check first</td><td>Mods, system, engine</td><td>Save, version, mod dependencies</td></tr>
+        <tr><td>Delete the save?</td><td><strong>No</strong></td><td><strong>Not directly either</strong></td></tr>
+        <tr><td>Recommended action</td><td>Fix the startup environment</td><td>Back up, then restore original dependencies</td></tr>
+      </table>
+      <p><strong>Cannot reach the main menu</strong> (exits on Play, white screen, crashes while loading mods) is a startup-phase problem. The game never got to load a save, so <strong>there is no basis for calling the save corrupted</strong>.</p>
+      <p><strong>Only one save fails while the main menu works</strong> — that is when you investigate the save itself, version differences and mod dependencies. Back up the Saves folder, check which game version and mod list that save used, and test other saves or a new game first.</p>
+      <div class="tip warn">
+        <strong>⚠️ Core rule:</strong> prove the save is broken before trying to repair it. Do not blame every crash on a bad save, do not rip out a big content mod and force-save, and never overwrite your only save repeatedly.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">📮</span> Still stuck? Post this instead of "it crashes"</h3>
+      <p>Give people this information and you skip seven rounds of follow-up questions:</p>
+      <ul>
+        <li>Game version: 1.6 / 1.7 unstable</li>
+        <li>OS: Windows 10 / 11 / other</li>
+        <li>CPU, GPU, RAM</li>
+        <li>Mods installed? How many?</li>
+        <li>Does it start with all mods disabled?</li>
+        <li>Symptom: white screen / instant exit / stuck loading</li>
+        <li>When it started: after update / after adding mods / always</li>
+        <li>Already tried: verifying files, drivers, etc.</li>
+        <li><strong>Player.log</strong>: attach the file or the key excerpt</li>
+      </ul>
+      <p>Before posting, scan the log for your Windows username and local paths. Reproducible 1.7 test-branch issues can go to the official developer Discord.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">✅</span> Final checklist, in order</h3>
+      <ol>
+        <li>Confirm whether you are on 1.6 or 1.7 unstable</li>
+        <li>Back up saves and mod config</li>
+        <li>Disable all non-official mods and try vanilla</li>
+        <li>Check physical RAM, page file and background programs</li>
+        <li>Check security software quarantine history</li>
+        <li>Verify Steam files, check GPU drivers</li>
+        <li>Find and read the Player.log for your version</li>
+        <li>On 1.7, additionally check Waylith, MiniAudio and old hardware</li>
+        <li>Confirm whether only one specific save fails</li>
+      </ol>
+      <p><strong>Two things to remember: reinstalling does not guarantee a fix, and deleting saves should never be step one.</strong> Find the phase where it breaks, save the log, and fix the actual cause.</p>
+    </div>
+  </section>
+
+  <section class="section" id="version-and-sources">
+    <h2 class="section-title">🔎 Version and source check</h2>
+    <div class="card">
+      <p><strong>Scope:</strong> RimWorld 1.6 stable main branch and the 1.7 unstable test branch.</p>
+      <p><strong>Version facts:</strong> as of November 30, 2026, 1.7 remains on the unstable branch while 1.6 is the main branch; 1.7 moves the engine from Unity to Waylith.</p>
+      <p><strong>Sources:</strong> Ludeon's 1.7 announcement, official Steam announcements and community reports, the RimWorld Wiki log-location notes, and Chinese community (Tieba) discussion of mods and logs.</p>
+      <p><strong>Not independently verified:</strong> the exact MiniAudio error text and stack trace come from community reports. We have not reproduced it on individual machines, and trigger conditions may vary by hardware.</p>
+    </div>
+  </section>
+
+
+  <nav class="page-nav">
+    <a href="mods.html" class="prev">
+      <span><span class="nav-label">Previous</span>🧩 Mods</span>
+    </a>
+    <a href="beginner-troubleshooting.html" class="next">
+      <span><span class="nav-label">Next</span>🧩 Why pawns idle</span>
+    </a>
+  </nav>
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+</main>
+
+<script>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('open'); }
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const clearBtn = document.getElementById('search-clear');
+  const noResults = document.getElementById('no-results');
+  const allCards = document.querySelectorAll('.card');
+  let totalVisible = 0;
+  clearBtn.classList.toggle('visible', q.length > 0);
+  if (!q) {
+    allCards.forEach(c => { c.classList.remove('hidden'); c.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); });
+    noResults.classList.remove('visible'); return;
+  }
+  allCards.forEach(card => {
+    if (card.textContent.toLowerCase().includes(q)) { card.classList.remove('hidden'); totalVisible++; highlightInCard(card, q); }
+    else { card.classList.add('hidden'); card.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); }
+  });
+  noResults.classList.toggle('visible', totalVisible === 0);
+}
+function highlightInCard(card, query) {
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.toLowerCase().includes(query) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    if (node.parentNode.classList.contains('search-highlight')) return;
+    const text = node.textContent, regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const frag = document.createDocumentFragment(); let lastIdx = 0, match;
+    while ((match = regex.exec(text)) !== null) { frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index))); const mark = document.createElement('mark'); mark.className = 'search-highlight'; mark.textContent = match[0]; frag.appendChild(mark); lastIdx = regex.lastIndex; }
+    if (lastIdx > 0) { frag.appendChild(document.createTextNode(text.slice(lastIdx))); node.parentNode.replaceChild(frag, node); }
+  });
+}
+function clearSearch() { document.getElementById('search-input').value = ''; doSearch(); document.getElementById('search-input').focus(); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('search-input').focus(); } if (e.key === 'Escape') { document.getElementById('search-input').blur(); clearSearch(); } });
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (isLight) { icon.textContent = '☀️'; label.textContent = 'Light Mode'; localStorage.setItem('rimworld-theme', 'light'); }
+  else { icon.textContent = '🌙'; label.textContent = 'Dark Mode'; localStorage.setItem('rimworld-theme', 'dark'); }
+}
+(function loadTheme() {
+  if (localStorage.getItem('rimworld-theme') === 'light') { document.body.classList.add('light'); document.getElementById('theme-icon').textContent = '☀️'; document.getElementById('theme-label').textContent = 'Light Mode'; }
+})();
+
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
+  function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+</script>
+</body>
+</html>
