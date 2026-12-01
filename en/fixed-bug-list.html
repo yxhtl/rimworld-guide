@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  if (location.hostname === "rimworld.yxhtl.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-HM32STKNVV');
+    var analyticsScript = document.createElement('script');
+    analyticsScript.async = true;
+    analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';
+    document.head.appendChild(analyticsScript);
+  }
+</script>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+</script>
+<script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Look up RimWorld 1.6 official bug fixes by symptom: gravships, shuttles, maps and vacuum, quests, pawn behavior, saves, performance — each tagged with the version that fixed it.">
+<meta name="keywords" content="RimWorld, bugs, known issues, fixed, 1.6, changelog, patch notes, gravship, shuttle, performance">
+<link rel="canonical" href="https://rimworld.yxhtl.com/en/fixed-bug-list.html">
+<link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/fixed-bug-list.html">
+<link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-fixed-bug-list.html">
+<link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-fixed-bug-list.html">
+<meta property="og:title" content="RimWorld 1.6 Fixed Bug List: Is It a Bug or a Mod Problem? | RimWorld Guide">
+<meta property="og:description" content="Look up RimWorld 1.6 official bug fixes by symptom: gravships, shuttles, maps and vacuum, quests, pawn behavior, saves, performance — each tagged with the version that fixed it.">
+<meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rimworld.yxhtl.com/en/fixed-bug-list.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RimWorld Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimWorld 1.6 Fixed Bug List: Is It a Bug or a Mod Problem? | RimWorld Guide">
+<meta name="twitter:description" content="Look up RimWorld 1.6 official bug fixes by symptom: gravships, shuttles, maps and vacuum, quests, pawn behavior, saves, performance — each tagged with the version that fixed it.">
+<meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta name="robots" content="index, follow">
+<title>RimWorld 1.6 Fixed Bug List: Is It a Bug or a Mod Problem? | RimWorld Guide</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/guide.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x9iflmg36h");
+</script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">🪐 RimWorld Guide</div>
+    <p>From Surviving to Thriving</p>
+  </div>
+
+  <div class="lang-switcher">
+    <a href="../rimworld-guide-power.html">中文</a> | <span class="active">English</span>
+  </div>
+
+  <div class="nav-section">Navigation</div>
+  <a href="/en/" class="nav-item"><span class="icon">🏠</span> Guide Overview</a>
+
+  <div class="nav-section">Essential</div>
+  <a href="getting-started.html" class="nav-item"><span class="icon">🚀</span> Getting Started <span class="nav-badge">P0</span></a>
+  <a href="base-building.html" class="nav-item"><span class="icon">🏠</span> Base Building <span class="nav-badge">P0</span></a>
+  <a href="second-colony.html" class="nav-item"><span class="icon">🗺️</span> Second Colony</a>
+  <a href="temperature.html" class="nav-item"><span class="icon">🌡️</span> Temperature & Freezer <span class="nav-badge">P0</span></a>
+  <a href="power.html" class="nav-item"><span class="icon">⚡</span> Power Systems <span class="nav-badge">P0</span></a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="combat.html" class="nav-item"><span class="icon">⚔️</span> Combat & Defense <span class="nav-badge">P1</span></a>
+  <a href="pawns.html" class="nav-item"><span class="icon">🧑‍🌾</span> Pawn Management <span class="nav-badge">P1</span></a>
+  <a href="research.html" class="nav-item"><span class="icon">🔬</span> Research Tree <span class="nav-badge">P2</span></a>
+
+  <div class="nav-section">DLCs</div>
+  <a href="dlc-royalty.html" class="nav-item"><span class="icon">👑</span> Royalty <span class="nav-badge">DLC</span></a>
+  <a href="dlc-ideology.html" class="nav-item"><span class="icon">💡</span> Ideology <span class="nav-badge">DLC</span></a>
+  <a href="dlc-biotech.html" class="nav-item"><span class="icon">🧬</span> Biotech <span class="nav-badge">DLC</span></a>
+  <a href="dlc-anomaly.html" class="nav-item"><span class="icon">🪱</span> Anomaly <span class="nav-badge">DLC</span></a>
+
+  <div class="nav-section">More</div>
+  <a href="mods.html" class="nav-item"><span class="icon">🧩</span> Mods <span class="nav-badge">P2</span></a>
+  <a href="devmode.html" class="nav-item"><span class="icon">🛠️</span> Dev Mode Reference</a>
+  <a href="biomes.html" class="nav-item"><span class="icon">🌍</span> Biomes <span class="nav-badge">P2</span></a>
+  <a href="animals.html" class="nav-item"><span class="icon">🐄</span> Animals <span class="nav-badge">P2</span></a>
+  <a href="trade.html" class="nav-item"><span class="icon">💰</span> Trade & Economy <span class="nav-badge">P2</span></a>
+  <a href="crafting.html" class="nav-item"><span class="icon">⚗️</span> Crafting <span class="nav-badge">P2</span></a>
+
+    <div class="nav-section">Troubleshooting</div>
+  <a href="startup-crash.html" class="nav-item"><span class="icon">🚑</span> Startup Crash</a>
+  <a href="mod-red-text.html" class="nav-item"><span class="icon">🩸</span> Mod Red Text</a>
+  <a href="fixed-bug-list.html" class="nav-item active"><span class="icon">🩹</span> Fixed Bugs</a>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span id="theme-icon">🌙</span> <span id="theme-label">Dark Mode</span> <span class="toggle-thumb"></span>
+  </button>
+
+  <div class="nav-footer"><a href="about.html">📖 About</a> · <a href="privacy.html">🔒 Privacy</a><br><a href="https://wj.qq.com/s2/27063338/6554/" target="_blank" rel="noopener" class="nav-feedback">📩 Feedback</a> · MVP v0.2</div>
+</nav>
+
+<main>
+  <div class="breadcrumb"><a href="/en/">Guide Overview</a> / Fixed Bugs <span class="lang-link"><a href="../rimworld-fixed-bug-list.html">中文版本</a></span></div>
+  <h1 class="page-title">RimWorld 1.6 Fixed Bug List</h1>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search this page…" oninput="doSearch()">
+    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+  </div>
+  <div class="no-results" id="no-results"><span class="icon">🔍</span><p>No results found. Try a different keyword?</p></div>
+
+<section class="section" id="fixed-bugs">
+    <h2 class="section-title">🩹 Fixed bug list for 1.6: is it a bug or a mod problem?</h2>
+
+    <div class="card">
+      <h3>How to use this table</h3>
+      <p>When something weird happens, do not start deleting mods. A lot of "the game is broken" is actually <strong>a known official bug that was fixed in a minor patch</strong>.</p>
+      <p>Every entry below comes from Ludeon's official patch notes on the blog, transcribed directly — nothing here is guesswork. Each entry shows the <strong>version that fixed it</strong>, so you can compare with your own version.</p>
+      <div class="tip">
+        <strong>💡 Check your version first:</strong> it is in the bottom right of the main menu. As of December 2026 the main branch is <strong>1.6.4850</strong>; 1.7 is on the Steam unstable branch.
+      </div>
+      <p>If your symptom is in the table and your version is older than the listed fix, <strong>updating is the fix</strong> — stop looking at your mods.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">1.</span> Gravships and shuttles: the biggest cluster after Odyssey</h3>
+      <p>After Odyssey launched in July 2025, Ludeon shipped several patches aimed almost entirely at shuttles and gravships. If you played between July and August 2025, you probably hit some of these.</p>
+      <table>
+        <tr><th>Symptom</th><th>Fixed in</th></tr>
+        <tr><td>Player shuttles lost in water when landing</td><td>1.6.4535</td></tr>
+        <tr><td>Royalty shuttles landing on unsuitable terrain and losing their contents</td><td>1.6.4543</td></tr>
+        <tr><td>Power connections scrambled on gravship launch</td><td>1.6.4535</td></tr>
+        <tr><td>Roofs left floating on the launch map after takeoff</td><td>1.6.4535 / 1.6.4850</td></tr>
+        <tr><td>Buildings still connected to the previous map's power nets after launch</td><td>1.6.4850</td></tr>
+        <tr><td>Rescue shuttles landing on the crashed shuttle and destroying it</td><td>1.6.4850</td></tr>
+        <tr><td>Babies born during shuttle flight being deleted</td><td>1.6.4850</td></tr>
+        <tr><td>Gases inside a gravship never dissipating after landing</td><td>1.6.4535</td></tr>
+        <tr><td>Flickable devices reset to "on" when a gravship launches</td><td>1.6.4535</td></tr>
+        <tr><td>Bad temperatures preventing gravship launch</td><td>1.6.4566</td></tr>
+      </table>
+      <div class="tip warn">
+        <strong>⚠️ Note:</strong> most of these fixes are <strong>not retroactive</strong> on already-broken save data. If a pawn is already gone, updating will not bring them back — it only stops it happening again.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">2.</span> Maps and vacuum</h3>
+      <table>
+        <tr><th>Symptom</th><th>Fixed in</th></tr>
+        <tr><td>Roof zones left on the map after gravships leave</td><td>1.6.4535</td></tr>
+        <tr><td>Vacuum overlay not updating after takeoff</td><td>1.6.4543</td></tr>
+        <tr><td>Pathfinder not updated, so pawns appear to walk on empty space</td><td>1.6.4535</td></tr>
+        <tr><td>Significant performance drop when the world map is open</td><td>1.6.4528</td></tr>
+        <tr><td>Steam geyser spawning too close to an insect lair entrance, making it unusable</td><td>1.6.4528</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">3.</span> Quests</h3>
+      <table>
+        <tr><th>Symptom</th><th>Fixed in</th></tr>
+        <tr><td>Strange signal quest acceptable in space</td><td>1.6.4535</td></tr>
+        <tr><td>Quest disappearing if the target map is destroyed</td><td>1.6.4535</td></tr>
+        <tr><td>Pilgrim quests targeting a map without a reliquary, breaking the quest</td><td>1.6.4850</td></tr>
+        <tr><td>Distress signal map generating without a shard</td><td>1.6.4850</td></tr>
+        <tr><td>Ancient complex terminals failing to spawn, instantly failing the quest on arrival</td><td>1.6.4850</td></tr>
+        <tr><td>Certain sites not receiving incidents when landed at via gravship</td><td>1.6.4566</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">4.</span> Pawn behavior: most often mistaken for a mod conflict</h3>
+      <p>Worth reading closely, because these look like player error but were official bugs.</p>
+      <table>
+        <tr><th>Symptom</th><th>Fixed in</th></tr>
+        <tr><td><strong>Pawns suddenly refusing every job</strong> (caused by deliver-resources jobs)</td><td>1.6.4850</td></tr>
+        <tr><td>Pawns passing through friendly and enemy blockers</td><td>1.6.4850</td></tr>
+        <tr><td>Construct cache not respecting forced orders</td><td>1.6.4850</td></tr>
+        <tr><td>Raiders pathing straight through doors to trash newly blocked things</td><td>1.6.4566</td></tr>
+        <tr><td>Mechanoids repairing too fast at lower tick rates</td><td>1.6.4850</td></tr>
+        <tr><td>Bloodrage hediff increasing/decreasing too slowly at lower tick rates</td><td>1.6.4850</td></tr>
+      </table>
+      <div class="tip good">
+        <strong>✅ Practical call:</strong> if "pawns do nothing at all" happens on a version older than 1.6.4850 and you have ruled out work types, priorities, areas and paths, it is probably this official bug. Updating to 1.6.4850 resolves it.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">5.</span> Saves and loading</h3>
+      <table>
+        <tr><th>Symptom</th><th>Fixed in</th></tr>
+        <tr><td>Record-related errors after loading a non-Biotech save with Biotech enabled</td><td>1.6.4535</td></tr>
+        <tr><td>Save failing when referencing the world, breaking the incident queue for world-targeted incidents</td><td>1.6.4543</td></tr>
+        <tr><td>Pawns deleted when dryads are taken onto a gravship without their tree</td><td>1.6.4543</td></tr>
+      </table>
+      <p>These three explain "loading a save after changing version throws errors". Check this section before blaming mods.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">6.</span> Performance</h3>
+      <table>
+        <tr><th>Symptom</th><th>Fixed in</th></tr>
+        <tr><td>Clear frame drop when the world map is open</td><td>1.6.4528</td></tr>
+        <tr><td>Bad performance in the royal title quest when the throne room is not enclosed</td><td>1.6.4528</td></tr>
+        <tr><td>Lag when selecting many beds on a late-game map</td><td>1.6.4630</td></tr>
+        <tr><td>Performance issues with lots of unbuildable blueprints</td><td>1.6.4850</td></tr>
+        <tr><td>Vacuum resistance stat not cached, causing heavy drops with many blueprints</td><td>1.6.4543</td></tr>
+      </table>
+      <p>Related: on 1.7 with the Waylith engine, Ludeon measured about <strong>2.2×</strong> better performance on a late-game colony, and a 1500-mod pack loading in 6 minutes instead of 14. That is a test branch though — see the 1.7 notes on <a href="startup-crash.html">Startup Crash</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">7.</span> Is this my setup or a known bug?</h3>
+      <p>Ask in this order:</p>
+      <ol>
+        <li><strong>Does it reproduce in vanilla</strong> (all mods disabled)? If yes, it is probably the game itself — check the tables above.</li>
+        <li><strong>Is your version older than the listed fix?</strong> Update first, stop fiddling with mods.</li>
+        <li><strong>Does the symptom match an entry?</strong> Then you are done diagnosing.</li>
+        <li><strong>Not in the table, still reproduces in vanilla?</strong> Possibly an unfixed bug — report it on the official development Discord.</li>
+        <li><strong>Only happens with mods loaded?</strong> Then it is mod-related — see <a href="mod-red-text.html">Mod Red Text</a>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">📌</span> Version timeline: what you are missing</h3>
+      <table>
+        <tr><th>Version</th><th>Date</th><th>Fixes in that release</th></tr>
+        <tr><td>1.6.4528</td><td>2025-07-22</td><td>73 fixes</td></tr>
+        <tr><td>1.6.4535</td><td>2025-07-29</td><td>59 fixes</td></tr>
+        <tr><td>1.6.4543</td><td>2025-08-06</td><td>23 fixes</td></tr>
+        <tr><td>1.6.4566</td><td>2025-08-28</td><td>99 fixes</td></tr>
+        <tr><td>1.6.4630</td><td>2025-10-31</td><td>~40 fixes</td></tr>
+        <tr><td>1.6.4850</td><td>2026-06-08</td><td>~60 fixes</td></tr>
+      </table>
+      <p>If you are on anything older than 1.6.4528, you are missing over three hundred fixes. <strong>Updating the game beats installing any mod.</strong></p>
+      <div class="tip">
+        <strong>💡 Before updating:</strong> back up your save. Ludeon says these updates are save- and mod-compatible, but keeping your own copy never hurts.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="version-and-sources">
+    <h2 class="section-title">🔎 Version and source check</h2>
+    <div class="card">
+      <p><strong>Sources:</strong> Ludeon Studios official blog patch notes (Update 1.6.4528 / 1.6.4535 / 1.6.4543 / 1.6.4566 / 1.6.4630 / 1.6.4850 released, plus the 2026-10-12 Waylith / 1.7 announcement).</p>
+      <p><strong>Checked:</strong> scraped and compared on 2026-12-01.</p>
+      <p><strong>Note:</strong> this is an <strong>excerpt</strong>, not the full changelog. See the official posts for the complete list per version. Wording is adapted for readability; meaning follows the original.</p>
+      <p><strong>Official source:</strong> <a href="https://ludeon.com/blog/">ludeon.com/blog</a></p>
+    </div>
+  </section>
+
+
+  <nav class="page-nav">
+    <a href="mod-red-text.html" class="prev">
+      <span><span class="nav-label">Previous</span>🩸 Mod Red Text</span>
+    </a>
+    <a href="mods.html" class="next">
+      <span><span class="nav-label">Next</span>🧩 Mods</span>
+    </a>
+  </nav>
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+</main>
+
+<script>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('open'); }
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const clearBtn = document.getElementById('search-clear');
+  const noResults = document.getElementById('no-results');
+  const allCards = document.querySelectorAll('.card');
+  let totalVisible = 0;
+  clearBtn.classList.toggle('visible', q.length > 0);
+  if (!q) {
+    allCards.forEach(c => { c.classList.remove('hidden'); c.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); });
+    noResults.classList.remove('visible'); return;
+  }
+  allCards.forEach(card => {
+    if (card.textContent.toLowerCase().includes(q)) { card.classList.remove('hidden'); totalVisible++; highlightInCard(card, q); }
+    else { card.classList.add('hidden'); card.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); }
+  });
+  noResults.classList.toggle('visible', totalVisible === 0);
+}
+function highlightInCard(card, query) {
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.toLowerCase().includes(query) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    if (node.parentNode.classList.contains('search-highlight')) return;
+    const text = node.textContent, regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const frag = document.createDocumentFragment(); let lastIdx = 0, match;
+    while ((match = regex.exec(text)) !== null) { frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index))); const mark = document.createElement('mark'); mark.className = 'search-highlight'; mark.textContent = match[0]; frag.appendChild(mark); lastIdx = regex.lastIndex; }
+    if (lastIdx > 0) { frag.appendChild(document.createTextNode(text.slice(lastIdx))); node.parentNode.replaceChild(frag, node); }
+  });
+}
+function clearSearch() { document.getElementById('search-input').value = ''; doSearch(); document.getElementById('search-input').focus(); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('search-input').focus(); } if (e.key === 'Escape') { document.getElementById('search-input').blur(); clearSearch(); } });
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (isLight) { icon.textContent = '☀️'; label.textContent = 'Light Mode'; localStorage.setItem('rimworld-theme', 'light'); }
+  else { icon.textContent = '🌙'; label.textContent = 'Dark Mode'; localStorage.setItem('rimworld-theme', 'dark'); }
+}
+(function loadTheme() {
+  if (localStorage.getItem('rimworld-theme') === 'light') { document.body.classList.add('light'); document.getElementById('theme-icon').textContent = '☀️'; document.getElementById('theme-label').textContent = 'Light Mode'; }
+})();
+
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
+  function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+</script>
+</body>
+</html>
