@@ -232,7 +232,7 @@ var _hmt = _hmt || [];
       <p>The biggest 1.7 change is not content — it is the <strong>engine swap</strong>. Ludeon reports faster startup, map generation and large mod list loading, but a freshly released major version can still hit compatibility problems. Players already report “updated to 1.7, white screen then closes” on machines that run 1.6 fine.</p>
       <p><strong>How to tell it is the 1.7 engine:</strong> 1.6 starts on the same machine → 1.7 white-screens → all mods disabled, still fails → the log shows Waylith initialization errors.</p>
       <p><strong>How to fix:</strong> close the game, make sure no RimWorld process is left behind, then relaunch. For intermittent white screens, retry two or three times — that is a diagnostic step, not a guaranteed fix.</p>
-      <p>If it fails at the same stage every time, retrying is pointless. Save the log, verify files, update the test branch, and find the module that actually failed.</p>
+      <p>If it fails at the same stage every time, retrying is pointless. Save the log, verify files, update the official patch, and find the module that actually failed.</p>
       <div class="tip warn">
         <strong>⚠️ Rolling back to 1.6? Back up saves and mod config first.</strong> Ludeon says 1.7 saves load on 1.6, but <strong>never let a newer version overwrite your only save</strong>.
       </div>
@@ -248,7 +248,7 @@ var _hmt = _hmt || [];
         <strong>⚠️ Keep perspective:</strong> a missing output device is worth checking, but <strong>do not assume every MiniAudio crash is caused by one</strong>.
       </div>
       <p><strong>How to fix:</strong> Windows Settings → System → Sound, confirm a valid output device is detected; plug in headphones or speakers and set them as default; check audio drivers in Device Manager and confirm the Windows Audio service is running. Then relaunch and see whether the error is gone.</p>
-      <p>If it still fails, <strong>do not download "MiniAudio fix DLLs" and drop them into the game folder</strong>. Keep the log, wait for a test-branch fix, or stay on 1.6.</p>
+      <p>If it still fails, <strong>do not download "MiniAudio fix DLLs" and drop them into the game folder</strong>. Keep the log, wait for an official fix, or stay on 1.6.</p>
     </div>
 
     <div class="card">
@@ -257,7 +257,7 @@ var _hmt = _hmt || [];
       <p><strong>How to tell:</strong> is 1.7 the only version that fails; are your OS and drivers still supported by the hardware vendor; does the log show graphics API, device init or low-level runtime errors? If you see Vulkan errors, separate "missing graphics feature" from "driver failure" from "some other init step failed".</p>
       <p><strong>How to fix:</strong> update OS patches and official GPU drivers, then test 1.7 with no mods at all. If drivers are already the newest the hardware supports and it still fails, check Ludeon's follow-up notes and test feedback.</p>
       <div class="tip">
-        <strong>💡 Avoid the extremes:</strong> a new engine refusing to start does not mean your GPU is broken, and you should not edit the registry or disable system protections for a test branch. If 1.6 runs stably, staying on 1.6 is a perfectly good choice.
+        <strong>💡 Avoid the extremes:</strong> a new engine refusing to start does not mean your GPU is broken, and you should not edit the registry or disable system protections for a new release. If 1.6 runs stably, staying on 1.6 is a perfectly good choice.
       </div>
     </div>
 
@@ -283,7 +283,7 @@ var _hmt = _hmt || [];
       <h3><span class="emoji">📮</span> Still stuck? Post this instead of "it crashes"</h3>
       <p>Give people this information and you skip seven rounds of follow-up questions:</p>
       <ul>
-        <li>Game version: 1.6 / 1.7 unstable</li>
+        <li>Game version: 1.6 / 1.7</li>
         <li>OS: Windows 10 / 11 / other</li>
         <li>CPU, GPU, RAM</li>
         <li>Mods installed? How many?</li>
@@ -293,13 +293,13 @@ var _hmt = _hmt || [];
         <li>Already tried: verifying files, drivers, etc.</li>
         <li><strong>Player.log</strong>: attach the file or the key excerpt</li>
       </ul>
-      <p>Before posting, scan the log for your Windows username and local paths. Reproducible 1.7 test-branch issues can go to the official developer Discord.</p>
+      <p>Before posting, scan the log for your Windows username and local paths. Reproducible 1.7 issues can go to the official developer Discord.</p>
     </div>
 
     <div class="card">
       <h3><span class="emoji">✅</span> Final checklist, in order</h3>
       <ol>
-        <li>Confirm whether you are on 1.6 or 1.7 unstable</li>
+        <li>Confirm whether you are on 1.6 or 1.7</li>
         <li>Back up saves and mod config</li>
         <li>Disable all non-official mods and try vanilla</li>
         <li>Check physical RAM, page file and background programs</li>
@@ -316,8 +316,8 @@ var _hmt = _hmt || [];
   <section class="section" id="version-and-sources">
     <h2 class="section-title">🔎 Version and source check</h2>
     <div class="card">
-      <p><strong>Scope:</strong> RimWorld 1.6 stable main branch and the 1.7 unstable test branch.</p>
-      <p><strong>Version facts:</strong> as of November 30, 2026, 1.7 remains on the unstable branch while 1.6 is the main branch; 1.7 moves the engine from Unity to Waylith.</p>
+      <p><strong>Scope:</strong> RimWorld 1.6 and 1.7 stable releases.</p>
+      <p><strong>Version facts:</strong> 1.7 was released on December 3, 2026, moving the main branch from 1.6 to 1.7 and the engine from Unity to Waylith. Ludeon says 1.6 saves load on 1.7, and 1.7 saves also work if you go back to 1.6.</p>
       <p><strong>Sources:</strong> Ludeon's 1.7 announcement, official Steam announcements and community reports, the RimWorld Wiki log-location notes, and Chinese community (Tieba) discussion of mods and logs.</p>
       <p><strong>Not independently verified:</strong> the exact MiniAudio error text and stack trace come from community reports. We have not reproduced it on individual machines, and trigger conditions may vary by hardware.</p>
     </div>
