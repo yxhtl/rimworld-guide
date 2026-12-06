@@ -140,15 +140,16 @@ var _hmt = _hmt || [];
     <h2 class="section-title">🧩 Mods</h2>
 
     <div class="card" id="version-1-7">
-      <h3>Seeing 1.7 or a yellow mod warning? Check the branch.</h3>
-      <p>Ludeon's October 12, 2026 announcement put 1.7 on unstable, with main still on 1.6. A yellow warning may be old version metadata; it does not prove failure or guarantee mod-list compatibility. The announcement says 1.6/1.7 saves work in either version; check your particular mods and save.</p>
-      <p>Check the running version and the mod author's notes for a reproducible error. The older recommendations below are not a tested 1.7 compatibility list. Install frameworks only when required by your chosen mods and follow their authors' load-order instructions. This site has not tested 1.7; do not switch branches just for the version number.</p>
-      <p>Scope checked: 24 Oct 2026. <a href="https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/">Ludeon announcement</a> · <a href="https://github.com/pardeike/HarmonyRimWorld">Harmony author notes</a> · <a href="https://github.com/UnlimitedHugs/RimworldHugsLib">HugsLib author notes</a></p>
+      <h3>Seeing 1.7 or a yellow mod warning? Check the version first.</h3>
+      <p>Ludeon released 1.7 on December 3, 2026, moving the main branch from 1.6 to 1.7 and replacing Unity with Ludeon's own Waylith engine. Ludeon says the vast majority of mods keep working unchanged; a yellow “potentially unsupported” tag usually just means the version metadata is old, not that the mod is broken. 1.6 saves load on 1.7, and 1.7 saves still work if you go back to 1.6.</p>
+      <p>Older PCs: Ludeon says machines more than 12 years old without Vulkan support may not run 1.7. The game will tell you, and you can stay on 1.6.</p>
+      <p>After upgrading, check the running version and the mod author's 1.7 notes when a save fails to load or an error shows up. The older recommendations below are not an individually tested 1.7 compatibility list. Install frameworks only when required by your chosen mods and follow their authors' load-order instructions. When a mod author publishes a version marked 1.7-compatible, the yellow tag goes away.</p>
+      <p>Scope checked: 7 Dec 2026. <a href="https://ludeon.com/blog/2026/12/update-1-7-is-out-now/">1.7 release announcement</a> · <a href="https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/">Waylith engine announcement</a> · <a href="https://github.com/pardeike/HarmonyRimWorld">Harmony author notes</a> · <a href="https://github.com/UnlimitedHugs/RimworldHugsLib">HugsLib author notes</a></p>
       <p id="windows-player-log"><strong>Black screen or crash before the menu on Windows?</strong> Paste this default folder into the File Explorer address bar and press Enter.</p>
       <p><code style="overflow-wrap: anywhere">%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios</code></p>
       <ul>
         <li>In 1.6, look for <code>Player.log</code> in this folder. <a href="https://ludeon.com/forums/index.php?topic=58548.0">1.6 log location</a></li>
-        <li>In the 1.7 unstable builds checked, open the <code>Logs</code> folder to find <code>Player.log</code>. <a href="https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_Updates#Logs">1.7 test build log location</a></li>
+        <li>In 1.7, open the <code>Logs</code> folder to find <code>Player.log</code>. <a href="https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_Updates#Logs">1.7 log location</a></li>
       </ul>
       <p>Check that the file’s modified time matches your last launch. If you can’t find that run’s log, record the symptoms and game version.</p>
       <p><strong>Won’t launch, white screen, crash or stuck loading?</strong> The full triage flow — 30-second table, page file, antivirus, GPU drivers, log keyword table, and the 1.7 Waylith / MiniAudio cases — is on <a href="startup-crash.html">Startup Crash</a>.</p>

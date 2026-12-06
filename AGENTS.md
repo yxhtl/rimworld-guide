@@ -2,6 +2,22 @@
 
 发布必须执行 `bash release.sh`；如果当前终端是 PowerShell，则执行 `& 'C:\Program Files\Git\bin\bash.exe' .\release.sh`。不要直接运行 `git add`、`git commit` 或 `git push`。
 
+## 受限沙箱下 Git Bash 无法启动时
+
+在 DSH 的 `workspace-write` 模式下，Git Bash 启动即失败（`couldn't create signal pipe, Win32 error 5`，Win32 error 5 为 Access Denied）。同一命令在 `danger-full-access` 下正常，说明是 MSYS2 与 Windows 沙箱的兼容问题；具体哪一步权限被拒，未确认，不再继续深挖。
+
+遇到这种情况：
+
+- 日常保持 `workspace-write`，不要改成长期全权限
+- 只对**那一条** `release.sh` 命令申请单条沙箱外执行，即 pwsh 工具的 `sandbox_permissions` 参数；参数合法值以 DSH 当前工具定义为准，不要混用其他客户端的写法
+- 该参数按当前策略申请审批；需要人工批准时会等待。不保证所有版本、所有配置下都每次弹一次审批
+- 发布仍必须经过 `release.sh`，保留显式文件选择（未跟踪路径必须放在 `--` 后）等保护
+- 不要用带 token 的 URL 直接 push 作为常规发布方式。仅限紧急情况，用完必须在任务记录里写明原因和范围
+
+## 未验证项
+
+单条沙箱外执行目前只验证到 `release.sh` 的无参数检查路径（工作区状态、分支、远端读取）。带 `--push` 的暂存、提交、推送分支尚未在新方式下验证；凭证助手是否正常也未单独验证——`check_remotes` 用 `git ls-remote`，仓库为 PUBLIC 时可能是匿名读取，不经过凭据。下一次有实际发布需求时再验收，不额外制造发布。
+
 # 内容规划与去重
 
 每次推荐“下一步内容”前，必须先检索中英文现有页面、已存在的预览文件和当前计划文件；标题相近不够，必须核对用户场景、操作步骤和结论是否已经覆盖。

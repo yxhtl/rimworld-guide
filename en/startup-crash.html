@@ -131,7 +131,7 @@ var _hmt = _hmt || [];
     <div class="card">
       <h3>First, figure out which kind of failure you have</h3>
       <p>Clicking Play and nothing happens, a white screen then exit, stuck on the loading screen, or the game won't launch after adding mods — these look identical but have different causes. <strong>Do not reinstall the game first, and do not delete saves.</strong></p>
-      <p>Check your version first: as of November 30, 2026, <strong>1.6 is still the stable main branch</strong>. 1.7 sits on the unstable Steam branch, with the engine moved from Unity to Ludeon's own Waylith engine. Fixes for 1.6 do not all carry over to 1.7.</p>
+      <p>Check your version first: <strong>1.7 was released on December 3, 2026</strong>, moving the main branch from 1.6 to 1.7, with the engine moved from Unity to Ludeon's own Waylith engine. Fixes for 1.6 do not all carry over to 1.7.</p>
       <table>
         <tr><th>Symptom</th><th>Suspect first</th><th>Do this first</th></tr>
         <tr><td>Click Play, exits after a few seconds</td><td>Mods, engine init, runtime environment</td><td>Disable all mods</td></tr>
@@ -229,12 +229,12 @@ var _hmt = _hmt || [];
 
     <div class="card">
       <h3><span class="emoji">8.</span> 1.7 Waylith: white screens and intermittent launch failures</h3>
-      <p>The biggest 1.7 change is not content — it is the <strong>engine swap</strong>. Ludeon reports faster startup, map generation and large mod list loading, but a test branch can still hit compatibility problems. Players already report "updated to 1.7, white screen then closes" on machines that run 1.6 fine.</p>
+      <p>The biggest 1.7 change is not content — it is the <strong>engine swap</strong>. Ludeon reports faster startup, map generation and large mod list loading, but a freshly released major version can still hit compatibility problems. Players already report “updated to 1.7, white screen then closes” on machines that run 1.6 fine.</p>
       <p><strong>How to tell it is the 1.7 engine:</strong> 1.6 starts on the same machine → 1.7 white-screens → all mods disabled, still fails → the log shows Waylith initialization errors.</p>
       <p><strong>How to fix:</strong> close the game, make sure no RimWorld process is left behind, then relaunch. For intermittent white screens, retry two or three times — that is a diagnostic step, not a guaranteed fix.</p>
       <p>If it fails at the same stage every time, retrying is pointless. Save the log, verify files, update the test branch, and find the module that actually failed.</p>
       <div class="tip warn">
-        <strong>⚠️ Want stability? Stay off 1.7.</strong> Before switching back to 1.6, back up saves and mod config — and <strong>never let a newer version overwrite your only save</strong>.
+        <strong>⚠️ Rolling back to 1.6? Back up saves and mod config first.</strong> Ludeon says 1.7 saves load on 1.6, but <strong>never let a newer version overwrite your only save</strong>.
       </div>
     </div>
 
@@ -243,7 +243,7 @@ var _hmt = _hmt || [];
       <p>In November 2026, Steam Community users reported this on 1.7 startup:</p>
       <p><code style="overflow-wrap: anywhere">System.InvalidOperationException: miniaudio failed to initialize (-1)</code></p>
       <p>The stack points at <code>Waylith.Audio.MiniAudio</code>. One player verified files, disabled mods and reinstalled; 1.7 still would not start while 1.6 ran normally.</p>
-      <p><strong>How to tell:</strong> if the log shows <code>miniaudio failed to initialize</code>, move your focus from mods to audio. Possible causes: no usable audio output device, a disabled sound card, a Bluetooth headset or USB audio device reconnecting badly, an audio driver or service problem, or a MiniAudio defect in the 1.7 test branch itself.</p>
+      <p><strong>How to tell:</strong> if the log shows <code>miniaudio failed to initialize</code>, move your focus from mods to audio. Possible causes: no usable audio output device, a disabled sound card, a Bluetooth headset or USB audio device reconnecting badly, an audio driver or service problem, or a MiniAudio defect in 1.7 itself.</p>
       <div class="tip warn">
         <strong>⚠️ Keep perspective:</strong> a missing output device is worth checking, but <strong>do not assume every MiniAudio crash is caused by one</strong>.
       </div>

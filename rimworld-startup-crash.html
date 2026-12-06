@@ -139,7 +139,7 @@ var _hmt = _hmt || [];
     <div class="card">
       <h3>先分清是哪一种"启动不了"</h3>
       <p>点击开始游戏没反应、白屏后退出、卡在加载界面、装了 MOD 就进不去——这四种看起来一样，原因完全不同。<strong>不要一上来就重装游戏，更不要删存档。</strong></p>
-      <p>先确认版本：截至 2026 年 11 月 30 日，<strong>1.6 仍是正式主线</strong>，1.7 处于 Steam 的 unstable 测试分支，引擎已从 Unity 换成 Ludeon 自研的 Waylith。1.6 的修复方法不能全部照搬到 1.7。</p>
+      <p>先确认版本：<strong>1.7 已于 2026 年 12 月 3 日正式发布</strong>，主分支从 1.6 升到 1.7，引擎由 Unity 换成 Ludeon 自研的 Waylith。1.6 的修复方法不能全部照搬到 1.7。</p>
       <table>
         <tr><th>你看到的症状</th><th>优先怀疑</th><th>第一步做什么</th></tr>
         <tr><td>点启动，几秒后自动退出</td><td>MOD、引擎初始化、运行环境</td><td>禁用全部 MOD</td></tr>
@@ -237,12 +237,12 @@ var _hmt = _hmt || [];
 
     <div class="card">
       <h3><span class="emoji">8.</span> 1.7 Waylith：白屏和偶发启动失败</h3>
-      <p>1.7 最大的变化不是加内容，是<strong>换引擎</strong>。官方说新引擎在启动速度、地图生成、大 MOD 列表加载上有改进，但测试阶段仍可能出现兼容问题，社区已有"升级 1.7 后白屏随即关闭、同一台机器 1.6 却能启动"的反馈。</p>
+      <p>1.7 最大的变化不是加内容，是<strong>换引擎</strong>。官方说新引擎在启动速度、地图生成、大 MOD 列表加载上有改进，但刚转正式版，仍可能出现兼容问题，社区已有"升级 1.7 后白屏随即关闭、同一台机器 1.6 却能启动"的反馈。</p>
       <p><strong>怎么判断是 1.7 引擎问题：</strong>同一台电脑 1.6 能正常进入 → 切到 1.7 才白屏 → 禁用所有 MOD 问题依旧 → 日志里出现 Waylith 相关初始化异常。</p>
       <p><strong>怎么修：</strong>先关游戏，确认没有残留的 RimWorld 进程，再启动。偶发白屏可以有限度地重试两三次，这只是排查手段，不是官方保证有效的修复。</p>
       <p>如果连续多次都崩在同一阶段，继续点启动没意义。这时保存日志、验证文件、更新测试分支补丁，去查日志里实际失败的模块。</p>
       <div class="tip warn">
-        <strong>⚠️ 想稳定玩就别停在 1.7。</strong>切回 1.6 前先备份存档和 MOD 配置，<strong>尤其不要用新版本覆盖你唯一的旧存档</strong>。
+        <strong>⚠️ 想回退 1.6 的话，先备份存档和 MOD 配置。</strong>官方说 1.7 存档能在 1.6 加载，但<strong>别用新版本覆盖你唯一的旧存档</strong>。
       </div>
     </div>
 
@@ -256,14 +256,14 @@ var _hmt = _hmt || [];
         <strong>⚠️ 注意分寸：</strong>没有音频输出设备值得检查，但<strong>不能仅凭这条日志就认定所有 MiniAudio 崩溃都是缺设备</strong>。
       </div>
       <p><strong>怎么修：</strong>到 Windows 设置 → 系统 → 声音，确认能识别正常输出设备；插上耳机或音箱并设为默认设备；设备管理器里查音频驱动，确认 Windows Audio 服务在运行。然后重启游戏，看异常是否消失。</p>
-      <p>还是失败的话，<strong>不要下载所谓"MiniAudio 修复 DLL"去替换游戏文件</strong>。更安全的选择是保留日志等测试分支修复，或者暂时用 1.6。</p>
+      <p>还是失败的话，<strong>不要下载所谓"MiniAudio 修复 DLL"去替换游戏文件</strong>。更安全的选择是保留日志等官方修复，或者暂时用 1.6。</p>
     </div>
 
     <div class="card">
       <h3><span class="emoji">10.</span> 1.7 特有：旧硬件兼容性</h3>
       <p>Waylith 是新引擎，图形和运行环境跟 Unity 不一样。<strong>能跑 1.6，不代表一定能跑 1.7。</strong></p>
       <p><strong>怎么判断：</strong>看三点——是不是只有 1.7 起不来、当前系统和驱动是否还在硬件厂商支持期、日志里有没有图形接口或底层初始化相关异常。出现 Vulkan 相关错误时，要分清是缺图形功能、驱动异常，还是别的初始化步骤失败。</p>
-      <p><strong>怎么修：</strong>先更新系统补丁和官方显卡驱动，再用完全不加载 MOD 的 1.7 测一次。驱动已经是硬件支持的最新版还起不来，就去查官方后续更新和测试反馈。</p>
+      <p><strong>怎么修：</strong>先更新系统补丁和官方显卡驱动，再用完全不加载 MOD 的 1.7 测一次。驱动已经是硬件支持的最新版还起不来，就去查官方后续更新和 1.7 反馈。</p>
       <div class="tip">
         <strong>💡 别走极端：</strong>新引擎跑不了不等于"显卡坏了"；为了玩测试版去改注册表、关系统防护这类网上未经验证的操作，也不用试。电脑能稳定跑 1.6，继续用 1.6 完全合理。
       </div>
@@ -291,7 +291,7 @@ var _hmt = _hmt || [];
       <h3><span class="emoji">📮</span> 排查完了还是不行，这样发帖才有人回</h3>
       <p>别只发一句"游戏闪退了怎么办"。按这个格式给信息，能省掉来回问的七八轮：</p>
       <ul>
-        <li>游戏版本：1.6 / 1.7 unstable</li>
+        <li>游戏版本：1.6 / 1.7</li>
         <li>系统版本：Windows 10 / 11 / 其他</li>
         <li>CPU、显卡、内存</li>
         <li>是否安装 MOD，装了多少</li>
@@ -301,13 +301,13 @@ var _hmt = _hmt || [];
         <li>已经试过什么：验证文件、查驱动等</li>
         <li><strong>Player.log</strong>：附文件或关键片段</li>
       </ul>
-      <p>贴日志前检查一下里面的 Windows 用户名和本地路径，别把自己的隐私一起发出去。1.7 测试版的可复现问题，可以通过官方开发 Discord 反馈。</p>
+      <p>贴日志前检查一下里面的 Windows 用户名和本地路径，别把自己的隐私一起发出去。1.7 的可复现问题，可以通过官方开发 Discord 反馈。</p>
     </div>
 
     <div class="card">
       <h3><span class="emoji">✅</span> 最后：按这个顺序走一遍</h3>
       <ol>
-        <li>确认版本是 1.6 还是 1.7 unstable</li>
+        <li>确认版本是 1.6 还是 1.7</li>
         <li>备份存档和 MOD 配置</li>
         <li>禁用所有非官方 MOD，试纯原版启动</li>
         <li>查物理内存、虚拟内存和后台程序</li>
@@ -324,8 +324,8 @@ var _hmt = _hmt || [];
   <section class="section" id="version-and-sources">
     <h2 class="section-title">🔎 版本与资料核验</h2>
     <div class="card">
-      <p><strong>适用范围：</strong>RimWorld 1.6 正式主线、1.7 unstable 测试分支。</p>
-      <p><strong>版本事实：</strong>截至 2026 年 11 月 30 日，1.7 仍为 unstable 分支，主分支为 1.6；1.7 将引擎从 Unity 迁移到 Waylith。</p>
+      <p><strong>适用范围：</strong>RimWorld 1.6 与 1.7 正式版。</p>
+      <p><strong>版本事实：</strong>1.7 于 2026 年 12 月 3 日正式发布，主分支从 1.6 升到 1.7，引擎从 Unity 迁移到 Waylith；官方说 1.6 存档可在 1.7 加载，1.7 存档也能回退到 1.6。</p>
       <p><strong>资料来源：</strong>Ludeon 官方 1.7 公告、Steam 官方公告与社区反馈、RimWorld Wiki 日志位置说明、中文社区（贴吧）MOD 与日志相关讨论。</p>
       <p><strong>未独立验证项：</strong>MiniAudio 具体报错文本与堆栈来自社区反馈，本站未逐台复现；不同硬件的触发条件可能不同。</p>
     </div>

@@ -142,15 +142,16 @@ var _hmt = _hmt || [];
     <h2 class="section-title">🧩 Mod 推荐</h2>
 
     <div class="card" id="version-1-7">
-      <h3>看到1.7或黄色Mod提示，先确认分支</h3>
-      <p>按Ludeon 2026年10月12日公告，1.7当时在unstable测试分支，主分支仍为1.6。黄色提示可能只是版本标记未更新，不等于已证实故障，也不保证整套Mod兼容。公告说1.6/1.7存档可互读；具体Mod与旧档仍需核验。</p>
-      <p>先看实际运行版本，出现报错或进档失败时查对应Mod作者说明。下方旧推荐清单不是1.7兼容名单；框架只在所选Mod明确依赖时安装，加载顺序按作者要求核对。本站未独立测试1.7，不建议只为版本数字切换分支。</p>
-      <p>范围核查：2026-10-24。<a href="https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/">Ludeon原公告</a> · <a href="https://github.com/pardeike/HarmonyRimWorld">Harmony作者说明</a> · <a href="https://github.com/UnlimitedHugs/RimworldHugsLib">HugsLib作者说明</a></p>
+      <h3>看到1.7或黄色Mod提示，先确认版本</h3>
+      <p>Ludeon 已于 2026 年 12 月 3 日正式发布 1.7，主分支从 1.6 升到 1.7，引擎由 Unity 换成自研的 Waylith。官方说法是绝大多数 MOD 不用改就能继续用；部分 MOD 在列表里显示黄色「可能不支持」，只是因为版本号没更新，不等于真的坏了。1.6 存档能在 1.7 加载，1.7 存档也能回退到 1.6。</p>
+      <p>老电脑注意：官方说超过 12 年、不支持 Vulkan 的机器可能跑不了 1.7，游戏会给出提示，这种情况可以继续留在 1.6。</p>
+      <p>升级后先看实际运行版本，进档失败或报错时查对应 MOD 作者的 1.7 说明。下方旧推荐清单不是逐条实测的 1.7 兼容名单；框架只在所选 MOD 明确依赖时安装，加载顺序按作者要求核对。MOD 作者发布标记为 1.7 兼容的版本后，黄色提示会消失。</p>
+      <p>范围核查：2026-12-07。<a href="https://ludeon.com/blog/2026/12/update-1-7-is-out-now/">1.7 正式发布公告</a> · <a href="https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/">Waylith 引擎公告</a> · <a href="https://github.com/pardeike/HarmonyRimWorld">Harmony作者说明</a> · <a href="https://github.com/UnlimitedHugs/RimworldHugsLib">HugsLib作者说明</a></p>
       <p id="windows-player-log"><strong>Windows 启动黑屏或闪退，进不了主菜单？</strong>在文件资源管理器的地址栏粘贴下面的默认目录，按回车。</p>
       <p><code style="overflow-wrap: anywhere">%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios</code></p>
       <ul>
         <li>1.6 在这个目录里找 <code>Player.log</code>。<a href="https://ludeon.com/forums/index.php?topic=58548.0">1.6 日志位置</a></li>
-        <li>1.7 已核对的 unstable 测试版要进入 <code>Logs</code> 文件夹找 <code>Player.log</code>。<a href="https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_Updates#Logs">1.7 测试版日志位置</a></li>
+        <li>1.7 要进入 <code>Logs</code> 文件夹找 <code>Player.log</code>。<a href="https://rimworldwiki.com/wiki/Modding_Tutorials/RimWorld_1.7_Mod_Updates#Logs">1.7 日志位置</a></li>
       </ul>
       <p>看文件的修改时间是否对应刚才那次启动。找不到这次的日志时，先记录具体症状和运行版本。</p>
       <p><strong>启动不了、白屏、闪退、卡在加载界面？</strong>完整排查流程（30 秒自查表、虚拟内存、杀毒误杀、显卡驱动、日志关键词对照、1.7 Waylith 与 MiniAudio 专项）见<a href="rimworld-startup-crash.html">启动崩溃排查</a>。</p>
