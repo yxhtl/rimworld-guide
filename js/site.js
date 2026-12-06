@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const VERSION = 'RimWorld 1.6.x';
+  const VERSION = 'RimWorld 1.6.x / 1.7';
   const CHECKED_ON = '2026-09-12';
   const UPDATE_LOG = 'https://steamcommunity.com/app/294100/announcements/';
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith('en');
@@ -72,8 +72,8 @@
     panel.className = 'evidence-panel';
     panel.setAttribute('aria-label', isEnglish ? 'Guide update and sources' : '攻略版本与来源');
     panel.innerHTML = isEnglish
-      ? `<strong>Evidence note · ${pageLabel}</strong><p>Applies to <a data-source-link href="${UPDATE_LOG}" target="_blank" rel="noopener noreferrer">${VERSION}</a>. Last checked: <time datetime="${CHECKED_ON}">${CHECKED_ON}</time>. Recommendations are editorial decisions built from the references below, not a claim of personal playtesting.</p><ul>${sourceItems}</ul><p class="source-disclosure"><a href="sources.html">How this site checks sources →</a></p>`
-      : `<strong>证据说明 · ${pageLabel}</strong><p>适用版本：<a data-source-link href="${UPDATE_LOG}" target="_blank" rel="noopener noreferrer">${VERSION}</a>；最后核对：<time datetime="${CHECKED_ON}">${CHECKED_ON}</time>。文中的取舍建议基于下列资料整理，不冒充个人实测。</p><ul>${sourceItems}</ul><p class="source-disclosure"><a href="sources.html">查看本站来源与核对方法 →</a></p>`;
+      ? `<strong>Evidence note · ${pageLabel}</strong><p>Applies to <a data-source-link href="${UPDATE_LOG}" target="_blank" rel="noopener noreferrer">${VERSION}</a>. Last checked: <time datetime="${CHECKED_ON}">${CHECKED_ON}</time>. 1.7 is an engine swap (Unity to Waylith) and Ludeon says gameplay is unchanged; this panel was checked against 1.6, so confirm exact values in your 1.7 game. Recommendations are editorial decisions built from the references below, not a claim of personal playtesting.</p><ul>${sourceItems}</ul><p class="source-disclosure"><a href="sources.html">How this site checks sources →</a></p>`
+      : `<strong>证据说明 · ${pageLabel}</strong><p>适用版本：<a data-source-link href="${UPDATE_LOG}" target="_blank" rel="noopener noreferrer">${VERSION}</a>；最后核对：<time datetime="${CHECKED_ON}">${CHECKED_ON}</time>。1.7 为引擎更换（Unity → Waylith），官方称玩法不变，本面板信息基于 1.6 核对，1.7 下具体数值以游戏内为准。文中的取舍建议基于下列资料整理，不冒充个人实测。</p><ul>${sourceItems}</ul><p class="source-disclosure"><a href="sources.html">查看本站来源与核对方法 →</a></p>`;
     breadcrumb.insertAdjacentElement('afterend', panel);
   }
 
