@@ -142,6 +142,7 @@ body.light .toggle-thumb::after { transform: translateX(16px); }
 
 /* ========== Light Theme ========== */
 body.light { --bg: #f4f4f6; --bg-card: #ffffff; --bg-sidebar: #f0f0f3; --border: #d8d8de; --text: #3a3a44; --text-muted: #888896; --accent: #b87050; --accent-dim: #8a5040; }
+body.light .legal-disclaimer { color: #5f5f6b; }
 body.light .tip { background: rgba(90,159,212,0.08); }
 body.light .tip.warn { background: rgba(192,57,43,0.06); }
 body.light .tip.good { background: rgba(68,170,153,0.06); }
