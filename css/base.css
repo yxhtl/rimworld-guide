@@ -83,3 +83,8 @@ main { flex: 1; overflow-y: auto; }
 
 /* ========== Print ========== */
 @media print { nav.sidebar, .mobile-nav-toggle { display: none; } }
+
+/* ========== EULA Required Disclaimer ========== */
+.legal-disclaimer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; line-height: 1.65; color: var(--text-muted); }
+.legal-disclaimer p { margin: 0 0 6px; }
+.legal-disclaimer p:last-child { margin-bottom: 0; }
