@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script>
+  if (location.hostname === "rimworld.yxhtl.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-HM32STKNVV');
+    var analyticsScript = document.createElement('script');
+    analyticsScript.async = true;
+    analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';
+    document.head.appendChild(analyticsScript);
+  }
+</script><script>var _hmt=_hmt||[];(function(){var hm=document.createElement('script');hm.async=true;hm.src='https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451';document.head.appendChild(hm)})();</script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="RimWorld 有毒垃圾怎么处理：垃圾袋和地面污染要分开治。垃圾分解器、空投、冷冻、清污泵四种路线的成本、速度与后果对比。">
+  <link rel="canonical" href="https://rimworld.yxhtl.com/rimworld-toxic-waste.html">
+  <meta property="og:title" content="RimWorld 有毒垃圾处理：垃圾袋和地面污染分开治 | RimWorld 攻略站"><meta property="og:description" content="垃圾分解器、空投、冷冻、清污泵四条路线的代价对比，以及清污泵把地面污染变回垃圾袋这个循环。"><meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png"><meta property="og:url" content="https://rimworld.yxhtl.com/rimworld-toxic-waste.html"><meta property="og:type" content="website"><meta property="og:site_name" content="RimWorld 攻略站"><meta name="twitter:card" content="summary_large_image"><title>RimWorld 有毒垃圾处理攻略：Toxic Wastepack 怎么清除 | RimWorld 攻略站</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/guide.css"><script src="js/site.js" defer></script>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-1144351391267204">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1144351391267204" crossorigin="anonymous"></script>
+</head>
+<body>
+  <button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-label="菜单">☰</button><div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <nav class="sidebar" id="sidebar"><div class="sidebar-logo"><div class="logo-title">🪐 RimWorld 攻略站</div><p>从活下去，到活得好</p></div><div class="lang-switcher"><span class="active">中文</span> | <a href="en/">English</a></div><div class="nav-section">导航</div><a href="/" class="nav-item"><span class="icon">🏠</span> 攻略总览</a><div class="nav-section">新手必备</div><a href="rimworld-guide-getting-started.html" class="nav-item"><span class="icon">🚀</span> 开局生存指南 <span class="nav-badge">P0</span></a><a href="rimworld-guide-base-building.html" class="nav-item"><span class="icon">🏠</span> 基地建设攻略 <span class="nav-badge">P0</span></a>
+  <a href="rimworld-guide-second-colony.html" class="nav-item"><span class="icon">🗺️</span> 开分基地</a><a href="rimworld-guide-temperature.html" class="nav-item"><span class="icon">🌡️</span> 温度与冷藏 <span class="nav-badge">P0</span></a><a href="rimworld-guide-farming.html" class="nav-item"><span class="icon">🌾</span> 种植攻略 <span class="nav-badge">P0</span></a><div class="nav-section">急救流程</div><a href="rimworld-food-emergency.html" class="nav-item"><span class="icon">🍲</span> 食物断供</a><a href="rimworld-power-emergency.html" class="nav-item"><span class="icon">⚡</span> 停电急救</a><a href="rimworld-fire-emergency.html" class="nav-item"><span class="icon">🔥</span> 起火急救</a><a href="rimworld-toxic-fallout.html" class="nav-item"><span class="icon">☣️</span> 毒雾急救</a><a href="rimworld-toxic-waste.html" class="nav-item active"><span class="icon">🛢️</span> 有毒垃圾</a><a href="rimworld-defense-check.html" class="nav-item"><span class="icon">🛡️</span> 防守检查</a><a href="rimworld-mental-break.html" class="nav-item"><span class="icon">🧠</span> 精神崩溃</a>  <div class="nav-section">故障排查</div>
+  <a href="rimworld-startup-crash.html" class="nav-item"><span class="icon">🚑</span> 启动崩溃排查</a>
+  <a href="rimworld-mod-red-text.html" class="nav-item"><span class="icon">🩸</span> MOD 红字诊断</a>
+  <a href="rimworld-fixed-bug-list.html" class="nav-item"><span class="icon">🩹</span> 已修复 bug 对照</a>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题"><span id="theme-icon">🌙</span> <span id="theme-label">深色模式</span><span class="toggle-thumb"></span></button><div class="nav-footer"><a href="about.html">📖 关于本站</a> · <a href="privacy.html">🔒 隐私政策</a></div></nav>
+  <main><div class="breadcrumb"><a href="/">攻略总览</a> / 有毒垃圾</div>
+  <h1 class="page-title">RimWorld 有毒垃圾处理攻略</h1><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" id="search-input" placeholder="搜索本页内容…" oninput="doSearch()"><button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="清空搜索">✕</button></div><div class="no-results" id="no-results"><span class="icon">🔍</span><p>没找到，换个词试试？</p></div>
+    <div class="page-toc"><h4>📑 本页目录</h4><ol><li><a href="#two-things">先分清两件事</a></li><li><a href="#where">垃圾袋从哪来</a></li><li><a href="#routes">四条处理路线对比</a></li><li><a href="#choose">按阶段选路线</a></li><li><a href="#ground">地面污染怎么清</a></li><li><a href="#traps">四个坑</a></li></ol></div>
+    <section class="section"><h2 class="section-title">🛢️ 有毒垃圾：先把「垃圾袋」和「地面污染」拆开治</h2>
+      <div class="card" id="two-things"><h3><span class="emoji">1.</span> 90% 的人一开始就混了：这是两个问题</h3>
+      <p>生物科技 DLC 里的污染问题，其实是两层：</p>
+      <table><tr><th>对象</th><th>是什么</th><th>怎么处理</th></tr><tr><td>有毒垃圾袋（Toxic wastepack）</td><td>一袋一袋的实体物品，会腐烂</td><td>见下方四条路线</td></tr><tr><td>地面污染（Pollution）</td><td>地上被污染的地格，植物死、土地荒</td><td>清污泵或手动清除</td></tr></table>
+      <p>把它们混在一起想，就会陷入"我明明清了污染怎么又冒出一堆垃圾袋"的死循环——因为清理地面污染本身就会产出垃圾袋。</p>
+      <div class="tip warn"><strong>⚠️ 关键循环：</strong>清污泵和手动清理，都是把地面污染「打包」成垃圾袋。也就是说清地面这一步不会让垃圾消失，只是把它从地上换成袋子里。袋子还得另外处理。</div></div>
+
+      <div class="card" id="where"><h3><span class="emoji">2.</span> 垃圾袋从哪来</h3>
+      <p>主要两个来源：</p>
+      <ol><li><strong>机械体相关建筑运行</strong>——机械师路线必然会持续产出。</li><li><strong>清理被污染的地面</strong>——约每 6 格污染产出 1 袋。</li></ol>
+      <p>放着不管的后果是腐烂，然后向外释放污染，再污染更多地格，地格再被清理时产出更多袋子。所以这东西有滚雪球的性质，<strong>越早管越省事</strong>。</p></div>
+
+      <div class="card" id="routes"><h3><span class="emoji">3.</span> 四条处理路线，各有各的代价</h3>
+      <p>官方对这个问题的原话是：<em>"Most means of destroying wastepacks have some sort of consequence."</em>（大多数销毁垃圾袋的方式都有代价。）所以不是选最好的，是选你当前能承受的代价。</p>
+      <table><tr><th>路线</th><th>怎么做</th><th>代价 / 限制</th><th>适合什么时候</th></tr>
+      <tr><td><strong>垃圾分解器</strong></td><td>建 Wastepack atomizer，放进垃圾袋后自动分解</td><td>耗电约 400W；最多存 10 袋；约 8.33 分钟分解 1 袋，一天 2 袋；前期科技拿不到</td><td>中后期、机械师长期路线</td></tr>
+      <tr><td><strong>空投运走</strong></td><td>用运输舱把垃圾袋打到远处</td><td>会降低一个派系的好感，至少 -1，距离越近、数量越多掉得越狠</td><td>急需腾地方、且能接受掉好感</td></tr>
+      <tr><td><strong>冷冻保存</strong></td><td>扔进冷库冻起来，拖延腐烂</td><td>只是暂停，不销毁；要占冷库空间和电</td><td>临时过渡，等科技或等机会</td></tr>
+      <tr><td><strong>清污泵</strong></td><td>自动清理所在区域的地面污染</td><td>清完变成垃圾袋，回到第一步；约 10.9 格范围，1 台对应约 2 台排污发电机</td><td>地面已经污染了，先止损</td></tr></table></div>
+
+      <div class="card" id="choose"><h3><span class="emoji">4.</span> 按阶段选，别一上来就想彻底解决</h3>
+      <table><tr><th>你现在的阶段</th><th>推荐组合</th><th>为什么</th></tr>
+      <tr><td>刚出机械体，还没科技</td><td>冷冻 + 少量空投</td><td>分解器还没解锁，先别让袋子腐烂扩散</td></tr>
+      <tr><td>正在铺机械师产线</td><td>清污泵 + 冷冻缓冲</td><td>清污泵控制地面，冷冻拖住袋子等分解器</td></tr>
+      <tr><td>科技到位</td><td>垃圾分解器为主</td><td>唯一能真正销毁且不惹人的路线，慢但干净</td></tr>
+      <tr><td>已被污染逼到墙角</td><td>先清污泵止血，再空投一部分</td><td>先让地面恢复，袋子挑着扔，别把好感一次送光</td></tr></table>
+      <div class="tip good"><strong>✅ 判断标准：</strong>看你的垃圾产出速度。如果分解器一天 2 袋的消化速度赶不上产出，说明要么加台数，要么得接受定期空投——这个矛盾躲不掉。</div></div>
+
+      <div class="card" id="ground"><h3><span class="emoji">5.</span> 地面污染：能清，但清完要接得住</h3>
+      <p>地面污染的处理有两条路：</p>
+      <ol><li><strong>清污泵：</strong>通电后自动清理范围内污染，不用人冒险。</li><li><strong>手动清除：</strong>在区域面板里指派，殖民者手工清，但会接触污染、累积毒性。</li></ol>
+      <p>两条路都会产出垃圾袋，所以清之前先确认：<strong>你有地方放这些袋子吗？</strong>没有就先别清，不然只是把地上问题搬进冷库。</p></div>
+
+      <div class="card" id="traps"><h3><span class="emoji">6.</span> 四个容易踩的坑</h3>
+      <ol>
+      <li><strong>以为冻起来就完事了。</strong>冷冻只是暂停腐烂，袋子还在，数量还在涨。它买的是时间，不是解决方案。</li>
+      <li><strong>把垃圾空投给友好派系。</strong>掉好感是有下限的（至少 -1），长期反复扔会把一个本来能贸易的派系变成敌对。扔之前看一眼派系关系。</li>
+      <li><strong>先清地面，把垃圾袋堆爆冷库。</strong>清污泵一开，袋子会成批出现。冷库容量不够就会溢出腐烂，等于原地循环。</li>
+      <li><strong>忘了机械体还在产。</strong>只要机械师建筑在跑，垃圾就一直在产。所有处理手段都是"消化速度"问题，不是"清空"问题。</li>
+      </ol>
+      <div class="tip warn"><strong>⚠️ 一句话总结：</strong>有毒垃圾不是一个能"解决掉"的问题，是一个要长期维持收支平衡的资源账。</div></div>
+    </section>
+    <section class="section" id="version-and-sources"><h2 class="section-title">🔎 版本与资料核验</h2><div class="card"><p><strong>适用范围：</strong>生物科技（Biotech）DLC 的污染机制；最后核验：2026-12-10。<strong>1.7 说明：</strong>1.7 是引擎更换（Unity → Waylith），官方称玩法不变；本页数据基于 1.6 系列，具体数值以游戏内为准，DLC 与 Mod 可能改变处理方式。</p><p><strong>本页依据：</strong><a href="https://rimworldwiki.com/wiki/Toxic_wastepack" target="_blank" rel="noopener">RimWorld Wiki：Toxic wastepack</a>、<a href="https://rimworldwiki.com/wiki/Pollution" target="_blank" rel="noopener">RimWorld Wiki：Pollution</a>、<a href="https://store.steampowered.com/news/app/294100" target="_blank" rel="noopener">Ludeon：Biotech 发布公告（Steam）</a>。</p><p><strong>未核实项：</strong>部分中文资料提到"焚化炉"处理路线，本页未收录，因为未在官方来源确认该设施存在。请以游戏内实际可用设施为准。</p></div></section>
+    <section class="section"><h2 class="section-title">其他急救页</h2><div class="emergency-links"><a href="rimworld-toxic-fallout.html">☣️ 毒雾急救</a><a href="rimworld-food-emergency.html">🍲 食物断供急救</a><a href="rimworld-power-emergency.html">⚡ 停电急救</a><a href="rimworld-fire-emergency.html">🔥 起火急救</a><a href="rimworld-disease-emergency.html">🩺 疾病与感染</a><a href="rimworld-defense-check.html">🛡️ 防守检查</a></div></section>
+    <nav class="page-nav"><a href="rimworld-toxic-fallout.html" class="prev"><span><span class="nav-label">上一页</span>☣️ 毒雾急救</span></a><a href="rimworld-defense-check.html" class="next"><span><span class="nav-label">下一页</span>🛡️ 防守检查</span></a></nav><button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="回到顶部">↑</button>
+    <div class="legal-disclaimer">
+    <p>Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</p>
+    <p>本站为非官方《边缘世界》攻略站，与 Ludeon Studios Inc. 无隶属关系，亦未获其背书。游戏名称、相关素材与内容的商标及著作权归 Ludeon Studios Inc. 所有。</p>
+  </div>
+</main>
+</body>
+</html>
