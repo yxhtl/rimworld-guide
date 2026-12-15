@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  if (location.hostname === "rimworld.yxhtl.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-HM32STKNVV');
+    var analyticsScript = document.createElement('script');
+    analyticsScript.async = true;
+    analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';
+    document.head.appendChild(analyticsScript);
+  }
+</script>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+</script>
+<script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="1.7 于 12 月 3 日发布，Unity 换成自研 Waylith 引擎。官方测试：后期殖民地快 2.2 倍，1500 个 mod 加载从 14 分钟降到 6 分钟。存档双向兼容，黄标只是版本号没改。">
+<meta name="keywords" content="RimWorld 1.7, 边缘世界 1.7, Waylith, 环世界 1.7, 更新, Vulkan, 存档兼容">
+<link rel="canonical" href="https://rimworld.yxhtl.com/rimworld-1-7.html">
+<link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-1-7.html">
+<link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/1-7.html">
+<link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-1-7.html">
+<meta property="og:title" content="RimWorld 1.7 更新了什么：Waylith 引擎、性能、存档和 Mod 兼容">
+<meta property="og:description" content="1.7 于 12 月 3 日发布，Unity 换成自研 Waylith 引擎。官方测试：后期殖民地快 2.2 倍，1500 个 mod 加载从 14 分钟降到 6 分钟。存档双向兼容，黄标只是版本号没改。">
+<meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rimworld.yxhtl.com/rimworld-1-7.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RimWorld 攻略站">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimWorld 1.7 更新了什么：Waylith 引擎、性能、存档和 Mod 兼容">
+<meta name="twitter:description" content="1.7 于 12 月 3 日发布，Unity 换成自研 Waylith 引擎。官方测试：后期殖民地快 2.2 倍，1500 个 mod 加载从 14 分钟降到 6 分钟。">
+<meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta name="robots" content="index, follow">
+<title>RimWorld 1.7 更新了什么：Waylith 引擎、性能、存档和 Mod 兼容 | RimWorld 攻略站</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/guide.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x9iflmg36h");
+</script>
+  <script src="js/site.js" defer></script>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-1144351391267204">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1144351391267204" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-label="菜单">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">🪐 RimWorld 攻略站</div>
+    <p>从活下去，到活得好</p>
+  </div>
+
+  <div class="lang-switcher">
+    <span class="active">中文</span> | <a href="en/1-7.html">English</a>
+  </div>
+
+  <div class="nav-section">导航</div>
+  <a href="/" class="nav-item"><span class="icon">🏠</span> 攻略总览</a>
+
+  <div class="nav-section">新手必备</div>
+  <a href="rimworld-guide-getting-started.html" class="nav-item">
+    <span class="icon">🚀</span> 开局生存指南 <span class="nav-badge">P0</span>
+  </a>
+  <a href="rimworld-guide-base-building.html" class="nav-item">
+    <span class="icon">🏠</span> 基地建设攻略 <span class="nav-badge">P0</span>
+  </a>
+  <a href="rimworld-guide-second-colony.html" class="nav-item"><span class="icon">🗺️</span> 开分基地</a>
+
+  <div class="nav-section">进阶内容</div>
+  <a href="rimworld-guide-combat.html" class="nav-item"><span class="icon">⚔️</span> 战斗与防御 <span class="nav-badge">P1</span></a>
+  <a href="rimworld-guide-pawns.html" class="nav-item"><span class="icon">🧑‍🌾</span> 小人管理 <span class="nav-badge">P1</span></a>
+  <a href="rimworld-guide-research.html" class="nav-item"><span class="icon">🔬</span> 科技研究路线 <span class="nav-badge">P2</span></a>
+
+  <div class="nav-section">DLC 内容</div>
+  <a href="rimworld-guide-dlc-royalty.html" class="nav-item"><span class="icon">👑</span> 皇权 Royalty <span class="nav-badge">DLC</span></a>
+  <a href="rimworld-guide-dlc-ideology.html" class="nav-item"><span class="icon">💡</span> 文化 Ideology <span class="nav-badge">DLC</span></a>
+  <a href="rimworld-guide-dlc-biotech.html" class="nav-item"><span class="icon">🧬</span> 生物科技 Biotech <span class="nav-badge">DLC</span></a>
+  <a href="rimworld-guide-dlc-anomaly.html" class="nav-item"><span class="icon">🪱</span> 异象 Anomaly <span class="nav-badge">DLC</span></a>
+
+  <div class="nav-section">扩展</div>
+  <a href="rimworld-guide-mods.html" class="nav-item"><span class="icon">🧩</span> Mod 推荐 <span class="nav-badge">P2</span></a>
+  <a href="rimworld-guide-workshop.html" class="nav-item"><span class="icon">🛠️</span> 创意工坊怎么用</a>
+  <a href="rimworld-games-like.html" class="nav-item"><span class="icon">🎮</span> 类似游戏推荐</a>
+  <a href="rimworld-1-7.html" class="nav-item active"><span class="icon">⚡</span> 1.7 更新说明</a>
+  <a href="rimworld-guide-biomes.html" class="nav-item"><span class="icon">🌍</span> 生态与地形 <span class="nav-badge">P2</span></a>
+  <a href="rimworld-guide-animals.html" class="nav-item"><span class="icon">🐄</span> 动物与畜牧 <span class="nav-badge">P2</span></a>
+  <a href="rimworld-guide-trade.html" class="nav-item"><span class="icon">💰</span> 贸易与经济 <span class="nav-badge">P2</span></a>
+  <a href="rimworld-guide-crafting.html" class="nav-item"><span class="icon">⚗️</span> 制造与生产 <span class="nav-badge">P2</span></a>
+
+  <div class="nav-section">故障排查</div>
+  <a href="rimworld-startup-crash.html" class="nav-item"><span class="icon">🚑</span> 启动崩溃排查</a>
+  <a href="rimworld-mod-red-text.html" class="nav-item"><span class="icon">🩸</span> MOD 红字诊断</a>
+  <a href="rimworld-fixed-bug-list.html" class="nav-item"><span class="icon">🩹</span> 已修复 bug 对照</a>
+
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题">
+    <span id="theme-icon">🌙</span> <span id="theme-label">暗色模式</span> <span class="toggle-thumb"></span>
+  </button>
+
+  <div class="nav-footer"><a href="about.html">📖 关于本站</a> · <a href="privacy.html">🔒 隐私政策</a><br><a href="https://wj.qq.com/s2/27063338/6554/" target="_blank" rel="noopener" class="nav-feedback">📩 反馈/纠错</a> · MVP v0.2</div>
+</nav>
+
+<main>
+  <div class="breadcrumb"><a href="/">攻略总览</a> / 1.7 更新 <span class="lang-link"><a href="en/1-7.html">English Version</a></span></div>
+  <h1 class="page-title">RimWorld 1.7 更新了什么</h1>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="搜索本页内容…" oninput="doSearch()">
+    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="清除搜索">✕</button>
+  </div>
+  <div class="no-results" id="no-results"><span class="icon">🔍</span><p>没有找到匹配的内容，试试换个关键词？</p></div>
+
+  <section class="section">
+    <h2 class="section-title">先看这里</h2>
+    <div class="card">
+      <p>1.7 于 2026 年 12 月 3 日发布。官方公告里讲的是引擎和性能，没有提新的玩法内容。</p>
+      <p>最大的一件事：RimWorld 从 Unity 引擎换成了 Ludeon 自研的 <strong>Waylith 引擎</strong>（基于 BRUTAL 框架）。官方说法是画面和玩法不变，变化在跑得多快。</p>
+      <p>下面的事实来自 Ludeon 官方公告，社区实际体验单独标注，两者不混在一起。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">⚡</span> 性能提升了多少</h3>
+      <p>官方自己的测试数据：</p>
+      <ul>
+        <li>整体 <strong>2 到 4 倍</strong> 的提升，包括启动、加载、地图生成、世界生成、模拟速度</li>
+        <li>后期殖民地（40 个小人）<strong>2.2 倍</strong></li>
+        <li>装了 <strong>1500 个 mod</strong> 的整合包，加载时间从 <strong>14 分钟降到 6 分钟</strong></li>
+      </ul>
+      <p>官方也说了这些是他们的测试结果，实际因电脑配置和 mod 组合而异。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">💾</span> 存档兼容：双向的</h3>
+      <p>官方公告写得很明确：</p>
+      <ul>
+        <li><strong>1.6 的存档可以在 1.7 上加载</strong></li>
+        <li><strong>1.7 的存档也能退回 1.6 玩</strong></li>
+      </ul>
+      <p>升级不需要额外操作。注意这是说原版存档；带 mod 的存档还要看 mod 本身。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🧩</span> Mod 兼容：黄标不是坏了</h3>
+      <ul>
+        <li>绝大多数 mod <strong>不需要作者修改</strong>就能在 1.7 上运行。</li>
+        <li>有些 mod 会显示 <strong>黄色“可能不支持”</strong>。官方解释：这只是因为版本号还没改。</li>
+        <li>作者测过之后，把版本号标成 1.7 兼容，黄标就会消失。</li>
+        <li>换句话说：黄标 ≠ 不能用，但也 ≠ 保证没问题。关键 mod 建议先看作者的更新说明。</li>
+      </ul>
+      <p>装 Mod 的流程和排查方法没变，还是 <a href="rimworld-guide-workshop.html">创意工坊怎么用</a> 那一套。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🖥️</span> 老电脑：需要 Vulkan</h3>
+      <p>官方 12 月 3 日的公告说：电脑超过 <strong>12 年</strong>、且不支持 <strong>Vulkan</strong> 图形接口的，1.7 可能跑不起来。</p>
+      <p>遇到这种情况，游戏会给出提示，<strong>你可以继续玩 1.6</strong>。</p>
+      <p>（10 月预告里写的是“10 年以上”，正式公告改成了“12 年以上”。以正式版公告为准。）</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">💬</span> 社区实际反馈（非官方数据）</h3>
+      <p>游戏媒体 Rock Paper Shotgun 在报道里总结了 Reddit 的反馈：多数人报告性能提升、mod 也还能用，但也有人发现 <strong>内存占用明显增加</strong>。</p>
+      <p>另外有玩家提到两类情况：个别 mod 标了 1.7 兼容之后又崩溃；还有 mod 作者已经把项目更新到 1.7，导致还在 1.6 的存档遇到版本不匹配。这些是个体反馈，不是普遍结论。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🤔</span> 该不该现在升</h3>
+      <ul>
+        <li><strong>纯净档或 mod 少：</strong>可以升，存档兼容，收益直接。</li>
+        <li><strong>装了很大的 mod 包：</strong>先看自己最关键的几个 mod 有没有标 1.7，或者先备份存档再升。</li>
+        <li><strong>老电脑：</strong>先进游戏看有没有 Vulkan 的提示，没有提示就正常。</li>
+        <li><strong>不想升：</strong>官方说游戏会提示并允许你继续留在 1.6。Steam 的测试版（Betas）分支里可以找有没有 1.6 可选；具体分支选项以你 Steam 里显示为准。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🔗</span> 相关页面</h3>
+      <ul>
+        <li>升级后 mod 报错：<a href="rimworld-mod-red-text.html">MOD 红字诊断</a></li>
+        <li>订阅和启用 mod：<a href="rimworld-guide-workshop.html">创意工坊怎么用</a></li>
+        <li>1.7 相关 mod 说明：<a href="rimworld-guide-mods.html">Mod 推荐与加载顺序</a></li>
+        <li>游戏启动不了：<a href="rimworld-startup-crash.html">启动崩溃排查</a></li>
+      </ul>
+      <p>官方来源：<a href="https://ludeon.com/blog/2026/12/update-1-7-is-out-now/">Update 1.7 is out now</a> · <a href="https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/">Announcing the Waylith Engine and Update 1.7</a>。核对日期：2026-12-15。</p>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <a href="/" class="prev"><span><span class="nav-label">返回</span>🏠 攻略总览</span></a>
+  </nav>
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="回到顶部">↑</button>
+  <div class="legal-disclaimer">
+    <p>Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</p>
+    <p>本站为非官方《边缘世界》攻略站，与 Ludeon Studios Inc. 无隶属关系，亦未获其背书。游戏名称、相关素材与内容的商标及著作权归 Ludeon Studios Inc. 所有。</p>
+  </div>
+
+</main>
+
+<script>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('open'); }
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const clearBtn = document.getElementById('search-clear');
+  const noResults = document.getElementById('no-results');
+  const allCards = document.querySelectorAll('.card');
+  let totalVisible = 0;
+  clearBtn.classList.toggle('visible', q.length > 0);
+  if (!q) {
+    allCards.forEach(c => { c.classList.remove('hidden'); c.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); });
+    noResults.classList.remove('visible'); return;
+  }
+  allCards.forEach(card => {
+    if (card.textContent.toLowerCase().includes(q)) { card.classList.remove('hidden'); totalVisible++; highlightInCard(card, q); }
+    else { card.classList.add('hidden'); card.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); }
+  });
+  noResults.classList.toggle('visible', totalVisible === 0);
+}
+function highlightInCard(card, query) {
+  const nodes = card.querySelectorAll('p, li, h3, td, th, code');
+  nodes.forEach(node => {
+    if (node.parentNode.classList.contains('search-highlight')) return;
+    const text = node.textContent, regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const frag = document.createDocumentFragment(); let lastIdx = 0, match;
+    while ((match = regex.exec(text)) !== null) { frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index))); const mark = document.createElement('mark'); mark.className = 'search-highlight'; mark.textContent = match[0]; frag.appendChild(mark); lastIdx = regex.lastIndex; }
+    if (lastIdx > 0) { frag.appendChild(document.createTextNode(text.slice(lastIdx))); node.parentNode.replaceChild(frag, node); }
+  });
+}
+function clearSearch() { document.getElementById('search-input').value = ''; doSearch(); document.getElementById('search-input').focus(); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('search-input').focus(); } if (e.key === 'Escape') { document.getElementById('search-input').blur(); clearSearch(); } });
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (isLight) { icon.textContent = '☀️'; label.textContent = '亮色模式'; localStorage.setItem('rimworld-theme', 'light'); }
+  else { icon.textContent = '🌙'; label.textContent = '暗色模式'; localStorage.setItem('rimworld-theme', 'dark'); }
+}
+(function loadTheme() {
+  if (localStorage.getItem('rimworld-theme') === 'light') { document.body.classList.add('light'); document.getElementById('theme-icon').textContent = '☀️'; document.getElementById('theme-label').textContent = '亮色模式'; }
+})();
+  // Back to top
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
+  function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+</script>
+</body>
+</html>

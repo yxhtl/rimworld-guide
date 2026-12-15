@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>
+  if (location.hostname === "rimworld.yxhtl.com") {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-HM32STKNVV');
+    var analyticsScript = document.createElement('script');
+    analyticsScript.async = true;
+    analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';
+    document.head.appendChild(analyticsScript);
+  }
+</script>
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+</script>
+<script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Update 1.7 shipped December 3 and replaces Unity with the in-house Waylith engine. Official tests: 2.2x faster late-game colonies, 1500-mod packs loading in 6 minutes instead of 14. Saves work both ways, and the yellow tags are version numbers.">
+<meta name="keywords" content="RimWorld 1.7, Waylith engine, update, Vulkan, save compatibility, mod compatibility">
+<link rel="canonical" href="https://rimworld.yxhtl.com/en/1-7.html">
+<link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-1-7.html">
+<link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/1-7.html">
+<link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-1-7.html">
+<meta property="og:title" content="RimWorld 1.7: Waylith Engine, Performance, Saves and Mod Compatibility">
+<meta property="og:description" content="Update 1.7 shipped December 3 and replaces Unity with the in-house Waylith engine. Official tests: 2.2x faster late-game colonies, 1500-mod packs loading in 6 minutes instead of 14.">
+<meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rimworld.yxhtl.com/en/1-7.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RimWorld Guide">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RimWorld 1.7: Waylith Engine, Performance, Saves and Mod Compatibility">
+<meta name="twitter:description" content="Update 1.7 shipped December 3. Official tests: 2.2x faster late-game colonies, and 1500-mod packs loading in 6 minutes instead of 14.">
+<meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
+<meta name="robots" content="index, follow">
+<title>RimWorld 1.7: Waylith Engine, Performance, Saves and Mod Compatibility | RimWorld Guide</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/guide.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x9iflmg36h");
+</script>
+  <script src="../js/site.js" defer></script>
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-1144351391267204">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1144351391267204" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">🪐 RimWorld Guide</div>
+    <p>From surviving to thriving</p>
+  </div>
+
+  <div class="lang-switcher">
+    <a href="../rimworld-1-7.html">中文</a> <span class="active">| English</span>
+  </div>
+
+  <div class="nav-section">Navigation</div>
+  <a href="/en/" class="nav-item"><span class="icon">🏠</span> Guide Index</a>
+
+  <div class="nav-section">Essentials</div>
+  <a href="getting-started.html" class="nav-item">
+    <span class="icon">🚀</span> Survival Guide <span class="nav-badge">P0</span>
+  </a>
+  <a href="base-building.html" class="nav-item">
+    <span class="icon">🏠</span> Base Building <span class="nav-badge">P0</span>
+  </a>
+  <a href="second-colony.html" class="nav-item"><span class="icon">🗺️</span> Second Colony</a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="combat.html" class="nav-item"><span class="icon">⚔️</span> Combat & Defense <span class="nav-badge">P1</span></a>
+  <a href="pawns.html" class="nav-item"><span class="icon">🧑‍🌾</span> Pawn Management <span class="nav-badge">P1</span></a>
+  <a href="research.html" class="nav-item"><span class="icon">🔬</span> Tech Tree <span class="nav-badge">P2</span></a>
+
+  <div class="nav-section">DLC</div>
+  <a href="dlc-royalty.html" class="nav-item"><span class="icon">👑</span> Royalty <span class="nav-badge">DLC</span></a>
+  <a href="dlc-ideology.html" class="nav-item"><span class="icon">💡</span> Ideology <span class="nav-badge">DLC</span></a>
+  <a href="dlc-biotech.html" class="nav-item"><span class="icon">🧬</span> Biotech <span class="nav-badge">DLC</span></a>
+  <a href="dlc-anomaly.html" class="nav-item"><span class="icon">🪱</span> Anomaly <span class="nav-badge">DLC</span></a>
+
+  <div class="nav-section">Extras</div>
+  <a href="mods.html" class="nav-item"><span class="icon">🧩</span> Mods <span class="nav-badge">P2</span></a>
+  <a href="workshop.html" class="nav-item"><span class="icon">🛠️</span> Using the Workshop</a>
+  <a href="games-like.html" class="nav-item"><span class="icon">🎮</span> Games Like RimWorld</a>
+  <a href="1-7.html" class="nav-item active"><span class="icon">⚡</span> Update 1.7</a>
+  <a href="devmode.html" class="nav-item"><span class="icon">🛠️</span> Dev Mode Reference</a>
+  <a href="biomes.html" class="nav-item"><span class="icon">🌍</span> Biomes & Terrain <span class="nav-badge">P2</span></a>
+  <a href="animals.html" class="nav-item">
+    <span class="icon">🐄</span> Animals & Livestock
+    <span class="nav-badge">P2</span>
+  </a>
+  <a href="trade.html" class="nav-item">
+    <span class="icon">💰</span> Trade & Economy
+    <span class="nav-badge">P2</span>
+  </a>
+  <a href="crafting.html" class="nav-item">
+    <span class="icon">⚗️</span> Crafting & Production
+    <span class="nav-badge">P2</span>
+  </a>
+
+      <div class="nav-section">Troubleshooting</div>
+  <a href="startup-crash.html" class="nav-item"><span class="icon">🚑</span> Startup Crash</a>
+  <a href="mod-red-text.html" class="nav-item"><span class="icon">🩸</span> Mod Red Text</a>
+  <a href="fixed-bug-list.html" class="nav-item"><span class="icon">🩹</span> Fixed Bugs</a>
+
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <span id="theme-icon">🌙</span> <span id="theme-label">Dark Mode</span> <span class="toggle-thumb"></span>
+  </button>
+
+  <div class="nav-footer"><a href="about.html">📖 About</a> · <a href="privacy.html">🔒 Privacy</a><br><a href="https://wj.qq.com/s2/27063338/6554/" target="_blank" rel="noopener" class="nav-feedback">📩 Feedback</a> · MVP v0.2</div>
+</nav>
+
+<main>
+  <div class="breadcrumb"><a href="/en/">Guide Index</a> / Update 1.7 <span class="lang-link"><a href="../rimworld-1-7.html">中文版本</a></span></div>
+  <h1 class="page-title">What Changed in RimWorld 1.7</h1>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search this page…" oninput="doSearch()">
+    <button class="search-clear" id="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+  </div>
+  <div class="no-results" id="no-results"><span class="icon">🔍</span><p>Nothing matched that. Try a different word.</p></div>
+
+  <section class="section">
+    <h2 class="section-title">Read this first</h2>
+    <div class="card">
+      <p>Update 1.7 went live on December 3, 2026. The announcement is about the engine and about performance. It does not mention new gameplay content.</p>
+      <p>The headline change: RimWorld has moved from Unity to <strong>Waylith</strong>, Ludeon's in-house engine built on the BRUTAL framework. Ludeon says the game looks and plays the same, and that the difference is how fast it runs.</p>
+      <p>The facts below come from Ludeon's announcement. Community reports are marked as such and kept separate.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">⚡</span> How much faster is it</h3>
+      <p>Ludeon's own test numbers:</p>
+      <ul>
+        <li><strong>2 to 4 times</strong> overall, covering startup, loading, map generation, world generation and simulation speed</li>
+        <li>A late-game colony with 40 colonists runs <strong>2.2x</strong> faster</li>
+        <li>A modpack with <strong>1500 mods</strong> loads in <strong>6 minutes instead of 14</strong></li>
+      </ul>
+      <p>Ludeon notes these are their results, and that actual gains vary with your PC and mod list.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">💾</span> Save compatibility, in both directions</h3>
+      <p>The announcement is explicit:</p>
+      <ul>
+        <li><strong>Your 1.6 saves load on 1.7</strong></li>
+        <li><strong>1.7 saves also work if you go back to 1.6</strong></li>
+      </ul>
+      <p>No extra steps are needed to upgrade. That applies to vanilla saves; a modded save still depends on the mods themselves.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🧩</span> Mod compatibility: yellow is not broken</h3>
+      <ul>
+        <li>The vast majority of mods work on 1.7 <strong>without any changes from their authors</strong>.</li>
+        <li>Some mods show a <strong>yellow "potentially unsupported"</strong> tag. Ludeon says that is only because the version number changed.</li>
+        <li>Once an author tests their mod and publishes it marked as 1.7-compatible, the yellow tag goes away.</li>
+        <li>So yellow does not mean broken, and it is not a guarantee either. For a mod you depend on, check the author's update note.</li>
+      </ul>
+      <p>Subscribing and enabling mods works the same as before: see <a href="workshop.html">Using the Steam Workshop</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🖥️</span> Older PCs need Vulkan</h3>
+      <p>The December 3 announcement says that if your PC is more than <strong>12 years old</strong> and does not support the <strong>Vulkan</strong> graphics API, 1.7 may not run on it.</p>
+      <p>When that happens, the game will tell you, and <strong>you can continue to play on 1.6</strong>.</p>
+      <p>(The October preview said "more than 10 years old"; the release note says 12. The release note is the one to go by.)</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">💬</span> What players are reporting (not official)</h3>
+      <p>Rock Paper Shotgun, summarising the Reddit thread, says most commenters reported better performance and mods still working, while some noticed <strong>significantly higher RAM use</strong>.</p>
+      <p>There are also individual reports of mods marked 1.7-compatible that then crashed, and of mod authors moving their projects to 1.7 while the player was still on 1.6, causing version mismatches. These are individual accounts, not general findings.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🤔</span> Should you update now</h3>
+      <ul>
+        <li><strong>Vanilla or a small mod list:</strong> go ahead. Saves are compatible and the speed gain is direct.</li>
+        <li><strong>A large modpack:</strong> check whether your essential mods are tagged 1.7, or back up your saves before updating.</li>
+        <li><strong>An older PC:</strong> launch the game and see whether it warns you about Vulkan. No warning means you are fine.</li>
+        <li><strong>Not updating:</strong> Ludeon says the game will tell you and let you stay on 1.6. Check Steam's Betas tab for a 1.6 branch; the options you see there are the authority.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><span class="emoji">🔗</span> Related pages</h3>
+      <ul>
+        <li>Red text after the update: <a href="mod-red-text.html">Mod Red Text</a></li>
+        <li>Subscribing and enabling mods: <a href="workshop.html">Using the Steam Workshop</a></li>
+        <li>Mod notes for 1.7: <a href="mods.html">Mods Guide</a></li>
+        <li>Game will not start: <a href="startup-crash.html">Startup Crash</a></li>
+      </ul>
+      <p>Official sources: <a href="https://ludeon.com/blog/2026/12/update-1-7-is-out-now/">Update 1.7 is out now</a> and <a href="https://ludeon.com/blog/2026/10/announcing-the-waylith-engine-and-update-1-7/">Announcing the Waylith Engine and Update 1.7</a>. Checked 2026-12-15.</p>
+    </div>
+  </section>
+
+  <nav class="page-nav">
+    <a href="/en/" class="prev"><span><span class="nav-label">Back</span>🏠 Guide Index</span></a>
+  </nav>
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+  <div class="legal-disclaimer">
+    <p>Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</p>
+    <p>本站为非官方《边缘世界》攻略站，与 Ludeon Studios Inc. 无隶属关系，亦未获其背书。游戏名称、相关素材与内容的商标及著作权归 Ludeon Studios Inc. 所有。</p>
+  </div>
+
+</main>
+
+<script>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); document.querySelector('.sidebar-overlay').classList.toggle('open'); }
+
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const clearBtn = document.getElementById('search-clear');
+  const noResults = document.getElementById('no-results');
+  const allCards = document.querySelectorAll('.card');
+  let totalVisible = 0;
+  clearBtn.classList.toggle('visible', q.length > 0);
+  if (!q) {
+    allCards.forEach(c => { c.classList.remove('hidden'); c.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); });
+    noResults.classList.remove('visible'); return;
+  }
+  allCards.forEach(card => {
+    if (card.textContent.toLowerCase().includes(q)) { card.classList.remove('hidden'); totalVisible++; highlightInCard(card, q); }
+    else { card.classList.add('hidden'); card.querySelectorAll('.search-highlight').forEach(h => h.replaceWith(h.textContent)); }
+  });
+  noResults.classList.toggle('visible', totalVisible === 0);
+}
+function highlightInCard(card, query) {
+  const nodes = card.querySelectorAll('p, li, h3, td, th, code');
+  nodes.forEach(node => {
+    if (node.parentNode.classList.contains('search-highlight')) return;
+    const text = node.textContent, regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    const frag = document.createDocumentFragment(); let lastIdx = 0, match;
+    while ((match = regex.exec(text)) !== null) { frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index))); const mark = document.createElement('mark'); mark.className = 'search-highlight'; mark.textContent = match[0]; frag.appendChild(mark); lastIdx = regex.lastIndex; }
+    if (lastIdx > 0) { frag.appendChild(document.createTextNode(text.slice(lastIdx))); node.parentNode.replaceChild(frag, node); }
+  });
+}
+function clearSearch() { document.getElementById('search-input').value = ''; doSearch(); document.getElementById('search-input').focus(); }
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); document.getElementById('search-input').focus(); } if (e.key === 'Escape') { document.getElementById('search-input').blur(); clearSearch(); } });
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  if (isLight) { icon.textContent = '☀️'; label.textContent = 'Light Mode'; localStorage.setItem('rimworld-theme', 'light'); }
+  else { icon.textContent = '🌙'; label.textContent = 'Dark Mode'; localStorage.setItem('rimworld-theme', 'dark'); }
+}
+(function loadTheme() {
+  if (localStorage.getItem('rimworld-theme') === 'light') { document.body.classList.add('light'); document.getElementById('theme-icon').textContent = '☀️'; document.getElementById('theme-label').textContent = 'Light Mode'; }
+})();
+  // Back to top
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
+  function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
+</script>
+</body>
+</html>
