@@ -149,6 +149,32 @@ var _hmt = _hmt || [];
     </div>
   </section>
 
+  <section class="section" id="devmode-how-to">
+    <h2 class="section-title">How to use it after you enable it</h2>
+    <div class="card">
+      <p>Once development mode is on, a debug toolbar appears at the top of the screen. Save a manual checkpoint first, then find what you need in three steps:</p>
+      <ol>
+        <li><strong>Check what it acts on.</strong> Items ending in <code>(Map)</code> affect the current map. For entries starting with <code>T:</code>, the tool attaches to your cursor after you pick it; click the pawn, item or tile you want to change.</li>
+        <li><strong>Search if you cannot find it.</strong> The search bar at the top right of the debug menu matches part of an English menu item, as long as the spelling matches.</li>
+        <li><strong>Items ending in <code>...</code> open a submenu</strong> for an item, amount or difficulty. Entries marked <code>(rect)</code> ask for two points to define an area. To cancel a tool, right-click or press <code>Esc</code>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>What do you want to do?</h3>
+      <table>
+        <tr><th>Goal</th><th>Menu item</th><th>Section below</th></tr>
+        <tr><td>Trigger a random incident (disease, heat wave, etc.)</td><td><code>Do incident (Map)</code></td><td>Incidents &amp; raids</td></tr>
+        <tr><td>Spawn a raid by points or chosen faction</td><td><code>Execute raid with points</code><br><code>Execute raid with factions</code></td><td>Incidents &amp; raids</td></tr>
+        <tr><td>Start or end a game condition (heat wave, toxic fallout)</td><td><code>Add Game Condition</code><br><code>Remove Game Condition</code></td><td>Map</td></tr>
+        <tr><td>Spawn a weapon, apparel or pawn</td><td><code>Spawn Weapon</code><br><code>Spawn apparel...</code><br><code>Spawn Pawn</code></td><td>Spawning</td></tr>
+        <tr><td>Heal an injury, restore a body part or resurrect a pawn</td><td><code>T: Heal random injury (10)</code><br><code>T: Restore Body Part</code><br><code>T: Resurrect</code></td><td>Pawns</td></tr>
+        <tr><td>Change faction relations</td><td><code>Set Faction Relations</code></td><td>World &amp; misc</td></tr>
+        <tr><td>Finish all research</td><td><code>Finish All Research</code></td><td>World &amp; misc</td></tr>
+      </table>
+      <div class="tip warn"><strong>Make a manual save first.</strong> <code>Do incident x10 (Map)</code> fires the same incident ten times. The official Wiki warns that firing too many incidents, especially while paused, can cause serious instability or a crash.</div>
+    </div>
+  </section>
+
   <section class="section">
     <h2 class="section-title">Incidents & raids</h2>
     <div class="card">

@@ -152,6 +152,32 @@ var _hmt = _hmt || [];
     </div>
   </section>
 
+  <section class="section" id="devmode-how-to">
+    <h2 class="section-title">🚀 开启之后怎么用</h2>
+    <div class="card">
+      <p>打开开发者模式后，屏幕顶部会多出一排调试菜单。先手动存个档，再按这三步找你要的东西：</p>
+      <ol>
+        <li><strong>先看作用对象。</strong>名称带 <code>(Map)</code> 的项作用于当前地图；带 <code>T:</code> 的项选中后，鼠标上会挂着这个工具，再点要处理的小人、物品或地块。</li>
+        <li><strong>找不准就搜。</strong>调试菜单右上角的搜索栏可以输入英文菜单项的一部分，拼写要对得上。</li>
+        <li><strong>带 <code>...</code> 的项会打开子菜单</strong>，再选物品、数量或难度。带 <code>(rect)</code> 的项要选两个点圈出范围。工具选好后想取消，右键或按 <code>Esc</code>。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>想做什么，去哪张表找</h3>
+      <table>
+        <tr><th>想做什么</th><th>菜单项</th><th>分类</th></tr>
+        <tr><td>触发随机事件（疾病、热浪等）</td><td><code>Do incident (Map)</code></td><td>事件与袭击</td></tr>
+        <tr><td>叫一次袭击（按规模或派系）</td><td><code>Execute raid with points</code><br><code>Execute raid with factions</code></td><td>事件与袭击</td></tr>
+        <tr><td>开始或结束环境事件（热浪、毒雾）</td><td><code>Add Game Condition</code><br><code>Remove Game Condition</code></td><td>地图</td></tr>
+        <tr><td>生成武器、衣物或单位</td><td><code>Spawn Weapon</code><br><code>Spawn apparel...</code><br><code>Spawn Pawn</code></td><td>生成物品与单位</td></tr>
+        <tr><td>治伤、恢复部位或复活</td><td><code>T: Heal random injury (10)</code><br><code>T: Restore Body Part</code><br><code>T: Resurrect</code></td><td>小人</td></tr>
+        <tr><td>改派系关系</td><td><code>Set Faction Relations</code></td><td>世界与其他</td></tr>
+        <tr><td>完成全部研究</td><td><code>Finish All Research</code></td><td>世界与其他</td></tr>
+      </table>
+      <div class="tip warn"><strong>⚠️ 用前先存一个手动档。</strong><code>Do incident x10 (Map)</code> 会一次触发十次同类事件，官方 Wiki 提醒暂停时连续触发太多可能导致游戏不稳定或崩溃。</div>
+    </div>
+  </section>
+
   <section class="section">
     <h2 class="section-title">事件与袭击</h2>
     <div class="card">
@@ -178,8 +204,8 @@ var _hmt = _hmt || [];
         <tr><td><code>Destroy Map</code></td><td>永久删除地图</td><td>清理测试用的地图（不可恢复）</td></tr>
         <tr><td><code>Regenerate Current Map</code></td><td>重置当前地图</td><td>地图被改乱了想还原</td></tr>
         <tr><td><code>Change Map</code></td><td>切换地图</td><td>在基地和袭击现场之间跳</td></tr>
-        <tr><td><code>Add Game Condition</code></td><td>添加环境状态</td><td>制造恶劣环境做测试</td></tr>
-        <tr><td><code>Remove Game Condition</code></td><td>移除环境状态</td><td>取消上一个加的状态</td></tr>
+        <tr><td><code>Add Game Condition</code></td><td>开始热浪、毒雾等环境事件</td><td>测试基地在不同环境下的表现</td></tr>
+        <tr><td><code>Remove Game Condition</code></td><td>结束当前的环境事件</td><td>试完恢复，例如结束热浪、毒雾</td></tr>
         <tr><td><code>Generate Map With Caves</code></td><td>生成带洞穴的地图</td><td>测试虫灾、山区基地</td></tr>
       </table>
     </div>
