@@ -146,38 +146,42 @@ var _hmt = _hmt || [];
 
     <div class="card">
       <h3><span class="emoji">🧮</span> How Raid Points Are Calculated</h3>
-      <p>The game converts Storyteller Wealth into Raid Points, multiplies by difficulty, then uses those points to "buy" raiders.</p>
+      <p>The game turns Storyteller Wealth into Wealth Points, adds Pawn Points, then multiplies by threat scale, the starting factor, and the adaption factor before spending those points on raiders.</p>
+      <p style="font-size:0.95em;"><strong>Raid Points = (Wealth Points + Pawn Points) × Difficulty (Threat Scale) × Starting Factor × Adaption Factor.</strong> The wealth table alone does not predict the actual raid; this section isolates the wealth part.</p>
       <br>
       <table>
         <tr><th>Storyteller Wealth</th><th>Wealth Points</th><th>What This Looks Like</th></tr>
         <tr><td>0 – 14,000</td><td>0</td><td>Fresh landing, wealth barely affects raids</td></tr>
-        <tr><td>50,000</td><td>~310</td><td>Early colony, few rooms + basic supplies</td></tr>
-        <tr><td>100,000</td><td>~620</td><td>Stable mid-game, freezer + workshop</td></tr>
-        <tr><td>200,000</td><td>~1,240</td><td>Thriving colony, multiple buildings + stockpiles</td></tr>
-        <tr><td>400,000</td><td>2,400</td><td>Diminishing returns begin—extra wealth matters less</td></tr>
-        <tr><td>1,000,000 (cap)</td><td>4,200</td><td>Hard cap—wealth stops increasing threat</td></tr>
+        <tr><td>50,000</td><td>~224</td><td>Early colony, few rooms + basic supplies</td></tr>
+        <tr><td>100,000</td><td>~535</td><td>Stable mid-game, freezer + workshop</td></tr>
+        <tr><td>200,000</td><td>~1,156</td><td>Thriving colony, multiple buildings + stockpiles</td></tr>
+        <tr><td>400,000</td><td>2,400</td><td>The curve flattens from here—extra wealth adds fewer points</td></tr>
+        <tr><td>700,000</td><td>3,600</td><td>Second bend in the curve</td></tr>
+        <tr><td>1,000,000 (cap)</td><td>4,200</td><td>Hard cap—more wealth adds no more wealth points</td></tr>
       </table>
       <br>
-      <p><strong>Then multiplied by difficulty threat scale:</strong></p>
+      <p><strong>So how much wealth adds one more tribal raider?</strong> The wiki's Raider table puts ordinary tribal members (Villager / Penitent / Archer / Warrior / Breacher / Hunter) at about 30–60 Combat Power. The table below is only a rough estimate for the 14k–400k band: it counts Wealth Points and applies Threat Scale only. It leaves out Pawn Points, the starting factor and the changing adaption factor, so it is not a raid timer.</p>
       <table>
-        <tr><th>Difficulty</th><th>Threat Scale</th><th>~Wealth per extra tribal raider</th></tr>
-        <tr><td>Adventure Story</td><td>60%</td><td>~$5,700</td></tr>
-        <tr><td>Strive to Survive (default)</td><td>100%</td><td>~$3,400</td></tr>
-        <tr><td>Losing is Fun</td><td>220%</td><td>~$1,550</td></tr>
-        <tr><td>Custom 500%</td><td>500%</td><td>~$680</td></tr>
+        <tr><th>Threat Scale</th><th>Approx. extra wealth for a 30-point tribal</th><th>Approx. extra wealth for a 60-point tribal</th></tr>
+        <tr><td>60% (Adventure Story)</td><td>~8,000</td><td>~16,100</td></tr>
+        <tr><td>100% (Strive to Survive, default)</td><td>~4,800</td><td>~9,650</td></tr>
+        <tr><td>155% (Blood and Dust)</td><td>~3,100</td><td>~6,200</td></tr>
+        <tr><td>220% (Losing is Fun)</td><td>~2,200</td><td>~4,400</td></tr>
+        <tr><td>500% (custom cap)</td><td>~965</td><td>~1,930</td></tr>
       </table>
       <br>
-      <p><strong>How points "buy" raiders:</strong></p>
+      <p><strong>How points "buy" raiders (Combat Power examples from the wiki):</strong></p>
       <ul>
-        <li>Tribal warrior ≈ 30-60 points each</li>
+        <li>Ordinary tribal members: about 30–60 points each (heavy archer 75, tribal chief 85)</li>
         <li>Well-armed pirate ≈ 90 points each</li>
         <li>Scyther ≈ 150 points each</li>
         <li>Centipede ≈ 400 points each</li>
       </ul>
 
       <div class="tip">
-        <strong>💡 Key takeaway:</strong> On Strive to Survive, every ~$3,400 of extra hoarded goods = one more tribal raider. On 500% difficulty, just $680 adds one. At high difficulty, wealth management isn't optional—it's mandatory.
+        <strong>💡 Key takeaway:</strong> At 100% Threat Scale, counting Wealth Points alone, roughly 4,800–9,650 extra storyteller wealth buys another ordinary 30–60-point tribal. At 500%, the rough figure drops to about 965–1,930. Higher threat scales do amplify wealth, but the real raid also depends on Pawn Points, the starting factor and the adaption factor—so don't use a single fixed number as a timer.
       </div>
+      <p style="font-size:0.92em;opacity:0.8;">Source: RimWorld Wiki pages Wealth, Raid points and Raider (checked 2026-12-19; the Wealth page was last edited 2026-03-04). Wealth-point curve: linear to 2,400 at 14k–400k; 3,600 at 700k; 4,200 at 1M.</p>
     </div>
 
     <div class="card">
@@ -230,7 +234,7 @@ var _hmt = _hmt || [];
       <h4>5. Let Weapons Degrade to 50% HP</h4>
       <ul>
         <li>Weapons at 50% durability = only 10% of their market value, with zero loss of function</li>
-        <li>A legendary charge rifle drops from $4,010 to $401—that wealth reduction alone is worth about one fewer tribal raider</li>
+        <li>A legendary charge rifle drops from $4,010 to $401—about $3,609 less storyteller wealth, roughly 22 fewer wealth points in the 14k–400k band before other multipliers</li>
         <li>Let unused weapons naturally degrade or disable repair on them</li>
       </ul>
 
@@ -292,10 +296,10 @@ var _hmt = _hmt || [];
       <h3><span class="emoji">❌</span> Common Misconceptions</h3>
       <ol>
         <li><strong>"I must stay extremely poor":</strong> Not necessary. On Strive to Survive and below, normal progression requires zero deliberate wealth management. The point is <strong>not hoarding useless junk</strong>, not avoiding development</li>
-        <li><strong>"Floors and walls massively increase raids":</strong> They don't. Buildings only count at 50%. It takes 5,000 wood floor tiles to add one tribal raider (Strive to Survive). Decorate freely</li>
+        <li><strong>"Floors and walls massively increase raids":</strong> They don't. Buildings count at 50%, but half the value of wood floors still goes into storyteller wealth—just much less than the same value hoarded as items. How much that matters depends on material value and threat scale, so don't scare yourself with a fixed tile count</li>
         <li><strong>"Forbidding items removes them from wealth":</strong> No. All haulable items on the map count, whether forbidden or in a stockpile or not</li>
         <li><strong>"Uninstalled furniture doesn't count":</strong> It counts MORE. Installed furniture = 50% value. Uninstalled as an item = 100% value</li>
-        <li><strong>"New players can't handle 500% difficulty":</strong> They can, but only by understanding the wealth system. At 500%, every $680 adds one raider—ignoring wealth is suicide</li>
+        <li><strong>"New players can't handle 500% difficulty":</strong> They can, but only by understanding the wealth system. At 500% Threat Scale, counting Wealth Points alone, about 965–1,930 extra storyteller wealth is a rough estimate for another ordinary 30–60-point tribal (Pawn Points, the starting factor and adaption are not included). Ignoring wealth will make it much harder</li>
         <li><strong>"Recruiting more colonists spreads the wealth impact":</strong> The opposite is true. Each colonist IS wealth, and they also add separate pawn points. A colonist's combat contribution must exceed their wealth contribution to be worthwhile</li>
       </ol>
     </div>
