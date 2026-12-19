@@ -45,6 +45,7 @@ var _hmt = _hmt || [];
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/raid-points-calculator.css">
 
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -161,17 +162,17 @@ var _hmt = _hmt || [];
         <tr><td>1,000,000（上限）</td><td>4,200</td><td>封顶；再多的财富不再增加财富点数</td></tr>
       </table>
       <br>
-      <p><strong>那“多一个部落袭击者”大概要多少财富？</strong>按 wiki 的 Raider 表，普通部落成员（Villager / Penitent / Archer / Warrior / Breacher / Hunter）的 Combat Power 约 30–60 点。下表只在 14k–400k 段、只算财富点数，并只乘 Threat Scale，给出一个粗估；没有算殖民者点数、起始因子和会随局势变化的适应因子，不是精确倒计时。</p>
+      <p><strong>那“多一个部落袭击者”大概要多少财富？</strong>按官方维基的袭击者条目，普通部落成员约 30–60 点。下表只在 14k–400k 段、只算财富点数，并只乘威胁倍率，给出一个粗估；没有算殖民者点数、起始因子和会随局势变化的适应因子，不是精确倒计时。</p>
       <table>
-        <tr><th>威胁倍率（Threat Scale）</th><th>多一个 30 点部落成员，约需新增财富</th><th>多一个 60 点部落成员，约需新增财富</th></tr>
-        <tr><td>60%（Adventure story）</td><td>约 8,000</td><td>约 16,100</td></tr>
-        <tr><td>100%（Strive to survive，默认）</td><td>约 4,800</td><td>约 9,650</td></tr>
-        <tr><td>155%（Blood and dust）</td><td>约 3,100</td><td>约 6,200</td></tr>
-        <tr><td>220%（Losing is fun）</td><td>约 2,200</td><td>约 4,400</td></tr>
+        <tr><th>威胁倍率</th><th>多一个 30 点部落成员，约需新增财富</th><th>多一个 60 点部落成员，约需新增财富</th></tr>
+        <tr><td>60%（孤星探险）</td><td>约 8,000</td><td>约 16,100</td></tr>
+        <tr><td>100%（荒野求生，默认）</td><td>约 4,800</td><td>约 9,650</td></tr>
+        <tr><td>155%（残暴狂飙）</td><td>约 3,100</td><td>约 6,200</td></tr>
+        <tr><td>220%（冷酷无情）</td><td>约 2,200</td><td>约 4,400</td></tr>
         <tr><td>500%（自定义上限）</td><td>约 965</td><td>约 1,930</td></tr>
       </table>
       <br>
-      <p><strong>点数怎么"买"袭击者（wiki 的 Combat Power 例子）：</strong></p>
+      <p><strong>点数怎么“买”袭击者（官方维基的战斗点数例子）：</strong></p>
       <ul>
         <li>普通部落成员：约 30–60 点/人（重型弓手 75，部落首领 85）</li>
         <li>装备精良的海盗 ≈ 90 点/人</li>
@@ -182,7 +183,131 @@ var _hmt = _hmt || [];
       <div class="tip">
         <strong>💡 关键结论：</strong>在 100% 威胁倍率、只算财富点数的情况下，约每多 4,800–9,650 点叙事者财富，才够 30–60 点的一个普通部落成员；到了 500% 倍率，粗估降到约 965–1,930。高难度下财富的影响确实被放大，但实际袭击还受殖民者点数、起始因子和适应因子影响，不能拿一个固定数字当倒计时。
       </div>
-      <p style="font-size:0.92em;opacity:0.8;">数据来源：RimWorld Wiki 的 Wealth、Raid points、Raider 条目（2026-12-19 核对；Wealth 页 last edited 2026-03-04）。财富点数曲线：14k–400k 线性到 2,400；400k–700k 到 3,600；700k–1M 到 4,200。</p>
+      <p style="font-size:0.92em;opacity:0.8;">数据来源：RimWorld 官方维基的财富、袭击点数、袭击者条目（2026-12-19 核对；财富页最后修订于 2026-03-04）。财富点数曲线：14k–400k 线性到 2,400；400k–700k 到 3,600；700k–1M 到 4,200。</p>
+    </div>
+
+    <div class="card rpc rpc-card" id="raid-calculator">
+      <h3><span class="emoji">🧮</span> 想自己拖一下？</h3>
+      <p class="rpc-lead">按上面的官方公式算个大概：只再加一名健康殖民者、加一万物品财富，或者加一万建筑财富，袭击点数会涨多少？右边会同时给出当前估算、三项对比和逐项拆解。这是估算工具，不是游戏内读数。</p>
+      <div class="rpc-grid">
+        <div class="rpc-pane">
+          <div class="rpc-pane-head"><h4 class="rpc-pane-title">你的殖民地</h4><button class="rpc-reset" id="rpcReset" type="button">恢复示例</button></div>
+
+          <div class="rpc-field">
+            <label for="rpcItemsNumber">物品 + 生物财富</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcItemsRange" min="0" max="2000000" step="1000" value="50000" aria-label="物品和生物财富滑块">
+              <div class="rpc-unit"><input type="number" id="rpcItemsNumber" min="0" max="5000000" step="1000" value="50000" inputmode="decimal"><span>银</span></div>
+            </div>
+            <p class="rpc-hint">按 100% 计入叙事者财富：殖民者、动物、物品、机械体的市场价值。</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcBuildingsNumber">建筑财富</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcBuildingsRange" min="0" max="2000000" step="1000" value="0" aria-label="建筑财富滑块">
+              <div class="rpc-unit"><input type="number" id="rpcBuildingsNumber" min="0" max="5000000" step="1000" value="0" inputmode="decimal"><span>银</span></div>
+            </div>
+            <p class="rpc-hint">填游戏统计里的建筑原值；计算叙事者财富时只按 <strong>50%</strong> 计入。</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcColonistsNumber">有效殖民者数</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcColonistsRange" min="0" max="30" step="0.1" value="10" aria-label="有效殖民者数滑块">
+              <input type="number" id="rpcColonistsNumber" min="0" max="80" step="0.1" value="10" inputmode="decimal">
+            </div>
+            <p class="rpc-hint">健康、自由、成年殖民者每个按 1 计；奴隶约 ×0.75、低温休眠约 ×0.30、婴儿 0。这里直接填折算后的“有效人数”，不自动推算儿童和伤员。</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcDifficulty">难度</label>
+            <div class="rpc-difficulty-row">
+              <select id="rpcDifficulty">
+                <option value="peaceful">和平休闲（10%）</option>
+                <option value="community-builder">开拓建设（30%）</option>
+                <option value="adventure-story">孤星探险（60%）</option>
+                <option value="strive-to-survive" selected>荒野求生（100%，默认）</option>
+                <option value="blood-and-dust">残暴狂飙（155%）</option>
+                <option value="losing-is-fun">冷酷无情（220%）</option>
+                <option value="custom">自定义 / 手动</option>
+              </select>
+              <div class="rpc-unit"><input type="number" id="rpcThreatScalePct" min="0" max="500" step="1" value="100" inputmode="numeric" aria-label="威胁倍率百分比"><span>%</span></div>
+            </div>
+            <input type="range" id="rpcThreatScaleRange" min="0" max="500" step="1" value="100" aria-label="威胁倍率百分比滑块" style="margin-top:7px">
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcDaysNumber">游戏已过天数</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcDaysRange" min="0" max="120" step="1" value="60" aria-label="游戏已过天数滑块">
+              <input type="number" id="rpcDaysNumber" min="0" max="9999" step="1" value="60" inputmode="numeric">
+            </div>
+            <p class="rpc-hint">官方锚点：≤10 天 ×0.7，≥40 天 ×1.0；原型在 10–40 天之间按直线过渡。</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcAdaptionNumber">适应因子 <span class="rpc-en">高级</span></label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcAdaptionRange" min="0.4" max="1.47" step="0.01" value="1" aria-label="适应因子滑块">
+              <input type="number" id="rpcAdaptionNumber" min="0.4" max="1.47" step="0.01" value="1" inputmode="decimal">
+            </div>
+            <p class="rpc-hint">默认 1.00 是中性假设，不是开局值（官方写开局约 0.8）。实际值由适应天数和适应影响共同决定，这里不自动推演。</p>
+          </div>
+        </div>
+
+        <aside class="rpc-pane" aria-label="估算结果">
+          <p class="rpc-result-label">估算的基地袭击点数</p>
+          <p class="rpc-big" id="rpcRaidPoints" aria-live="polite">≈ 502</p>
+          <div class="rpc-under"><span id="rpcRawValue">封顶前 502.0 点</span> <span class="rpc-cap" id="rpcCapNotice"></span></div>
+          <div class="rpc-meter" aria-hidden="true"><i id="rpcMeterFill"></i></div>
+          <div class="rpc-meter-label"><span>35 最低</span><span>官方上限 10,000</span></div>
+          <div class="rpc-error" id="rpcError" role="alert"></div>
+
+          <div class="rpc-compare">
+            <div class="rpc-compare-head"><h4 class="rpc-compare-title">如果只加这一项……</h4><span class="rpc-compare-static">其它输入不变</span></div>
+            <table class="rpc-compare">
+              <thead><tr><th scope="col">只改这一项</th><th scope="col">新点数</th><th scope="col">多出</th></tr></thead>
+              <tbody>
+                <tr><td>+1 名健康殖民者<small>有效人数 +1</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
+                <tr><td>物品财富 +10,000<small>按 100% 计入，例如银</small></td><td class="rpc-cmp-new" id="rpcCmpItemsNew">≈ 596</td><td class="rpc-delta"><span id="rpcCmpItemsDelta">+94</span><small id="rpcCmpItemsPct">+18.8%</small></td></tr>
+                <tr><td>建筑财富 +10,000<small>只按 50% 计入叙事者财富</small></td><td class="rpc-cmp-new" id="rpcCmpBuildingNew">≈ 549</td><td class="rpc-delta"><span id="rpcCmpBuildingDelta">+47</span><small id="rpcCmpBuildingPct">+9.4%</small></td></tr>
+              </tbody>
+            </table>
+            <p class="rpc-compare-note">每次只动那一项，其它数字和所有倍率不变；新结果同样按 35–10,000 封顶。差距按未四舍五入的估算值计算。</p>
+          </div>
+        </aside>
+      </div>
+
+      <details class="rpc-details">
+        <summary>看拆分计算、口径和限制</summary>
+        <div class="rpc-details-grid">
+          <div>
+            <dl class="rpc-breakdown">
+              <div class="rpc-row"><dt>叙事者财富</dt><dd><span id="rpcSw">50,000</span><small id="rpcSwNote">物品 + 生物 + 建筑 × 0.5</small></dd></div>
+              <div class="rpc-row"><dt>财富点数</dt><dd id="rpcWp">223.8</dd></div>
+              <div class="rpc-row"><dt>殖民者点数</dt><dd><span id="rpcPp">278.2</span><small id="rpcPer">每名有效殖民者 27.82</small></dd></div>
+              <div class="rpc-row"><dt>财富 + 殖民者</dt><dd id="rpcSum">502.0</dd></div>
+              <div class="rpc-row"><dt>× 威胁倍率</dt><dd id="rpcVDifficulty">×1.00</dd></div>
+              <div class="rpc-row"><dt>× 起始因子</dt><dd><span id="rpcVStarting">×1.00</span><small id="rpcVStartNote">第 60 天</small></dd></div>
+              <div class="rpc-row"><dt>× 适应因子</dt><dd id="rpcVAdaption">×1.00</dd></div>
+              <div class="rpc-row rpc-total"><dt>封顶后估算</dt><dd id="rpcVFinal">≈ 502</dd></div>
+            </dl>
+            <p class="rpc-formula"><code>袭击点数 ≈（财富点数 + 殖民者点数）× 威胁倍率 × 起始因子 × 适应因子</code>，再限制在 35–10,000，之后才轮到叙事者随机倍率和任务倍率。</p>
+          </div>
+          <div>
+            <h4 class="rpc-notes-title">这个原型算了什么</h4>
+            <ul class="rpc-notes">
+              <li>叙事者财富 = 物品 + 生物 + 建筑 × 0.5；财富点数按官方折线：1.4 万→0、40 万→2,400、70 万→3,600、100 万→4,200，以上封顶。</li>
+              <li>人类殖民者点数：1 万以下每人 15；1 万–40 万每人 15 +（叙事者财富 − 1 万）÷ 3,120；40 万–100 万从 140 线性到 200；100 万以上 200 / 人。</li>
+              <li>只按健康、自由、成年殖民者估算；动物、友好机械/实体、奴隶、儿童、伤员等没有自动代入，可折算后填进“有效殖民者数”。</li>
+              <li>默认适应因子 1.00 是中性假设；官方开局约 0.8，“冷酷无情”默认适应影响 40% 时有效范围约 0.75–1.19。10–40 天的起始因子按直线过渡是原型假设。</li>
+              <li>叙事者的 0.5–1.5 随机倍率、任务星级倍率、袭击类型修正和财富独立模式都不在本原型里；不是游戏内读数。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <p class="rpc-source">官方依据：<a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">官方维基：袭击点数</a>（页面更新于 2026-07-19）和<a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">官方维基：财富</a>（更新于 2026-03-04）；2026-12-19 读取、核对到 1.7。这里是估算，不是游戏读数。</p>
     </div>
 
     <div class="card">
@@ -254,7 +379,7 @@ var _hmt = _hmt || [];
       <table>
         <tr><th>买什么</th><th>为什么</th><th>优先级</th></tr>
         <tr><td>末日火箭/三重火箭</td><td>一次性用完，一波敌人全灭。消费 = 永久减财富</td><td>⭐⭐⭐⭐⭐</td></tr>
-        <tr><td>零件</td><td>永远缺。ABC——Always Buy Components</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td>零件</td><td>永远缺，见到就买。</td><td>⭐⭐⭐⭐⭐</td></tr>
         <tr><td>灵能冲击/狂暴枪</td><td>单次使用，紧急控场。用完消失</td><td>⭐⭐⭐⭐</td></tr>
         <tr><td>动物脉冲器</td><td>一次性，召唤全图动物帮你打架</td><td>⭐⭐⭐⭐</td></tr>
         <tr><td>护盾背包</td><td>一次性防御气泡</td><td>⭐⭐⭐⭐</td></tr>
@@ -377,5 +502,7 @@ function toggleTheme() {
   window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
   function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
 </script>
+<script src="js/raid-points-core.js"></script>
+<script src="js/raid-points-calculator.js"></script>
 </body>
 </html>

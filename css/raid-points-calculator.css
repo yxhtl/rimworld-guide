@@ -1,0 +1,79 @@
+/* Scoped raid-points calculator for rimworld-guide-wealth.html */
+.card.rpc-card {
+  border-color: rgba(212, 149, 107, .38);
+  background: linear-gradient(155deg, rgba(212, 149, 107, .06), transparent 38%), var(--bg-card);
+}
+body.light .rpc.rpc-card > h3 { color: var(--text); }
+.rpc .rpc-lead { margin: 0 0 15px; color: var(--text-muted); font-size: .89rem; line-height: 1.7; }
+.rpc .rpc-preview { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid rgba(212, 149, 107, .5); border-radius: 99px; color: var(--accent); font-size: .73rem; font-weight: 500; vertical-align: middle; }
+.rpc .rpc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 16px; align-items: start; }
+.rpc .rpc-pane { padding: 15px 16px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); }
+.rpc .rpc-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+.rpc .rpc-pane-title { margin: 0; color: var(--text); font-size: .94rem; font-weight: 650; line-height: 1.4; }
+.rpc .rpc-reset { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text-muted); font: inherit; font-size: .76rem; line-height: 1.4; cursor: pointer; }
+.rpc .rpc-reset:hover { color: var(--accent); border-color: var(--accent); }
+.rpc .rpc-field { margin-top: 14px; }
+.rpc .rpc-field:first-of-type { margin-top: 5px; }
+.rpc .rpc-field > label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0 0 5px; color: var(--text); font-size: .88rem; font-weight: 650; line-height: 1.45; }
+.rpc .rpc-en { color: var(--text-muted); font-size: .74rem; font-weight: 400; }
+.rpc .rpc-hint { margin: 5px 0 0; color: var(--text-muted); font-size: .77rem; line-height: 1.6; }
+.rpc .rpc-hint strong { color: var(--text); }
+.rpc .rpc-pair { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 10px; align-items: center; }
+.rpc .rpc-unit { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.rpc .rpc-unit > span { flex: none; color: var(--text-muted); font-size: .76rem; white-space: nowrap; }
+.rpc input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.rpc input[type="number"], .rpc select { width: 100%; min-width: 0; margin: 0; padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; font-size: .86rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.rpc input[type="number"]:focus, .rpc select:focus { outline: 2px solid rgba(212, 149, 107, .42); outline-offset: 1px; border-color: var(--accent); }
+.rpc .rpc-difficulty-row { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 10px; align-items: center; }
+.rpc .rpc-difficulty-row .rpc-unit > span { display: inline; margin: 0; }
+.rpc .rpc-result-label { margin: 0; color: var(--text-muted); font-size: .8rem; line-height: 1.5; }
+.rpc .rpc-big { margin: 0; color: var(--accent); font-size: 3.2rem; font-weight: 750; line-height: 1.3; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rpc .rpc-under { min-height: 22px; color: var(--text-muted); font-size: .78rem; line-height: 1.55; }
+.rpc .rpc-cap { color: var(--yellow); font-weight: 600; }
+.rpc .rpc-meter { height: 8px; margin: 8px 0 4px; border: 1px solid var(--border); border-radius: 99px; background: var(--bg-card); overflow: hidden; }
+.rpc .rpc-meter > i { display: block; width: 0; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--accent)); transition: width .16s ease; }
+.rpc .rpc-meter-label { display: flex; justify-content: space-between; color: var(--text-muted); font-size: .7rem; line-height: 1.35; }
+.rpc .rpc-error { display: none; margin-top: 9px; padding: 7px 9px; border: 1px solid rgba(192, 57, 43, .5); border-radius: 6px; background: rgba(192, 57, 43, .08); color: var(--red); font-size: .78rem; line-height: 1.5; }
+.rpc .rpc-error.visible { display: block; }
+.rpc .rpc-compare { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border); }
+.rpc .rpc-compare-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.rpc .rpc-compare-title { margin: 0; color: var(--text); font-size: .88rem; font-weight: 650; }
+.rpc .rpc-compare-static { color: var(--text-muted); font-size: .69rem; white-space: nowrap; }
+.rpc table.rpc-compare { width: 100%; margin: 5px 0 0; border-collapse: collapse; font-size: .8rem; line-height: 1.45; }
+.rpc table.rpc-compare th { padding: 2px 0 5px; border: 0; background: transparent; color: var(--accent); font-size: .68rem; font-weight: 600; letter-spacing: 0; text-align: right; text-transform: none; }
+.rpc table.rpc-compare th:first-child, .rpc table.rpc-compare td:first-child { text-align: left; }
+.rpc table.rpc-compare th:not(:first-child) { white-space: nowrap; }
+.rpc table.rpc-compare td { padding: 6px 0; border: 0; border-top: 1px solid var(--border); background: transparent; color: var(--text); vertical-align: middle; }
+.rpc table.rpc-compare td:first-child small { display: block; color: var(--text-muted); font-size: .69rem; font-weight: 400; line-height: 1.45; }
+.rpc table.rpc-compare .rpc-cmp-new { color: var(--text); text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rpc table.rpc-compare .rpc-delta { color: var(--green); text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rpc table.rpc-compare .rpc-delta small { display: block; color: var(--text-muted); font-size: .69rem; font-weight: 400; }
+.rpc table.rpc-compare .rpc-delta.zero { color: var(--text-muted); }
+.rpc table.rpc-compare tr:hover td { background: transparent; }
+.rpc .rpc-compare-note { margin: 6px 0 0; color: var(--text-muted); font-size: .72rem; line-height: 1.6; }
+.rpc .rpc-details { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.rpc .rpc-details summary { color: var(--accent); cursor: pointer; font-size: .82rem; line-height: 1.5; }
+.rpc .rpc-details-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; margin-top: 10px; }
+.rpc .rpc-breakdown { margin: 0; border-top: 1px solid var(--border); }
+.rpc .rpc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid rgba(51, 51, 64, .7); }
+.rpc .rpc-row dt { color: var(--text-muted); font-size: .8rem; }
+.rpc .rpc-row dd { margin: 0; color: var(--text); text-align: right; font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rpc .rpc-row dd small { display: block; margin-top: 1px; color: var(--text-muted); font-size: .69rem; font-weight: 400; }
+.rpc .rpc-row.rpc-total { border-bottom: 0; }
+.rpc .rpc-row.rpc-total dt { color: var(--text); font-weight: 700; }
+.rpc .rpc-row .rpc-op { color: var(--accent); }
+.rpc .rpc-formula { margin: 9px 0 0; padding: 8px 9px; border: 1px dashed var(--border); border-radius: 7px; color: var(--text-muted); font-size: .75rem; line-height: 1.55; }
+.rpc .rpc-formula code { color: var(--text); }
+.rpc .rpc-notes-title { margin: 0 0 6px; color: var(--accent); font-size: .83rem; font-weight: 650; }
+.rpc .rpc-notes { margin: 0; padding-left: 1.05rem; color: var(--text-muted); font-size: .78rem; line-height: 1.65; }
+.rpc .rpc-notes li { margin: 0 0 5px; color: var(--text-muted); font-size: .78rem; }
+.rpc .rpc-notes strong { color: var(--text); }
+.rpc .rpc-source { margin: 12px 0 0; color: var(--text-muted); font-size: .73rem; line-height: 1.6; }
+.rpc .rpc-source a { color: var(--accent); }
+@media (max-width: 1120px) { .rpc .rpc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .rpc .rpc-pane { padding: 13px; }
+  .rpc .rpc-big { font-size: 2.9rem; }
+  .rpc .rpc-details-grid { grid-template-columns: 1fr; gap: 13px; }
+  .rpc .rpc-pair, .rpc .rpc-difficulty-row { grid-template-columns: minmax(0, 1fr) 101px; gap: 8px; }
+}

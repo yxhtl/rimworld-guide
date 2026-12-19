@@ -45,6 +45,7 @@ var _hmt = _hmt || [];
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/guide.css">
+<link rel="stylesheet" href="../css/raid-points-calculator.css">
 
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -182,6 +183,130 @@ var _hmt = _hmt || [];
         <strong>💡 Key takeaway:</strong> At 100% Threat Scale, counting Wealth Points alone, roughly 4,800–9,650 extra storyteller wealth buys another ordinary 30–60-point tribal. At 500%, the rough figure drops to about 965–1,930. Higher threat scales do amplify wealth, but the real raid also depends on Pawn Points, the starting factor and the adaption factor—so don't use a single fixed number as a timer.
       </div>
       <p style="font-size:0.92em;opacity:0.8;">Source: RimWorld Wiki pages Wealth, Raid points and Raider (checked 2026-12-19; the Wealth page was last edited 2026-03-04). Wealth-point curve: linear to 2,400 at 14k–400k; 3,600 at 700k; 4,200 at 1M.</p>
+    </div>
+
+    <div class="card rpc rpc-card" id="raid-calculator">
+      <h3><span class="emoji">🧮</span> Want to try your own numbers?</h3>
+      <p class="rpc-lead">Use the formula above for a rough estimate: what changes if you add one healthy colonist, add 10,000 item wealth, or add 10,000 building wealth? The panel updates the current estimate, three comparisons, and the full breakdown as you go. It is an estimate, not a readout from your save.</p>
+      <div class="rpc-grid">
+        <div class="rpc-pane">
+          <div class="rpc-pane-head"><h4 class="rpc-pane-title">Your colony</h4><button class="rpc-reset" id="rpcReset" type="button">Reset example</button></div>
+
+          <div class="rpc-field">
+            <label for="rpcItemsNumber">Item + creature wealth</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcItemsRange" min="0" max="2000000" step="1000" value="50000" aria-label="Item and creature wealth slider">
+              <div class="rpc-unit"><input type="number" id="rpcItemsNumber" min="0" max="5000000" step="1000" value="50000" inputmode="decimal"><span>silver</span></div>
+            </div>
+            <p class="rpc-hint">Counts at 100% toward Storyteller Wealth: colonists, animals, items, and mechanoids at market value.</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcBuildingsNumber">Building wealth</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcBuildingsRange" min="0" max="2000000" step="1000" value="0" aria-label="Building wealth slider">
+              <div class="rpc-unit"><input type="number" id="rpcBuildingsNumber" min="0" max="5000000" step="1000" value="0" inputmode="decimal"><span>silver</span></div>
+            </div>
+            <p class="rpc-hint">Enter the raw building value from the game statistics. It counts as only <strong>50%</strong> of Storyteller Wealth.</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcColonistsNumber">Effective colonist count</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcColonistsRange" min="0" max="30" step="0.1" value="10" aria-label="Effective colonist count slider">
+              <input type="number" id="rpcColonistsNumber" min="0" max="80" step="0.1" value="10" inputmode="decimal">
+            </div>
+            <p class="rpc-hint">A healthy, free adult colonist counts as 1. Slaves are weighted at about 0.75, colonists in cryptosleep at about 0.30, and babies at 0. Enter the converted total here; this tool does not work out children or injured colonists for you.</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcDifficulty">Difficulty</label>
+            <div class="rpc-difficulty-row">
+              <select id="rpcDifficulty">
+                <option value="peaceful">Peaceful</option>
+                <option value="community-builder">Community builder</option>
+                <option value="adventure-story">Adventure story</option>
+                <option value="strive-to-survive" selected>Strive to survive</option>
+                <option value="blood-and-dust">Blood and dust</option>
+                <option value="losing-is-fun">Losing is fun</option>
+                <option value="custom">Custom / manual</option>
+              </select>
+              <div class="rpc-unit"><input type="number" id="rpcThreatScalePct" min="0" max="500" step="1" value="100" inputmode="numeric" aria-label="Threat scale percent"><span>%</span></div>
+            </div>
+            <input type="range" id="rpcThreatScaleRange" min="0" max="500" step="1" value="100" aria-label="Threat scale percent slider" style="margin-top:7px">
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcDaysNumber">Days passed</label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcDaysRange" min="0" max="120" step="1" value="60" aria-label="Days passed slider">
+              <input type="number" id="rpcDaysNumber" min="0" max="9999" step="1" value="60" inputmode="numeric">
+            </div>
+            <p class="rpc-hint">Official anchors: up to 10 days ×0.7, 40 days or more ×1.0. The straight-line transition between 10 and 40 days is a prototype assumption.</p>
+          </div>
+
+          <div class="rpc-field">
+            <label for="rpcAdaptionNumber">Adaption factor <span class="rpc-en">Advanced</span></label>
+            <div class="rpc-pair">
+              <input type="range" id="rpcAdaptionRange" min="0.4" max="1.47" step="0.01" value="1" aria-label="Adaption factor slider">
+              <input type="number" id="rpcAdaptionNumber" min="0.4" max="1.47" step="0.01" value="1" inputmode="decimal">
+            </div>
+            <p class="rpc-hint">The default 1.00 is a neutral assumption, not your starting value (the wiki gives about 0.8 at the start). The real value depends on adaption days and the storyteller's adaption impact; this tool does not work it out for you.</p>
+          </div>
+        </div>
+
+        <aside class="rpc-pane" aria-label="Estimate">
+          <p class="rpc-result-label">Estimated base raid points</p>
+          <p class="rpc-big" id="rpcRaidPoints" aria-live="polite">≈ 502</p>
+          <div class="rpc-under"><span id="rpcRawValue">Uncapped: 502 points</span> <span class="rpc-cap" id="rpcCapNotice"></span></div>
+          <div class="rpc-meter" aria-hidden="true"><i id="rpcMeterFill"></i></div>
+          <div class="rpc-meter-label"><span>35 minimum</span><span>Official cap 10,000</span></div>
+          <div class="rpc-error" id="rpcError" role="alert"></div>
+
+          <div class="rpc-compare">
+            <div class="rpc-compare-head"><h4 class="rpc-compare-title">What if you add one thing?</h4><span class="rpc-compare-static">All else unchanged</span></div>
+            <table class="rpc-compare">
+              <thead><tr><th scope="col">Add only this</th><th scope="col">New points</th><th scope="col">Gain</th></tr></thead>
+              <tbody>
+                <tr><td>+1 healthy colonist<small>Effective count +1</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
+                <tr><td>Item wealth +10,000<small>Counts at 100%, e.g. silver</small></td><td class="rpc-cmp-new" id="rpcCmpItemsNew">≈ 596</td><td class="rpc-delta"><span id="rpcCmpItemsDelta">+94</span><small id="rpcCmpItemsPct">+18.8%</small></td></tr>
+                <tr><td>Building wealth +10,000<small>Counts at only 50% of Storyteller Wealth</small></td><td class="rpc-cmp-new" id="rpcCmpBuildingNew">≈ 549</td><td class="rpc-delta"><span id="rpcCmpBuildingDelta">+47</span><small id="rpcCmpBuildingPct">+9.4%</small></td></tr>
+              </tbody>
+            </table>
+            <p class="rpc-compare-note">Each row changes only that one input; every other number and multiplier stays the same. The new total is still capped at 35–10,000. Gains use the unrounded estimates.</p>
+          </div>
+        </aside>
+      </div>
+
+      <details class="rpc-details">
+        <summary>See the breakdown and limits</summary>
+        <div class="rpc-details-grid">
+          <div>
+            <dl class="rpc-breakdown">
+              <div class="rpc-row"><dt>Storyteller Wealth</dt><dd><span id="rpcSw">50,000</span><small id="rpcSwNote">Items + creatures + buildings × 0.5</small></dd></div>
+              <div class="rpc-row"><dt>Wealth points</dt><dd id="rpcWp">223.8</dd></div>
+              <div class="rpc-row"><dt>Pawn points</dt><dd><span id="rpcPp">278.2</span><small id="rpcPer">Each effective colonist 27.82</small></dd></div>
+              <div class="rpc-row"><dt>Wealth + colonists</dt><dd id="rpcSum">502.0</dd></div>
+              <div class="rpc-row"><dt>× Threat scale</dt><dd id="rpcVDifficulty">×1.00</dd></div>
+              <div class="rpc-row"><dt>× Starting factor</dt><dd><span id="rpcVStarting">×1.00</span><small id="rpcVStartNote">Day 60</small></dd></div>
+              <div class="rpc-row"><dt>× Adaption factor</dt><dd id="rpcVAdaption">×1.00</dd></div>
+              <div class="rpc-row rpc-total"><dt>Capped estimate</dt><dd id="rpcVFinal">≈ 502</dd></div>
+            </dl>
+            <p class="rpc-formula"><code>Raid Points ≈ (Wealth Points + Pawn Points) × Threat Scale × Starting Factor × Adaption Factor</code>, then capped to 35–10,000 before any storyteller rolls or quest multipliers.</p>
+          </div>
+          <div>
+            <h4 class="rpc-notes-title">What this prototype includes</h4>
+            <ul class="rpc-notes">
+              <li>Storyteller Wealth = items + creatures + buildings × 0.5. Wealth points follow the wiki curve: 14k→0, 400k→2,400, 700k→3,600, 1M→4,200, with a hard cap above that.</li>
+              <li>Pawn points per healthy adult: 15 below 10k; from 10k to 400k, 15 + (Storyteller Wealth − 10,000) ÷ 3,120; from 400k to 1M, 140 rises linearly to 200; above 1M, 200 each.</li>
+              <li>Only healthy, free adult colonists are estimated. Animals, friendly mechanoids or entities, slaves, children, and injured colonists are not filled in automatically. Put your own adjusted count in Effective colonist count.</li>
+              <li>The default adaption factor of 1.00 is a neutral assumption; the wiki puts the opening value near 0.8, and the effective range on Losing is fun at the default 40% adaption impact is about 0.75–1.19. The straight-line starting factor from day 10 to day 40 is a prototype assumption.</li>
+              <li>Storyteller randomness (0.5–1.5), quest star multipliers, raid-type modifiers, and Wealth Independent mode are not included. This is not a save readout.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+      <p class="rpc-source">Sources: RimWorld Wiki pages <a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">Raid points</a> (page updated 2026-07-19) and <a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">Wealth</a> (updated 2026-03-04); checked against 1.7 on 2026-12-19. This is an estimate, not a readout from the game.</p>
     </div>
 
     <div class="card">
@@ -376,5 +501,7 @@ function toggleTheme() {
   window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
   function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
 </script>
+<script src="../js/raid-points-core.js"></script>
+<script src="../js/raid-points-calculator.js"></script>
 </body>
 </html>
