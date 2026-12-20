@@ -70,6 +70,14 @@ body.light .rpc.rpc-card > h3 { color: var(--text); }
 .rpc .rpc-notes strong { color: var(--text); }
 .rpc .rpc-source { margin: 12px 0 0; color: var(--text-muted); font-size: .73rem; line-height: 1.6; }
 .rpc .rpc-source a { color: var(--accent); }
+.rpc .rpc-share { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border); }
+.rpc .rpc-share-btn { display: block; width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.45; text-align: center; cursor: pointer; }
+.rpc .rpc-share-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.rpc .rpc-share-btn:focus-visible { outline: 2px solid rgba(212, 149, 107, .42); outline-offset: 2px; }
+.rpc .rpc-share-btn:disabled { opacity: .5; cursor: not-allowed; }
+.rpc .rpc-share-status { min-height: 1.45em; margin: 5px 0 0; color: var(--text-muted); font-size: .72rem; line-height: 1.55; }
+.rpc .rpc-share-status.ok { color: var(--green); }
+.rpc .rpc-share-status.error { color: var(--red); }
 @media (max-width: 1120px) { .rpc .rpc-grid { grid-template-columns: 1fr; } }
 @media (max-width: 768px) {
   .rpc .rpc-pane { padding: 13px; }
