@@ -76,6 +76,11 @@
       if (!Number.isFinite(num) || num < shareLimits[key][0] || num > shareLimits[key][1]) invalid.push(key);
       else values[key] = num;
     }
+    if (found) {
+      for (var j = 0; j < shareKeys.length; j++) {
+        if (!params.has(shareParams[shareKeys[j]]) && invalid.indexOf(shareKeys[j]) < 0) invalid.push(shareKeys[j]);
+      }
+    }
     return { found: found, values: values, invalid: invalid };
   }
   function buildShareUrl(values) {
