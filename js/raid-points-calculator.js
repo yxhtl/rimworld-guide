@@ -20,6 +20,24 @@
     threatPct: [0, 500], days: [0, 9999], adaption: [0.4, 1.47]
   };
   var lastShare = null;
+  var usageTracked = false;
+  var toolName = "raid_points_calculator";
+  var eventLanguage = isEn ? "en" : "zh-CN";
+
+  function track(eventName) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", eventName, {
+      content_language: eventLanguage,
+      tool_name: toolName,
+      // Share links contain calculator inputs. Never send them as GA page_location.
+      page_location: window.location.origin + window.location.pathname
+    });
+  }
+  function markUsed() {
+    if (usageTracked) return;
+    usageTracked = true;
+    track("calculator_use");
+  }
 
   function val(id) { var n = Number($(id).value); return Number.isFinite(n) ? n : 0; }
   function setText(id, s) { $(id).textContent = s; }
@@ -211,9 +229,9 @@
     }
   }
   function pair(numberId, rangeId) {
-    $(rangeId).addEventListener("input", function () { $(numberId).value = $(rangeId).value; render(); });
+    $(rangeId).addEventListener("input", function () { markUsed(); $(numberId).value = $(rangeId).value; render(); });
     $(numberId).addEventListener("input", function () {
-      var n = val(numberId); $(rangeId).value = Math.max(Number($(rangeId).min), Math.min(Number($(rangeId).max), n)); render();
+      var n = val(numberId); markUsed(); $(rangeId).value = Math.max(Number($(rangeId).min), Math.min(Number($(rangeId).max), n)); render();
     });
   }
   pair("rpcItemsNumber", "rpcItemsRange");
@@ -225,6 +243,7 @@
   $("rpcDifficulty").addEventListener("change", function () {
     var k = $("rpcDifficulty").value;
     if (C.THREAT_SCALE_PRESETS[k] !== undefined) {
+      markUsed();
       var pct = Math.round(C.THREAT_SCALE_PRESETS[k] * 10000) / 100;
       $("rpcThreatScalePct").value = pct; $("rpcThreatScaleRange").value = pct; render();
     }
@@ -237,11 +256,15 @@
   });
   $("rpcCopyResult").addEventListener("click", function () {
     if (!lastShare) return;
+    markUsed();
     var values = stateValues();
     var url = buildShareUrl(values);
     writeAddress(values);
     copyText(buildShareText(lastShare.input, lastShare.result, url)).then(function (ok) {
-      if (ok) setShareStatus(isEn ? "Copied. The link restores these same inputs." : "已复制。打开链接会还原这组输入。", "ok");
+      if (ok) {
+        setShareStatus(isEn ? "Copied. The link restores these same inputs." : "已复制。打开链接会还原这组输入。", "ok");
+        track("calculator_copy_success");
+      }
       else setShareStatus(isEn ? "Copy failed. Please copy the link from the address bar." : "复制失败，请手动复制地址栏里的链接。", "error");
     }, function () {
       setShareStatus(isEn ? "Copy failed. Please copy the link from the address bar." : "复制失败，请手动复制地址栏里的链接。", "error");
