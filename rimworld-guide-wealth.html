@@ -7,7 +7,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('config', 'G-HM32STKNVV');
+    gtag('config', 'G-HM32STKNVV', /[?&]rpc_/.test(location.search) ? { page_location: location.origin + location.pathname } : {});
     var analyticsScript = document.createElement('script');
     analyticsScript.async = true;
     analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-HM32STKNVV';

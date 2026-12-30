@@ -52,10 +52,13 @@
 
   function track(name, parameters) {
     if (typeof window.gtag !== 'function') return;
-    window.gtag('event', name, Object.assign({
+    const eventParameters = Object.assign({
       content_language: isEnglish ? 'en' : 'zh-CN',
       content_key: guides[key] ? key : 'other'
-    }, parameters));
+    }, parameters);
+    // Shared calculator links store inputs in rpc_* URL parameters.
+    if (/[?&]rpc_/.test(location.search)) eventParameters.page_location = location.origin + location.pathname;
+    window.gtag('event', name, eventParameters);
   }
 
   function addEvidencePanel() {
