@@ -21,14 +21,14 @@ var _hmt = _hmt || [];
 <script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Use the RimWorld raid points calculator to see how extra colonists or wealth raise raid size, then control wealth without weakening defense.">
+<meta name="description" content="See how RimWorld wealth becomes raid points, why buildings count at half, and how to control wealth without weakening defense. Includes the community-wiki formula and a link to our standalone estimator; it is an estimate, not a save readout.">
 <meta name="keywords" content="RimWorld, wealth management, raid points, raid points calculator, raid strength, wealth control, difficulty, guide">
 <link rel="canonical" href="https://rimworld.yxhtl.com/en/wealth.html">
 <link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/wealth.html">
 <link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-guide-wealth.html">
 <link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-guide-wealth.html">
-<meta property="og:title" content="RimWorld Raid Points Calculator and Wealth Management Guide">
-<meta property="og:description" content="Use the RimWorld raid points calculator to see how extra colonists or wealth raise raid size, then control wealth without weakening defense.">
+<meta property="og:title" content="RimWorld Raid Points and Wealth Management Guide">
+<meta property="og:description" content="How wealth becomes raid points, what counts as wealth, and how to control it without weakening defense. Includes a link to our standalone estimator.">
 <meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,16 +36,15 @@ var _hmt = _hmt || [];
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RimWorld Guide">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RimWorld Raid Points Calculator and Wealth Management Guide">
-<meta name="twitter:description" content="Use the RimWorld raid points calculator to see how extra colonists or wealth raise raid size, then control wealth without weakening defense.">
+<meta name="twitter:title" content="RimWorld Raid Points and Wealth Management Guide">
+<meta name="twitter:description" content="How wealth becomes raid points, what counts as wealth, and how to control it without weakening defense. Includes a link to our standalone estimator.">
 <meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
 <meta name="robots" content="index, follow">
-<title>RimWorld Raid Points Calculator and Wealth Management Guide</title>
+<title>RimWorld Raid Points and Wealth Management Guide</title>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/guide.css">
-<link rel="stylesheet" href="../css/raid-points-calculator.css">
 
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -185,132 +184,10 @@ var _hmt = _hmt || [];
       <p style="font-size:0.92em;opacity:0.8;">Source: the community-edited RimWorld Wiki pages Wealth, Raid points and Raider. First read 2026-12-19; revisions rechecked 2027-01-02 (Raid points last edited 2026-07-19, Wealth 2026-03-04). This is not a developer specification; the current game version remains the final authority. Wealth-point curve: linear to 2,400 at 14k–400k; 3,600 at 700k; 4,200 at 1M.</p>
     </div>
 
-    <div class="card rpc rpc-card" id="raid-calculator">
-      <h3><span class="emoji">🧮</span> Raid Points Calculator: try your own numbers</h3>
-      <p class="rpc-lead">Use the community-wiki formula above for a sensitivity estimate: what changes if the effective colonist count goes up by one, item wealth by 10,000, or building wealth by 10,000? The panel updates the current estimate, three comparisons, and the full breakdown as you go. “+1 effective colonist” changes only the effective count; it does not add that colonist's own market value to wealth, which recruiting would also change. This is a constrained estimate, not a readout from your save. When you're done, use “Copy estimate and link” to share the same inputs and estimate.</p>
-      <div class="rpc-grid">
-        <div class="rpc-pane">
-          <div class="rpc-pane-head"><h4 class="rpc-pane-title">Your colony</h4><button class="rpc-reset" id="rpcReset" type="button">Reset example</button></div>
-
-          <div class="rpc-field">
-            <label for="rpcItemsNumber">Item + creature wealth</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcItemsRange" min="0" max="2000000" step="1000" value="50000" aria-label="Item and creature wealth slider">
-              <div class="rpc-unit"><input type="number" id="rpcItemsNumber" min="0" max="5000000" step="1000" value="50000" inputmode="decimal"><span>silver</span></div>
-            </div>
-            <p class="rpc-hint">Counts at 100% toward Storyteller Wealth: colonists, animals, items, and mechanoids at market value.</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcBuildingsNumber">Building wealth</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcBuildingsRange" min="0" max="2000000" step="1000" value="0" aria-label="Building wealth slider">
-              <div class="rpc-unit"><input type="number" id="rpcBuildingsNumber" min="0" max="5000000" step="1000" value="0" inputmode="decimal"><span>silver</span></div>
-            </div>
-            <p class="rpc-hint">Enter the raw building value from the game statistics. It counts as only <strong>50%</strong> of Storyteller Wealth.</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcColonistsNumber">Effective colonist count</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcColonistsRange" min="0" max="30" step="0.1" value="10" aria-label="Effective colonist count slider">
-              <input type="number" id="rpcColonistsNumber" min="0" max="80" step="0.1" value="10" inputmode="decimal">
-            </div>
-            <p class="rpc-hint">A healthy, free adult colonist counts as 1. Slaves are weighted at about 0.75, colonists in cryptosleep at about 0.30, and babies at 0. Enter the converted total here; this tool does not work out children or injured colonists for you.</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcDifficulty">Difficulty</label>
-            <div class="rpc-difficulty-row">
-              <select id="rpcDifficulty">
-                <option value="peaceful">Peaceful</option>
-                <option value="community-builder">Community builder</option>
-                <option value="adventure-story">Adventure story</option>
-                <option value="strive-to-survive" selected>Strive to survive</option>
-                <option value="blood-and-dust">Blood and dust</option>
-                <option value="losing-is-fun">Losing is fun</option>
-                <option value="custom">Custom / manual</option>
-              </select>
-              <div class="rpc-unit"><input type="number" id="rpcThreatScalePct" min="0" max="500" step="1" value="100" inputmode="numeric" aria-label="Threat scale percent"><span>%</span></div>
-            </div>
-            <input type="range" id="rpcThreatScaleRange" min="0" max="500" step="1" value="100" aria-label="Threat scale percent slider" style="margin-top:7px">
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcDaysNumber">Days passed</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcDaysRange" min="0" max="120" step="1" value="60" aria-label="Days passed slider">
-              <input type="number" id="rpcDaysNumber" min="0" max="9999" step="1" value="60" inputmode="numeric">
-            </div>
-            <p class="rpc-hint">RimWorld Wiki anchors: up to 10 days ×0.7, 40 days or more ×1.0. The straight-line transition between 10 and 40 days is a prototype assumption.</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcAdaptionNumber">Adaption factor <span class="rpc-en">Advanced</span></label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcAdaptionRange" min="0.4" max="1.47" step="0.01" value="1" aria-label="Adaption factor slider">
-              <input type="number" id="rpcAdaptionNumber" min="0.4" max="1.47" step="0.01" value="1" inputmode="decimal">
-            </div>
-            <p class="rpc-hint">The default 1.00 is a neutral assumption, not your starting value (RimWorld Wiki records about 0.8 at the start). The real value depends on adaption days and the storyteller's adaption impact; this tool does not work it out for you.</p>
-          </div>
-        </div>
-
-        <aside class="rpc-pane" aria-label="Estimate">
-          <p class="rpc-result-label">Estimated base raid points</p>
-          <p class="rpc-big" id="rpcRaidPoints" aria-live="polite">≈ 502</p>
-          <div class="rpc-under"><span id="rpcRawValue">Uncapped: 502 points</span> <span class="rpc-cap" id="rpcCapNotice"></span></div>
-          <div class="rpc-meter" aria-hidden="true"><i id="rpcMeterFill"></i></div>
-          <div class="rpc-meter-label"><span>35 minimum</span><span>Wiki-recorded cap 10,000</span></div>
-          <div class="rpc-error" id="rpcError" role="alert"></div>
-
-          <div class="rpc-compare">
-            <div class="rpc-compare-head"><h4 class="rpc-compare-title">What if you add one thing?</h4><span class="rpc-compare-static">All else unchanged</span></div>
-            <table class="rpc-compare">
-              <thead><tr><th scope="col">Add only this</th><th scope="col">New points</th><th scope="col">Gain</th></tr></thead>
-              <tbody>
-                <tr><td>+1 healthy colonist<small>Effective count +1 only; own value not added</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
-                <tr><td>Item wealth +10,000<small>Counts at 100%, e.g. silver</small></td><td class="rpc-cmp-new" id="rpcCmpItemsNew">≈ 596</td><td class="rpc-delta"><span id="rpcCmpItemsDelta">+94</span><small id="rpcCmpItemsPct">+18.8%</small></td></tr>
-                <tr><td>Building wealth +10,000<small>Counts at only 50% of Storyteller Wealth</small></td><td class="rpc-cmp-new" id="rpcCmpBuildingNew">≈ 549</td><td class="rpc-delta"><span id="rpcCmpBuildingDelta">+47</span><small id="rpcCmpBuildingPct">+9.4%</small></td></tr>
-              </tbody>
-            </table>
-            <p class="rpc-compare-note">Each row changes only that one input; every other number and multiplier stays the same. The new total is still capped at 35–10,000. Gains use the unrounded estimates.</p>
-          </div>
-          <div class="rpc-share">
-            <button class="rpc-share-btn" id="rpcCopyResult" type="button" disabled>Copy estimate and link</button>
-            <p class="rpc-share-status" id="rpcShareStatus" role="status"></p>
-          </div>
-        </aside>
-      </div>
-
-      <details class="rpc-details">
-        <summary>See the breakdown and limits</summary>
-        <div class="rpc-details-grid">
-          <div>
-            <dl class="rpc-breakdown">
-              <div class="rpc-row"><dt>Storyteller Wealth</dt><dd><span id="rpcSw">50,000</span><small id="rpcSwNote">Items + creatures + buildings × 0.5</small></dd></div>
-              <div class="rpc-row"><dt>Wealth points</dt><dd id="rpcWp">223.8</dd></div>
-              <div class="rpc-row"><dt>Pawn points</dt><dd><span id="rpcPp">278.2</span><small id="rpcPer">Each effective colonist 27.82</small></dd></div>
-              <div class="rpc-row"><dt>Wealth + colonists</dt><dd id="rpcSum">502.0</dd></div>
-              <div class="rpc-row"><dt>× Threat scale</dt><dd id="rpcVDifficulty">×1.00</dd></div>
-              <div class="rpc-row"><dt>× Starting factor</dt><dd><span id="rpcVStarting">×1.00</span><small id="rpcVStartNote">Day 60</small></dd></div>
-              <div class="rpc-row"><dt>× Adaption factor</dt><dd id="rpcVAdaption">×1.00</dd></div>
-              <div class="rpc-row rpc-total"><dt>Capped estimate</dt><dd id="rpcVFinal">≈ 502</dd></div>
-            </dl>
-            <p class="rpc-formula"><code>Raid Points ≈ (Wealth Points + Pawn Points) × Threat Scale × Starting Factor × Adaption Factor</code>, then capped to 35–10,000 before any storyteller rolls or quest multipliers.</p>
-          </div>
-          <div>
-            <h4 class="rpc-notes-title">What this prototype includes</h4>
-            <ul class="rpc-notes">
-              <li>Storyteller Wealth = items + creatures + buildings × 0.5. Wealth points follow the RimWorld Wiki curve: 14k→0, 400k→2,400, 700k→3,600, 1M→4,200, with a hard cap above that.</li>
-              <li>Pawn points per healthy adult: 15 below 10k; from 10k to 400k, 15 + (Storyteller Wealth − 10,000) ÷ 3,120; from 400k to 1M, 140 rises linearly to 200; above 1M, 200 each.</li>
-              <li>Only healthy, free adult colonists are estimated. Animals, friendly mechanoids or entities, slaves, children, and injured colonists are not filled in automatically. Put your own adjusted count in Effective colonist count.</li>
-              <li>The default adaption factor of 1.00 is a neutral assumption; RimWorld Wiki records the opening value near 0.8, and the effective range on Losing is fun at the default 40% adaption impact is about 0.75–1.19. The straight-line starting factor from day 10 to day 40 is a prototype assumption.</li>
-              <li>Storyteller randomness (0.5–1.5), quest star multipliers, raid-type modifiers, and Wealth Independent mode are not included. This is not a save readout.</li>
-            </ul>
-          </div>
-        </div>
-      </details>
-      <p class="rpc-source"><strong>Sources and status:</strong> the formula and breakpoints come from <a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">RimWorld Wiki: Raid points</a> (last edited 2026-07-19) and <a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">RimWorld Wiki: Wealth</a> (last edited 2026-03-04). RimWorld Wiki is a community-edited reference that players can change; it is not a specification issued by Ludeon. We read it on 2026-12-19 and rechecked the current revisions and model limits on 2027-01-02. The straight-line starting factor between days 10 and 40 and the default 1.00 adaption factor are our prototype assumptions. This is an estimate, not a readout from the game.</p>
+    <div class="card" id="raid-calculator">
+      <h3><span class="emoji">🧮</span> Want to try your own numbers?</h3>
+      <p>The raid-points estimator now lives on <a href="https://yxhtl.com/en/raid-points-calculator.html">its own page on the YXHTL root site</a>. Enter wealth, effective colonists, threat scale, days passed and adaption factor to see an estimate, the cap or floor, and what changes when only one input goes up.</p>
+      <p>The tool states which inputs follow RimWorld Wiki, which are our prototype assumptions and what the model leaves out. It is a sensitivity estimate, not a game readout; the detailed wealth-management advice remains below.</p>
     </div>
 
     <div class="card">
@@ -505,7 +382,5 @@ function toggleTheme() {
   window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
   function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
 </script>
-<script src="../js/raid-points-core.js"></script>
-<script src="../js/raid-points-calculator.js"></script>
 </body>
 </html>

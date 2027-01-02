@@ -21,14 +21,14 @@ var _hmt = _hmt || [];
 <script async src="https://hm.baidu.com/hm.js?71f28761d7809372b129ffb5598d0451"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="RimWorld 财富越高，袭击点数越多。仓库存货、动物和殖民者都算财富，墙壁和地板只按一半计。页内袭击点数换算器可比较加一名殖民者、加一万财富的估算涨幅；也能看怎么控财、投资防守，或开财富独立模式。">
+<meta name="description" content="RimWorld 财富越高，袭击点数越多。仓库存货、动物和殖民者都算财富，墙壁和地板只按一半计。本页解释财富点数、殖民者点数、控财和防守，并链接到 YXHTL 根站独立的袭击点数估算器；公式来自社区 Wiki，部分处理是原型估算，不是游戏读数。">
 <meta name="keywords" content="RimWorld, 边缘世界, 攻略, 财富管理, 袭击强度, 袭击点数, 袭击点数换算器, 财富控制, 难度">
 <link rel="canonical" href="https://rimworld.yxhtl.com/rimworld-guide-wealth.html">
 <link rel="alternate" hreflang="zh-CN" href="https://rimworld.yxhtl.com/rimworld-guide-wealth.html">
 <link rel="alternate" hreflang="en" href="https://rimworld.yxhtl.com/en/wealth.html">
 <link rel="alternate" hreflang="x-default" href="https://rimworld.yxhtl.com/rimworld-guide-wealth.html">
-<meta property="og:title" content="RimWorld 财富管理：袭击点数换算器与控财攻略">
-<meta property="og:description" content="RimWorld 财富越高，袭击点数越多。仓库存货、动物和殖民者都算财富，墙壁和地板只按一半计。页内袭击点数换算器可比较加一名殖民者、加一万财富的估算涨幅；也能看怎么控财、投资防守，或开财富独立模式。">
+<meta property="og:title" content="RimWorld 财富管理：袭击点数与控财攻略">
+<meta property="og:description" content="解释财富如何转成袭击点数、哪些东西算财富，以及怎么控财和投资防守。可前往 YXHTL 根站的独立估算器做敏感性比较。">
 <meta property="og:image" content="https://rimworld.yxhtl.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,16 +36,15 @@ var _hmt = _hmt || [];
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RimWorld 攻略站">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RimWorld 财富管理：袭击点数换算器与控财攻略">
-<meta name="twitter:description" content="RimWorld 财富越高，袭击点数越多。仓库存货、动物和殖民者都算财富，墙壁和地板只按一半计。页内袭击点数换算器可比较加一名殖民者、加一万财富的估算涨幅；也能看怎么控财、投资防守，或开财富独立模式。">
+<meta name="twitter:title" content="RimWorld 财富管理：袭击点数与控财攻略">
+<meta name="twitter:description" content="解释财富如何转成袭击点数、哪些东西算财富，以及怎么控财和投资防守。可前往 YXHTL 根站的独立估算器做敏感性比较。">
 <meta name="twitter:image" content="https://rimworld.yxhtl.com/og-image.png">
 <meta name="robots" content="index, follow">
-<title>RimWorld 财富管理：袭击点数换算器与控财攻略</title>
+<title>RimWorld 财富管理：袭击点数与控财攻略</title>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/guide.css">
-<link rel="stylesheet" href="css/raid-points-calculator.css">
 
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -186,132 +185,10 @@ var _hmt = _hmt || [];
       <p style="font-size:0.92em;opacity:0.8;">数据来源：RimWorld Wiki（玩家可公开编辑的社区 Wiki）的财富、袭击点数、袭击者条目；2026-12-19 读取，2027-01-02 复核当前修订（袭击点数页最后修订于 2026-07-19，财富页最后修订于 2026-03-04）。这不是开发商发布的规范，数值以当前游戏版本为准。财富点数曲线：14k–400k 线性到 2,400；400k–700k 到 3,600；700k–1M 到 4,200。</p>
     </div>
 
-    <div class="card rpc rpc-card" id="raid-calculator">
-      <h3><span class="emoji">🧮</span> 袭击点数换算器：想自己拖一下？</h3>
-      <p class="rpc-lead">按上面列出的社区 Wiki 公式做个敏感性估算：有效殖民者数 +1、物品财富 +10,000，或者建筑财富 +10,000 时，点数会怎么变？右边会同时给出当前估算、三项对比和逐项拆解。这里的“+1 有效殖民者”只改有效人数，没有把新殖民者的身价另算进财富；实际招募会同时改变财富。这是受输入限制的估算，不是游戏内读数。填完可以点“复制估算和链接”，把同一组输入和估算一起发给别人。</p>
-      <div class="rpc-grid">
-        <div class="rpc-pane">
-          <div class="rpc-pane-head"><h4 class="rpc-pane-title">你的殖民地</h4><button class="rpc-reset" id="rpcReset" type="button">恢复示例</button></div>
-
-          <div class="rpc-field">
-            <label for="rpcItemsNumber">物品 + 生物财富</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcItemsRange" min="0" max="2000000" step="1000" value="50000" aria-label="物品和生物财富滑块">
-              <div class="rpc-unit"><input type="number" id="rpcItemsNumber" min="0" max="5000000" step="1000" value="50000" inputmode="decimal"><span>银</span></div>
-            </div>
-            <p class="rpc-hint">按 100% 计入叙事者财富：殖民者、动物、物品、机械体的市场价值。</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcBuildingsNumber">建筑财富</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcBuildingsRange" min="0" max="2000000" step="1000" value="0" aria-label="建筑财富滑块">
-              <div class="rpc-unit"><input type="number" id="rpcBuildingsNumber" min="0" max="5000000" step="1000" value="0" inputmode="decimal"><span>银</span></div>
-            </div>
-            <p class="rpc-hint">填游戏统计里的建筑原值；计算叙事者财富时只按 <strong>50%</strong> 计入。</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcColonistsNumber">有效殖民者数</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcColonistsRange" min="0" max="30" step="0.1" value="10" aria-label="有效殖民者数滑块">
-              <input type="number" id="rpcColonistsNumber" min="0" max="80" step="0.1" value="10" inputmode="decimal">
-            </div>
-            <p class="rpc-hint">健康、自由、成年殖民者每个按 1 计；奴隶约 ×0.75、低温休眠约 ×0.30、婴儿 0。这里直接填折算后的“有效人数”，不自动推算儿童和伤员。</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcDifficulty">难度</label>
-            <div class="rpc-difficulty-row">
-              <select id="rpcDifficulty">
-                <option value="peaceful">和平休闲（10%）</option>
-                <option value="community-builder">开拓建设（30%）</option>
-                <option value="adventure-story">孤星探险（60%）</option>
-                <option value="strive-to-survive" selected>荒野求生（100%，默认）</option>
-                <option value="blood-and-dust">残暴狂飙（155%）</option>
-                <option value="losing-is-fun">冷酷无情（220%）</option>
-                <option value="custom">自定义 / 手动</option>
-              </select>
-              <div class="rpc-unit"><input type="number" id="rpcThreatScalePct" min="0" max="500" step="1" value="100" inputmode="numeric" aria-label="威胁倍率百分比"><span>%</span></div>
-            </div>
-            <input type="range" id="rpcThreatScaleRange" min="0" max="500" step="1" value="100" aria-label="威胁倍率百分比滑块" style="margin-top:7px">
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcDaysNumber">游戏已过天数</label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcDaysRange" min="0" max="120" step="1" value="60" aria-label="游戏已过天数滑块">
-              <input type="number" id="rpcDaysNumber" min="0" max="9999" step="1" value="60" inputmode="numeric">
-            </div>
-            <p class="rpc-hint">RimWorld Wiki 的锚点：≤10 天 ×0.7，≥40 天 ×1.0；原型在 10–40 天之间按直线过渡。</p>
-          </div>
-
-          <div class="rpc-field">
-            <label for="rpcAdaptionNumber">适应因子 <span class="rpc-en">高级</span></label>
-            <div class="rpc-pair">
-              <input type="range" id="rpcAdaptionRange" min="0.4" max="1.47" step="0.01" value="1" aria-label="适应因子滑块">
-              <input type="number" id="rpcAdaptionNumber" min="0.4" max="1.47" step="0.01" value="1" inputmode="decimal">
-            </div>
-            <p class="rpc-hint">默认 1.00 是中性假设，不是开局值（RimWorld Wiki 记载开局约 0.8）。实际值由适应天数和适应影响共同决定，这里不自动推演。</p>
-          </div>
-        </div>
-
-        <aside class="rpc-pane" aria-label="估算结果">
-          <p class="rpc-result-label">估算的基地袭击点数</p>
-          <p class="rpc-big" id="rpcRaidPoints" aria-live="polite">≈ 502</p>
-          <div class="rpc-under"><span id="rpcRawValue">封顶前 502.0 点</span> <span class="rpc-cap" id="rpcCapNotice"></span></div>
-          <div class="rpc-meter" aria-hidden="true"><i id="rpcMeterFill"></i></div>
-          <div class="rpc-meter-label"><span>35 最低</span><span>Wiki 记载的上限 10,000</span></div>
-          <div class="rpc-error" id="rpcError" role="alert"></div>
-
-          <div class="rpc-compare">
-            <div class="rpc-compare-head"><h4 class="rpc-compare-title">如果只加这一项……</h4><span class="rpc-compare-static">其它输入不变</span></div>
-            <table class="rpc-compare">
-              <thead><tr><th scope="col">只改这一项</th><th scope="col">新点数</th><th scope="col">多出</th></tr></thead>
-              <tbody>
-                <tr><td>+1 名健康殖民者<small>仅有效人数 +1，未加身价</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
-                <tr><td>物品财富 +10,000<small>按 100% 计入，例如银</small></td><td class="rpc-cmp-new" id="rpcCmpItemsNew">≈ 596</td><td class="rpc-delta"><span id="rpcCmpItemsDelta">+94</span><small id="rpcCmpItemsPct">+18.8%</small></td></tr>
-                <tr><td>建筑财富 +10,000<small>只按 50% 计入叙事者财富</small></td><td class="rpc-cmp-new" id="rpcCmpBuildingNew">≈ 549</td><td class="rpc-delta"><span id="rpcCmpBuildingDelta">+47</span><small id="rpcCmpBuildingPct">+9.4%</small></td></tr>
-              </tbody>
-            </table>
-            <p class="rpc-compare-note">每次只动那一项，其它数字和所有倍率不变；新结果同样按 35–10,000 封顶。差距按未四舍五入的估算值计算。</p>
-          </div>
-          <div class="rpc-share">
-            <button class="rpc-share-btn" id="rpcCopyResult" type="button" disabled>复制估算和链接</button>
-            <p class="rpc-share-status" id="rpcShareStatus" role="status"></p>
-          </div>
-        </aside>
-      </div>
-
-      <details class="rpc-details">
-        <summary>看拆分计算、口径和限制</summary>
-        <div class="rpc-details-grid">
-          <div>
-            <dl class="rpc-breakdown">
-              <div class="rpc-row"><dt>叙事者财富</dt><dd><span id="rpcSw">50,000</span><small id="rpcSwNote">物品 + 生物 + 建筑 × 0.5</small></dd></div>
-              <div class="rpc-row"><dt>财富点数</dt><dd id="rpcWp">223.8</dd></div>
-              <div class="rpc-row"><dt>殖民者点数</dt><dd><span id="rpcPp">278.2</span><small id="rpcPer">每名有效殖民者 27.82</small></dd></div>
-              <div class="rpc-row"><dt>财富 + 殖民者</dt><dd id="rpcSum">502.0</dd></div>
-              <div class="rpc-row"><dt>× 威胁倍率</dt><dd id="rpcVDifficulty">×1.00</dd></div>
-              <div class="rpc-row"><dt>× 起始因子</dt><dd><span id="rpcVStarting">×1.00</span><small id="rpcVStartNote">第 60 天</small></dd></div>
-              <div class="rpc-row"><dt>× 适应因子</dt><dd id="rpcVAdaption">×1.00</dd></div>
-              <div class="rpc-row rpc-total"><dt>封顶后估算</dt><dd id="rpcVFinal">≈ 502</dd></div>
-            </dl>
-            <p class="rpc-formula"><code>袭击点数 ≈（财富点数 + 殖民者点数）× 威胁倍率 × 起始因子 × 适应因子</code>，再限制在 35–10,000，之后才轮到叙事者随机倍率和任务倍率。</p>
-          </div>
-          <div>
-            <h4 class="rpc-notes-title">这个原型算了什么</h4>
-            <ul class="rpc-notes">
-              <li>叙事者财富 = 物品 + 生物 + 建筑 × 0.5；财富点数按 RimWorld Wiki 的折线：1.4 万→0、40 万→2,400、70 万→3,600、100 万→4,200，以上封顶。</li>
-              <li>人类殖民者点数：1 万以下每人 15；1 万–40 万每人 15 +（叙事者财富 − 1 万）÷ 3,120；40 万–100 万从 140 线性到 200；100 万以上 200 / 人。</li>
-              <li>只按健康、自由、成年殖民者估算；动物、友好机械/实体、奴隶、儿童、伤员等没有自动代入，可折算后填进“有效殖民者数”。</li>
-              <li>默认适应因子 1.00 是中性假设；RimWorld Wiki 记载开局约 0.8，“冷酷无情”默认适应影响 40% 时有效范围约 0.75–1.19。10–40 天的起始因子按直线过渡是原型假设。</li>
-              <li>叙事者的 0.5–1.5 随机倍率、任务星级倍率、袭击类型修正和财富独立模式都不在本原型里；不是游戏内读数。</li>
-            </ul>
-          </div>
-        </div>
-      </details>
-      <p class="rpc-source"><strong>来源与性质：</strong>公式和数值拐点来自 <a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">RimWorld Wiki：袭击点数</a>（最后修订 2026-07-19）和 <a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">RimWorld Wiki：财富</a>（最后修订 2026-03-04）。RimWorld Wiki 是允许玩家公开编辑的社区资料，不是 Ludeon 发布的官方规范。2026-12-19 读取，2027-01-02 复核当前修订与模型边界。起始因子在 10–40 天的直线过渡和默认适应因子 1.00 是本站原型假设；这里是估算，不是游戏读数。</p>
+    <div class="card" id="raid-calculator">
+      <h3><span class="emoji">🧮</span> 想自己动手估算？</h3>
+      <p>袭击点数估算器现在已经独立放到 <a href="https://yxhtl.com/raid-points-calculator.html">YXHTL 根站的工具页</a>：可以输入你的财富、有效殖民者数、威胁倍率、天数和适应因子，查看估算、封顶和只改一项时的变化。</p>
+      <p>工具页写清了哪些依据来自 RimWorld Wiki、哪些是本站原型假设、哪些因素没有纳入。它是敏感性估算，不是游戏内读数；详细的财富管理思路仍在下面。</p>
     </div>
 
     <div class="card">
@@ -506,7 +383,5 @@ function toggleTheme() {
   window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
   function scrollToTop(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }
 </script>
-<script src="js/raid-points-core.js"></script>
-<script src="js/raid-points-calculator.js"></script>
 </body>
 </html>
