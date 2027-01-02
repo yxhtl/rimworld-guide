@@ -161,7 +161,7 @@ var _hmt = _hmt || [];
         <tr><td>1,000,000 (cap)</td><td>4,200</td><td>Hard cap—more wealth adds no more wealth points</td></tr>
       </table>
       <br>
-      <p><strong>So how much wealth adds one more tribal raider?</strong> The wiki's Raider table puts ordinary tribal members (Villager / Penitent / Archer / Warrior / Breacher / Hunter) at about 30–60 Combat Power. The table below is only a rough estimate for the 14k–400k band: it counts Wealth Points and applies Threat Scale only. It leaves out Pawn Points, the starting factor and the changing adaption factor, so it is not a raid timer.</p>
+      <p><strong>So how much wealth adds one more tribal raider?</strong> RimWorld Wiki (a community-edited reference) puts ordinary tribal members (Villager / Penitent / Archer / Warrior / Breacher / Hunter) at about 30–60 Combat Power. The table below is only a rough estimate for the 14k–400k band: it counts Wealth Points and applies Threat Scale only. It leaves out Pawn Points, the starting factor and the changing adaption factor, so it is not a raid timer.</p>
       <table>
         <tr><th>Threat Scale</th><th>Approx. extra wealth for a 30-point tribal</th><th>Approx. extra wealth for a 60-point tribal</th></tr>
         <tr><td>60% (Adventure Story)</td><td>~8,000</td><td>~16,100</td></tr>
@@ -171,7 +171,7 @@ var _hmt = _hmt || [];
         <tr><td>500% (custom cap)</td><td>~965</td><td>~1,930</td></tr>
       </table>
       <br>
-      <p><strong>How points "buy" raiders (Combat Power examples from the wiki):</strong></p>
+      <p><strong>How points "buy" raiders (Combat Power examples from RimWorld Wiki):</strong></p>
       <ul>
         <li>Ordinary tribal members: about 30–60 points each (heavy archer 75, tribal chief 85)</li>
         <li>Well-armed pirate ≈ 90 points each</li>
@@ -182,12 +182,12 @@ var _hmt = _hmt || [];
       <div class="tip">
         <strong>💡 Key takeaway:</strong> At 100% Threat Scale, counting Wealth Points alone, roughly 4,800–9,650 extra storyteller wealth buys another ordinary 30–60-point tribal. At 500%, the rough figure drops to about 965–1,930. Higher threat scales do amplify wealth, but the real raid also depends on Pawn Points, the starting factor and the adaption factor—so don't use a single fixed number as a timer.
       </div>
-      <p style="font-size:0.92em;opacity:0.8;">Source: RimWorld Wiki pages Wealth, Raid points and Raider (checked 2026-12-19; the Wealth page was last edited 2026-03-04). Wealth-point curve: linear to 2,400 at 14k–400k; 3,600 at 700k; 4,200 at 1M.</p>
+      <p style="font-size:0.92em;opacity:0.8;">Source: the community-edited RimWorld Wiki pages Wealth, Raid points and Raider. First read 2026-12-19; revisions rechecked 2027-01-02 (Raid points last edited 2026-07-19, Wealth 2026-03-04). This is not a developer specification; the current game version remains the final authority. Wealth-point curve: linear to 2,400 at 14k–400k; 3,600 at 700k; 4,200 at 1M.</p>
     </div>
 
     <div class="card rpc rpc-card" id="raid-calculator">
       <h3><span class="emoji">🧮</span> Raid Points Calculator: try your own numbers</h3>
-      <p class="rpc-lead">Use the formula above for a rough estimate: what changes if you add one healthy colonist, add 10,000 item wealth, or add 10,000 building wealth? The panel updates the current estimate, three comparisons, and the full breakdown as you go. It is an estimate, not a readout from your save. When you're done, use “Copy estimate and link” to share the same inputs and estimate.</p>
+      <p class="rpc-lead">Use the community-wiki formula above for a sensitivity estimate: what changes if the effective colonist count goes up by one, item wealth by 10,000, or building wealth by 10,000? The panel updates the current estimate, three comparisons, and the full breakdown as you go. “+1 effective colonist” changes only the effective count; it does not add that colonist's own market value to wealth, which recruiting would also change. This is a constrained estimate, not a readout from your save. When you're done, use “Copy estimate and link” to share the same inputs and estimate.</p>
       <div class="rpc-grid">
         <div class="rpc-pane">
           <div class="rpc-pane-head"><h4 class="rpc-pane-title">Your colony</h4><button class="rpc-reset" id="rpcReset" type="button">Reset example</button></div>
@@ -242,7 +242,7 @@ var _hmt = _hmt || [];
               <input type="range" id="rpcDaysRange" min="0" max="120" step="1" value="60" aria-label="Days passed slider">
               <input type="number" id="rpcDaysNumber" min="0" max="9999" step="1" value="60" inputmode="numeric">
             </div>
-            <p class="rpc-hint">Official anchors: up to 10 days ×0.7, 40 days or more ×1.0. The straight-line transition between 10 and 40 days is a prototype assumption.</p>
+            <p class="rpc-hint">RimWorld Wiki anchors: up to 10 days ×0.7, 40 days or more ×1.0. The straight-line transition between 10 and 40 days is a prototype assumption.</p>
           </div>
 
           <div class="rpc-field">
@@ -251,7 +251,7 @@ var _hmt = _hmt || [];
               <input type="range" id="rpcAdaptionRange" min="0.4" max="1.47" step="0.01" value="1" aria-label="Adaption factor slider">
               <input type="number" id="rpcAdaptionNumber" min="0.4" max="1.47" step="0.01" value="1" inputmode="decimal">
             </div>
-            <p class="rpc-hint">The default 1.00 is a neutral assumption, not your starting value (the wiki gives about 0.8 at the start). The real value depends on adaption days and the storyteller's adaption impact; this tool does not work it out for you.</p>
+            <p class="rpc-hint">The default 1.00 is a neutral assumption, not your starting value (RimWorld Wiki records about 0.8 at the start). The real value depends on adaption days and the storyteller's adaption impact; this tool does not work it out for you.</p>
           </div>
         </div>
 
@@ -260,7 +260,7 @@ var _hmt = _hmt || [];
           <p class="rpc-big" id="rpcRaidPoints" aria-live="polite">≈ 502</p>
           <div class="rpc-under"><span id="rpcRawValue">Uncapped: 502 points</span> <span class="rpc-cap" id="rpcCapNotice"></span></div>
           <div class="rpc-meter" aria-hidden="true"><i id="rpcMeterFill"></i></div>
-          <div class="rpc-meter-label"><span>35 minimum</span><span>Official cap 10,000</span></div>
+          <div class="rpc-meter-label"><span>35 minimum</span><span>Wiki-recorded cap 10,000</span></div>
           <div class="rpc-error" id="rpcError" role="alert"></div>
 
           <div class="rpc-compare">
@@ -268,7 +268,7 @@ var _hmt = _hmt || [];
             <table class="rpc-compare">
               <thead><tr><th scope="col">Add only this</th><th scope="col">New points</th><th scope="col">Gain</th></tr></thead>
               <tbody>
-                <tr><td>+1 healthy colonist<small>Effective count +1</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
+                <tr><td>+1 healthy colonist<small>Effective count +1 only; own value not added</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
                 <tr><td>Item wealth +10,000<small>Counts at 100%, e.g. silver</small></td><td class="rpc-cmp-new" id="rpcCmpItemsNew">≈ 596</td><td class="rpc-delta"><span id="rpcCmpItemsDelta">+94</span><small id="rpcCmpItemsPct">+18.8%</small></td></tr>
                 <tr><td>Building wealth +10,000<small>Counts at only 50% of Storyteller Wealth</small></td><td class="rpc-cmp-new" id="rpcCmpBuildingNew">≈ 549</td><td class="rpc-delta"><span id="rpcCmpBuildingDelta">+47</span><small id="rpcCmpBuildingPct">+9.4%</small></td></tr>
               </tbody>
@@ -301,16 +301,16 @@ var _hmt = _hmt || [];
           <div>
             <h4 class="rpc-notes-title">What this prototype includes</h4>
             <ul class="rpc-notes">
-              <li>Storyteller Wealth = items + creatures + buildings × 0.5. Wealth points follow the wiki curve: 14k→0, 400k→2,400, 700k→3,600, 1M→4,200, with a hard cap above that.</li>
+              <li>Storyteller Wealth = items + creatures + buildings × 0.5. Wealth points follow the RimWorld Wiki curve: 14k→0, 400k→2,400, 700k→3,600, 1M→4,200, with a hard cap above that.</li>
               <li>Pawn points per healthy adult: 15 below 10k; from 10k to 400k, 15 + (Storyteller Wealth − 10,000) ÷ 3,120; from 400k to 1M, 140 rises linearly to 200; above 1M, 200 each.</li>
               <li>Only healthy, free adult colonists are estimated. Animals, friendly mechanoids or entities, slaves, children, and injured colonists are not filled in automatically. Put your own adjusted count in Effective colonist count.</li>
-              <li>The default adaption factor of 1.00 is a neutral assumption; the wiki puts the opening value near 0.8, and the effective range on Losing is fun at the default 40% adaption impact is about 0.75–1.19. The straight-line starting factor from day 10 to day 40 is a prototype assumption.</li>
+              <li>The default adaption factor of 1.00 is a neutral assumption; RimWorld Wiki records the opening value near 0.8, and the effective range on Losing is fun at the default 40% adaption impact is about 0.75–1.19. The straight-line starting factor from day 10 to day 40 is a prototype assumption.</li>
               <li>Storyteller randomness (0.5–1.5), quest star multipliers, raid-type modifiers, and Wealth Independent mode are not included. This is not a save readout.</li>
             </ul>
           </div>
         </div>
       </details>
-      <p class="rpc-source">Sources: RimWorld Wiki pages <a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">Raid points</a> (page updated 2026-07-19) and <a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">Wealth</a> (updated 2026-03-04); checked against 1.7 on 2026-12-19. This is an estimate, not a readout from the game.</p>
+      <p class="rpc-source"><strong>Sources and status:</strong> the formula and breakpoints come from <a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">RimWorld Wiki: Raid points</a> (last edited 2026-07-19) and <a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">RimWorld Wiki: Wealth</a> (last edited 2026-03-04). RimWorld Wiki is a community-edited reference that players can change; it is not a specification issued by Ludeon. We read it on 2026-12-19 and rechecked the current revisions and model limits on 2027-01-02. The straight-line starting factor between days 10 and 40 and the default 1.00 adaption factor are our prototype assumptions. This is an estimate, not a readout from the game.</p>
     </div>
 
     <div class="card">

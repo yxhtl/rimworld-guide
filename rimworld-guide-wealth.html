@@ -162,7 +162,7 @@ var _hmt = _hmt || [];
         <tr><td>1,000,000（上限）</td><td>4,200</td><td>封顶；再多的财富不再增加财富点数</td></tr>
       </table>
       <br>
-      <p><strong>那“多一个部落袭击者”大概要多少财富？</strong>按官方维基的袭击者条目，普通部落成员约 30–60 点。下表只在 14k–400k 段、只算财富点数，并只乘威胁倍率，给出一个粗估；没有算殖民者点数、起始因子和会随局势变化的适应因子，不是精确倒计时。</p>
+      <p><strong>那“多一个部落袭击者”大概要多少财富？</strong>按 RimWorld Wiki（玩家可公开编辑的社区资料）的袭击者条目，普通部落成员约 30–60 点。下表只在 14k–400k 段、只算财富点数，并只乘威胁倍率，给出一个粗估；没有算殖民者点数、起始因子和会随局势变化的适应因子，不是精确倒计时。</p>
       <table>
         <tr><th>威胁倍率</th><th>多一个 30 点部落成员，约需新增财富</th><th>多一个 60 点部落成员，约需新增财富</th></tr>
         <tr><td>60%（孤星探险）</td><td>约 8,000</td><td>约 16,100</td></tr>
@@ -172,7 +172,7 @@ var _hmt = _hmt || [];
         <tr><td>500%（自定义上限）</td><td>约 965</td><td>约 1,930</td></tr>
       </table>
       <br>
-      <p><strong>点数怎么“买”袭击者（官方维基的战斗点数例子）：</strong></p>
+      <p><strong>点数怎么“买”袭击者（RimWorld Wiki 的战斗点数例子）：</strong></p>
       <ul>
         <li>普通部落成员：约 30–60 点/人（重型弓手 75，部落首领 85）</li>
         <li>装备精良的海盗 ≈ 90 点/人</li>
@@ -183,12 +183,12 @@ var _hmt = _hmt || [];
       <div class="tip">
         <strong>💡 关键结论：</strong>在 100% 威胁倍率、只算财富点数的情况下，约每多 4,800–9,650 点叙事者财富，才够 30–60 点的一个普通部落成员；到了 500% 倍率，粗估降到约 965–1,930。高难度下财富的影响确实被放大，但实际袭击还受殖民者点数、起始因子和适应因子影响，不能拿一个固定数字当倒计时。
       </div>
-      <p style="font-size:0.92em;opacity:0.8;">数据来源：RimWorld 官方维基的财富、袭击点数、袭击者条目（2026-12-19 核对；财富页最后修订于 2026-03-04）。财富点数曲线：14k–400k 线性到 2,400；400k–700k 到 3,600；700k–1M 到 4,200。</p>
+      <p style="font-size:0.92em;opacity:0.8;">数据来源：RimWorld Wiki（玩家可公开编辑的社区 Wiki）的财富、袭击点数、袭击者条目；2026-12-19 读取，2027-01-02 复核当前修订（袭击点数页最后修订于 2026-07-19，财富页最后修订于 2026-03-04）。这不是开发商发布的规范，数值以当前游戏版本为准。财富点数曲线：14k–400k 线性到 2,400；400k–700k 到 3,600；700k–1M 到 4,200。</p>
     </div>
 
     <div class="card rpc rpc-card" id="raid-calculator">
       <h3><span class="emoji">🧮</span> 袭击点数换算器：想自己拖一下？</h3>
-      <p class="rpc-lead">按上面的官方公式算个大概：只再加一名健康殖民者、加一万物品财富，或者加一万建筑财富，袭击点数会涨多少？右边会同时给出当前估算、三项对比和逐项拆解。这是估算工具，不是游戏内读数。填完可以点“复制估算和链接”，把同一组输入和估算一起发给别人。</p>
+      <p class="rpc-lead">按上面列出的社区 Wiki 公式做个敏感性估算：有效殖民者数 +1、物品财富 +10,000，或者建筑财富 +10,000 时，点数会怎么变？右边会同时给出当前估算、三项对比和逐项拆解。这里的“+1 有效殖民者”只改有效人数，没有把新殖民者的身价另算进财富；实际招募会同时改变财富。这是受输入限制的估算，不是游戏内读数。填完可以点“复制估算和链接”，把同一组输入和估算一起发给别人。</p>
       <div class="rpc-grid">
         <div class="rpc-pane">
           <div class="rpc-pane-head"><h4 class="rpc-pane-title">你的殖民地</h4><button class="rpc-reset" id="rpcReset" type="button">恢复示例</button></div>
@@ -243,7 +243,7 @@ var _hmt = _hmt || [];
               <input type="range" id="rpcDaysRange" min="0" max="120" step="1" value="60" aria-label="游戏已过天数滑块">
               <input type="number" id="rpcDaysNumber" min="0" max="9999" step="1" value="60" inputmode="numeric">
             </div>
-            <p class="rpc-hint">官方锚点：≤10 天 ×0.7，≥40 天 ×1.0；原型在 10–40 天之间按直线过渡。</p>
+            <p class="rpc-hint">RimWorld Wiki 的锚点：≤10 天 ×0.7，≥40 天 ×1.0；原型在 10–40 天之间按直线过渡。</p>
           </div>
 
           <div class="rpc-field">
@@ -252,7 +252,7 @@ var _hmt = _hmt || [];
               <input type="range" id="rpcAdaptionRange" min="0.4" max="1.47" step="0.01" value="1" aria-label="适应因子滑块">
               <input type="number" id="rpcAdaptionNumber" min="0.4" max="1.47" step="0.01" value="1" inputmode="decimal">
             </div>
-            <p class="rpc-hint">默认 1.00 是中性假设，不是开局值（官方写开局约 0.8）。实际值由适应天数和适应影响共同决定，这里不自动推演。</p>
+            <p class="rpc-hint">默认 1.00 是中性假设，不是开局值（RimWorld Wiki 记载开局约 0.8）。实际值由适应天数和适应影响共同决定，这里不自动推演。</p>
           </div>
         </div>
 
@@ -261,7 +261,7 @@ var _hmt = _hmt || [];
           <p class="rpc-big" id="rpcRaidPoints" aria-live="polite">≈ 502</p>
           <div class="rpc-under"><span id="rpcRawValue">封顶前 502.0 点</span> <span class="rpc-cap" id="rpcCapNotice"></span></div>
           <div class="rpc-meter" aria-hidden="true"><i id="rpcMeterFill"></i></div>
-          <div class="rpc-meter-label"><span>35 最低</span><span>官方上限 10,000</span></div>
+          <div class="rpc-meter-label"><span>35 最低</span><span>Wiki 记载的上限 10,000</span></div>
           <div class="rpc-error" id="rpcError" role="alert"></div>
 
           <div class="rpc-compare">
@@ -269,7 +269,7 @@ var _hmt = _hmt || [];
             <table class="rpc-compare">
               <thead><tr><th scope="col">只改这一项</th><th scope="col">新点数</th><th scope="col">多出</th></tr></thead>
               <tbody>
-                <tr><td>+1 名健康殖民者<small>有效人数 +1</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
+                <tr><td>+1 名健康殖民者<small>仅有效人数 +1，未加身价</small></td><td class="rpc-cmp-new" id="rpcCmpColonistNew">≈ 530</td><td class="rpc-delta"><span id="rpcCmpColonistDelta">+28</span><small id="rpcCmpColonistPct">+5.5%</small></td></tr>
                 <tr><td>物品财富 +10,000<small>按 100% 计入，例如银</small></td><td class="rpc-cmp-new" id="rpcCmpItemsNew">≈ 596</td><td class="rpc-delta"><span id="rpcCmpItemsDelta">+94</span><small id="rpcCmpItemsPct">+18.8%</small></td></tr>
                 <tr><td>建筑财富 +10,000<small>只按 50% 计入叙事者财富</small></td><td class="rpc-cmp-new" id="rpcCmpBuildingNew">≈ 549</td><td class="rpc-delta"><span id="rpcCmpBuildingDelta">+47</span><small id="rpcCmpBuildingPct">+9.4%</small></td></tr>
               </tbody>
@@ -302,16 +302,16 @@ var _hmt = _hmt || [];
           <div>
             <h4 class="rpc-notes-title">这个原型算了什么</h4>
             <ul class="rpc-notes">
-              <li>叙事者财富 = 物品 + 生物 + 建筑 × 0.5；财富点数按官方折线：1.4 万→0、40 万→2,400、70 万→3,600、100 万→4,200，以上封顶。</li>
+              <li>叙事者财富 = 物品 + 生物 + 建筑 × 0.5；财富点数按 RimWorld Wiki 的折线：1.4 万→0、40 万→2,400、70 万→3,600、100 万→4,200，以上封顶。</li>
               <li>人类殖民者点数：1 万以下每人 15；1 万–40 万每人 15 +（叙事者财富 − 1 万）÷ 3,120；40 万–100 万从 140 线性到 200；100 万以上 200 / 人。</li>
               <li>只按健康、自由、成年殖民者估算；动物、友好机械/实体、奴隶、儿童、伤员等没有自动代入，可折算后填进“有效殖民者数”。</li>
-              <li>默认适应因子 1.00 是中性假设；官方开局约 0.8，“冷酷无情”默认适应影响 40% 时有效范围约 0.75–1.19。10–40 天的起始因子按直线过渡是原型假设。</li>
+              <li>默认适应因子 1.00 是中性假设；RimWorld Wiki 记载开局约 0.8，“冷酷无情”默认适应影响 40% 时有效范围约 0.75–1.19。10–40 天的起始因子按直线过渡是原型假设。</li>
               <li>叙事者的 0.5–1.5 随机倍率、任务星级倍率、袭击类型修正和财富独立模式都不在本原型里；不是游戏内读数。</li>
             </ul>
           </div>
         </div>
       </details>
-      <p class="rpc-source">官方依据：<a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">官方维基：袭击点数</a>（页面更新于 2026-07-19）和<a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">官方维基：财富</a>（更新于 2026-03-04）；2026-12-19 读取、核对到 1.7。这里是估算，不是游戏读数。</p>
+      <p class="rpc-source"><strong>来源与性质：</strong>公式和数值拐点来自 <a href="https://rimworldwiki.com/wiki/Raid_points" target="_blank" rel="noopener">RimWorld Wiki：袭击点数</a>（最后修订 2026-07-19）和 <a href="https://rimworldwiki.com/wiki/Wealth" target="_blank" rel="noopener">RimWorld Wiki：财富</a>（最后修订 2026-03-04）。RimWorld Wiki 是允许玩家公开编辑的社区资料，不是 Ludeon 发布的官方规范。2026-12-19 读取，2027-01-02 复核当前修订与模型边界。起始因子在 10–40 天的直线过渡和默认适应因子 1.00 是本站原型假设；这里是估算，不是游戏读数。</p>
     </div>
 
     <div class="card">

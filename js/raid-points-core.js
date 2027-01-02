@@ -1,4 +1,5 @@
-/* RimWorld raid points prototype core — sources and assumptions in README.md.
+/* RimWorld raid points prototype core — community-edited RimWorld Wiki
+ * anchors plus our own interpolation assumptions; see the wealth pages.
  * Plain browser + CommonJS module so the same functions can be unit-tested in Node.
  */
 (function (root) {
@@ -47,7 +48,7 @@
     return items + creatures + buildings * 0.5;
   }
 
-  // Official Wiki Raid points -> Wealth points chart (linear interpolation).
+  // RimWorld Wiki (community-edited) Raid points -> Wealth points chart.
   function wealthPoints(storytellerWealthValue) {
     var w = checkFinite("叙事者财富", storytellerWealthValue);
     if (w < 0) throw new RangeError("叙事者财富不能是负数。");
@@ -75,7 +76,7 @@
     return colonistPawnPointsEach(w) * effectiveColonists;
   }
 
-  // Official Wiki: <=10 days is 0.7; 40+ days is 1.0. Prototype uses linear interpolation
+  // RimWorld Wiki: <=10 days is 0.7; 40+ days is 1.0. Prototype uses linear interpolation
   // between those published anchor points for 10..40 days.
   function startingFactor(daysPassed) {
     var d = checkFinite("游戏天数", daysPassed);
